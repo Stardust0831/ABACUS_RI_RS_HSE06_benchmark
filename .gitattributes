@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve the archived asset bytes, including upstream whitespace.
+pseudopotentials_orbitals/*.orb -text
+pseudopotentials_orbitals/*.upf -text
+pseudopotentials_orbitals/*.UPF -text

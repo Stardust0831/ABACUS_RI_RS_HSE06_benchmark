@@ -1,0 +1,9 @@
+1/1 Test #1: tests_pw_ksdft ...................***Failed  103.79 sec
+1/1 Test #1: tests_pw_dfpt ....................***Failed   44.85 sec
+1/1 Test #1: tests_basic_nao_gamma ............   Passed   44.62 sec
+1/1 Test #1: tests_basic_nao_multik ...........***Failed   87.29 sec
+1/1 Test #1: 04_FF ............................***Failed   44.28 sec
+1/1 Test #1: 05_rtTDDFT .......................   Passed   54.42 sec
+1/1 Test #1: tests_pw_sdft ....................   Passed   37.04 sec
+1/1 Test #1: 08_RI ............................***Failed   74.69 sec
+1/1 Test #1: 10_others ........................   Passed    3.83 sec

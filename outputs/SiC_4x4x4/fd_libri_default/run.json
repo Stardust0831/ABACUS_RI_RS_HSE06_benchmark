@@ -1,0 +1,14 @@
+{
+  "suite": "spin",
+  "suite_revision": "62dc5b93f",
+  "input": "INPUT.fd_libri_default",
+  "node": "node-F",
+  "allocation": "alloc-067",
+  "ranks": 4,
+  "omp": 8,
+  "allocated_gpus": 4,
+  "host_memory": "60G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 131.38595839694608
+}

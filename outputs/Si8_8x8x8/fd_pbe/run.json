@@ -1,0 +1,14 @@
+{
+  "suite": "spin",
+  "suite_revision": "62dc5b93f",
+  "input": "INPUT.fd_pbe",
+  "node": "node-Z",
+  "allocation": "alloc-059",
+  "ranks": 4,
+  "omp": 8,
+  "allocated_gpus": 4,
+  "host_memory": "60G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 14.916698112152517
+}

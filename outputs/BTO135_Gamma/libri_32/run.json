@@ -1,0 +1,14 @@
+{
+  "suite": "spin",
+  "suite_revision": "62dc5b93f",
+  "input": "INPUT.libri_default",
+  "node": "node-I+node-L",
+  "allocation": "alloc-025",
+  "ranks": 32,
+  "omp": 8,
+  "allocated_gpus": 32,
+  "host_memory": "480G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 495.3587082049926
+}

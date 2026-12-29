@@ -1,0 +1,46 @@
+diff --git a/source/source_lcao/module_ri_rs/exchange.cpp b/source/source_lcao/module_ri_rs/exchange.cpp
+index 71ea56575..cabdeda5f 100644
+--- a/source/source_lcao/module_ri_rs/exchange.cpp
++++ b/source/source_lcao/module_ri_rs/exchange.cpp
+@@ -2,6 +2,7 @@
+ #include "static_adjoint.h"
+ #include "source_base/tool_quit.h"
+ #include "source_hamilt/module_xc/xc_functional.h"
++#include <chrono>
+ 
+ namespace rirs
+ {
+@@ -119,6 +120,7 @@ struct Exchange<T>::Model
+     // Freeze the converged semilocal density only on the local fit supports.
+     void fit(const Source& source)
+     {
++        const std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+         const Source metric = [&](const std::vector<AOPair>& pairs, const std::vector<int>& start, Row& d) {
+             source(pairs,start,d);
+             if (frozen) frozen->capture(pairs,start,d);
+@@ -128,6 +130,8 @@ struct Exchange<T>::Model
+         grid = static_fit(*geometry,basis,points,params,retained);
+         blocks.reset(new AOExchange(grid->graph,rank,comm));
+         grid->bind(blocks->offsets());
++        const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - start;
++        if (!rank) std::printf("RI-RS setup %.9f s\n", elapsed.count());
+     }
+ };
+ 
+@@ -226,6 +230,7 @@ bool Exchange<T>::converged(const Density& density, int iter, double energy, dou
+ template<class T>
+ void Exchange<T>::compute_force_stress(ModuleBase::matrix& force, ModuleBase::matrix& stress)
+ {
++    const std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+     Model& m = *model;
+     const Source metric = std::ref(*m.frozen);
+     const FitParameters params{*m.mesh,m.input.exx_rirs_alpha,m.rank,m.ranks,m.comm,*m.shells,
+@@ -246,6 +251,8 @@ void Exchange<T>::compute_force_stress(ModuleBase::matrix& force, ModuleBase::ma
+             for (int j = i; j < 3; ++j)
+                 stress(i,j) = stress(j,i) = scale*gradient[dofs+3*i+j]/m.cell.omega;
+     }
++    const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - start;
++    if (!m.rank) std::printf("RI-RS adjoint %.9f s\n", elapsed.count());
+ }
+ 
+ template class Exchange<double>;

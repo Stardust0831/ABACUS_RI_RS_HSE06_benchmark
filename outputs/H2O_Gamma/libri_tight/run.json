@@ -1,0 +1,14 @@
+{
+  "suite": "HSE",
+  "suite_revision": "ab4a1c89c",
+  "input": "INPUT.libri_tight",
+  "node": "node-S",
+  "allocation": "alloc-044",
+  "ranks": 1,
+  "omp": 8,
+  "allocated_gpus": 1,
+  "host_memory": "15G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 318.69373319577426
+}

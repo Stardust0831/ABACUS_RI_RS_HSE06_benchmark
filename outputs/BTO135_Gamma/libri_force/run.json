@@ -1,0 +1,14 @@
+{
+  "suite": "spin",
+  "suite_revision": "62dc5b93f",
+  "input": "INPUT.libri_force",
+  "node": "node-N",
+  "allocation": "alloc-028",
+  "ranks": 8,
+  "omp": 8,
+  "allocated_gpus": 8,
+  "host_memory": "120G",
+  "state": "OUT_OF_MEMORY",
+  "exit_code": 137,
+  "elapsed_s": 88.7586345130112
+}

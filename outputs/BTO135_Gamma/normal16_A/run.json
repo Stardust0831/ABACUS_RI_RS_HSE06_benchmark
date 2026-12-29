@@ -1,0 +1,15 @@
+{
+  "suite": "final",
+  "suite_revision": "22ffed3f3",
+  "input": "INPUT.normal16",
+  "node": "node-A",
+  "allocation": "alloc-022",
+  "ranks": 8,
+  "omp": 8,
+  "allocated_gpus": 8,
+  "host_memory": "120G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 524.6163777280599,
+  "pair_order": 2
+}

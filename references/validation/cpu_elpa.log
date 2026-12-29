@@ -1,0 +1,682 @@
+[ 98%] Built target abacus_std_para
+1/1 Test #652: integrated_test ..................   Passed    0.02 sec
+  1/655 Test   #2: MODULE_BASE_atom_basis_view ...............................   Passed    0.05 sec
+  2/655 Test   #4: MODULE_BASE_basis_flattened_indexing ......................   Passed    0.05 sec
+  3/655 Test   #6: MODULE_BASE_container_ops_uts .............................   Passed    0.05 sec
+  4/655 Test   #7: MODULE_BASE_container_kernels_uts .........................   Passed    0.06 sec
+  5/655 Test   #9: MODULE_BASE_additional_coverage ...........................   Passed    0.05 sec
+  6/655 Test   #8: MODULE_BASE_CONTAINER_Unittests ...........................   Passed    0.19 sec
+  7/655 Test  #10: MODULE_BASE_csr_reader ....................................   Passed    0.15 sec
+  8/655 Test  #11: MODULE_BASE_filename ......................................   Passed    0.05 sec
+  9/655 Test  #12: MODULE_BASE_net_force .....................................   Passed    0.05 sec
+ 10/655 Test  #14: MODULE_BASE_complexmatrix_overflow ........................   Passed    0.05 sec
+ 11/655 Test  #13: MODULE_BASE_matrix_overflow ...............................   Passed    0.08 sec
+ 12/655 Test  #16: MODULE_BASE_sph_bessel_workspace ..........................   Passed    0.01 sec
+ 13/655 Test  #15: MODULE_BASE_memory_budget .................................   Passed    0.05 sec
+ 14/655 Test   #3: MODULE_BASE_parallel_blkcyc ...............................   Passed    4.76 sec
+ 15/655 Test  #17: MODULE_BASE_parallel_shared_memory ........................   Passed    4.40 sec
+ 16/655 Test   #1: MODULE_DFTU_op_mpi4 .......................................   Passed    6.10 sec
+ 17/655 Test   #5: MODULE_BASE_parallel_blkcyc_mpi ...........................   Passed    6.12 sec
+ 18/655 Test  #25: MODULE_BASE_omp_thread_guard ..............................   Passed    0.00 sec
+ 19/655 Test  #26: MODULE_BASE_opt_dcsrch ....................................   Passed    0.00 sec
+ 20/655 Test  #27: MODULE_BASE_math_bspline ..................................   Passed    0.00 sec
+ 21/655 Test  #28: MODULE_BASE_math_polyint ..................................   Passed    0.01 sec
+ 22/655 Test  #18: MODULE_BASE_parallel_shared_memory_mpi ....................   Passed    6.09 sec
+ 23/655 Test  #30: MODULE_BASE_math_sphbes ...................................   Passed    0.04 sec
+ 24/655 Test  #31: MODULE_BASE_math_sort .....................................   Passed    0.00 sec
+ 25/655 Test  #32: MODULE_BASE_math_ylmreal ..................................   Passed    0.05 sec
+ 26/655 Test  #19: MODULE_BASE_parallel_reduce ...............................   Passed    2.29 sec
+ 27/655 Test  #29: MODULE_BASE_lebedev_laikov ................................   Passed    0.95 sec
+ 28/655 Test  #34: MODULE_BASE_ylmreal .......................................   Passed    0.05 sec
+ 29/655 Test  #35: MODULE_BASE_math_chebyshev ................................   Passed    0.06 sec
+ 30/655 Test  #37: MODULE_BASE_math_erf_complex ..............................   Passed    0.05 sec
+ 31/655 Test  #38: MODULE_BASE_blas_connector ................................   Passed    0.05 sec
+ 32/655 Test  #39: MODULE_BASE_atom_in .......................................   Passed    0.00 sec
+ 33/655 Test  #40: MODULE_BASE_timer .........................................   Passed    0.01 sec
+ 34/655 Test  #41: MODULE_BASE_tool_quit .....................................   Passed    0.01 sec
+ 35/655 Test  #42: MODULE_BASE_tool_check ....................................   Passed    0.01 sec
+ 36/655 Test  #43: MODULE_BASE_memory ........................................   Passed    0.01 sec
+ 37/655 Test  #44: MODULE_BASE_global_function ...............................   Passed    0.04 sec
+ 38/655 Test  #45: MODULE_BASE_vector3 .......................................   Passed    0.00 sec
+ 39/655 Test  #46: MODULE_BASE_matrix3 .......................................   Passed    0.05 sec
+ 40/655 Test  #47: MODULE_BASE_intarray ......................................   Passed    0.00 sec
+ 41/655 Test  #48: MODULE_BASE_realarray .....................................   Passed    0.00 sec
+ 42/655 Test  #49: MODULE_BASE_matrix ........................................   Passed    0.05 sec
+ 43/655 Test  #50: MODULE_BASE_complexarray ..................................   Passed    0.01 sec
+ 44/655 Test  #51: MODULE_BASE_complexmatrix .................................   Passed    0.05 sec
+ 45/655 Test  #52: MODULE_BASE_sph_bessel_recursive ..........................   Passed    0.05 sec
+ 46/655 Test  #53: MODULE_BASE_mathzone ......................................   Passed    0.05 sec
+ 47/655 Test  #54: MODULE_BASE_mathzone_add1 .................................   Passed    0.07 sec
+ 48/655 Test  #33: MODULE_BASE_integral ......................................   Passed    1.23 sec
+ 49/655 Test  #55: MODULE_BASE_gram_schmidt_orth .............................   Passed    0.23 sec
+ 50/655 Test  #57: MODULE_BASE_container .....................................   Passed    0.01 sec
+ 51/655 Test  #56: MODULE_BASE_inverse_matrix ................................   Passed    0.07 sec
+ 52/655 Test  #58: MODULE_BASE_lapack_connector ..............................   Passed    0.07 sec
+ 53/655 Test  #20: MODULE_BASE_parallel_common ...............................   Passed    3.26 sec
+ 54/655 Test  #61: MODULE_BASE_ylm ...........................................   Passed    0.00 sec
+ 55/655 Test  #62: MODULE_BASE_global_file ...................................   Passed    0.01 sec
+ 56/655 Test  #63: MODULE_BASE_tool_title ....................................   Passed    0.01 sec
+ 57/655 Test  #64: MODULE_BASE_element_basis_index ...........................   Passed    0.00 sec
+ 58/655 Test  #65: MODULE_BASE_tool_threading ................................   Passed    0.00 sec
+ 59/655 Test  #66: MODULE_BASE_sph_bessel_tf .................................   Passed    5.18 sec
+ 60/655 Test  #67: MODULE_BASE_cubic_spline ..................................   Passed    0.05 sec
+ 61/655 Test  #68: MODULE_BASE_math_lib_info .................................   Passed    0.05 sec
+ 62/655 Test  #69: MODULE_BASE_clebsch_gordan_coeff_test .....................   Passed    0.05 sec
+ 63/655 Test  #70: MODULE_BASE_assoc_laguerre_test ...........................   Passed    0.05 sec
+ 64/655 Test  #71: MODULE_BASE_ndarray_test ..................................   Passed    0.00 sec
+ 65/655 Test  #72: MODULE_BASE_formatter_test ................................   Passed    0.00 sec
+ 66/655 Test  #73: MODULE_BASE_binstream .....................................***Failed    0.07 sec
+[ RUN      ] BinstreamTest.DelayedWriteFailureDetected
+[  FAILED  ] BinstreamTest.DelayedWriteFailureDetected (1 ms)
+[  PASSED  ] 5 tests.
+[  FAILED  ] BinstreamTest.DelayedWriteFailureDetected
+ 67/655 Test  #74: MODULE_BASE_sparse_matrix .................................   Passed    0.06 sec
+ 68/655 Test  #75: MODULE_BASE_file_reader ...................................   Passed    0.05 sec
+ 69/655 Test  #23: MODULE_BASE_parallel_domain_grid ..........................   Passed    8.04 sec
+ 70/655 Test  #59: MODULE_BASE_opt_cg ........................................   Passed    6.60 sec
+ 71/655 Test  #36: MODULE_BASE_math_chebyshev_mpi ............................   Passed    7.48 sec
+ 72/655 Test  #60: MODULE_BASE_opt_tn ........................................   Passed    6.63 sec
+ 73/655 Test  #22: MODULE_BASE_parallel_common_mpi ...........................   Passed    9.38 sec
+ 74/655 Test  #21: MODULE_BASE_parallel_reduce_mpi ...........................   Passed    9.97 sec
+ 75/655 Test  #24: MODULE_BASE_parallel_domain_grid_parallel .................   Passed   10.05 sec
+ 76/655 Test  #76: MODULE_BASE_ParaGlobal ....................................   Passed    5.35 sec
+ 77/655 Test  #84: MODULE_BASE_KERNELS_Unittests .............................   Passed    0.05 sec
+ 78/655 Test  #85: MODULE_BASE_MIXING_unittests ..............................   Passed    0.06 sec
+ 79/655 Test  #86: MODULE_BASE_DEVICE_Unittests ..............................   Passed    0.05 sec
+ 80/655 Test  #87: MODULE_BASE_GRID_test_delley ..............................   Passed    0.02 sec
+ 81/655 Test  #88: MODULE_BASE_GRID_test_radial ..............................   Passed    0.00 sec
+ 82/655 Test  #79: MODULE_BASE_parallel_device ...............................   Passed    4.87 sec
+ 83/655 Test  #90: MODULE_BASE_GRID_test_batch ...............................   Passed    0.00 sec
+ 84/655 Test  #91: MODULE_BASE_para_world ....................................   Passed    0.00 sec
+ 85/655 Test  #92: MODULE_BASE_para_collection ...............................   Passed    0.00 sec
+ 86/655 Test  #93: MODULE_BASE_para_kmesh_world ..............................   Passed    0.00 sec
+ 87/655 Test  #94: MODULE_BASE_para_pw_world .................................   Passed    0.00 sec
+ 88/655 Test  #95: MODULE_BASE_para_diag_world ...............................   Passed    0.00 sec
+ 89/655 Test  #96: MODULE_BASE_para_rgrid_world ..............................   Passed    0.00 sec
+ 90/655 Test  #97: MODULE_BASE_para_bgroup_world .............................   Passed    0.00 sec
+ 91/655 Test  #98: MODULE_BASE_para_matrix_world .............................   Passed    0.00 sec
+ 92/655 Test  #99: MODULE_BASE_para_mpi_func .................................   Passed    0.00 sec
+ 93/655 Test #100: MODULE_BASE_para_setup ....................................   Passed    0.00 sec
+ 94/655 Test  #78: MODULE_BASE_para_gemm .....................................   Passed    5.18 sec
+ 95/655 Test  #89: MODULE_BASE_GRID_test_partition ...........................   Passed    0.49 sec
+ 96/655 Test  #77: MODULE_BASE_parallel_global_test ..........................   Passed    6.31 sec
+ 97/655 Test  #80: MODULE_BASE_parallel_device_parallel ......................   Passed    6.06 sec
+ 98/655 Test  #82: MODULE_BASE_blacs_connector ...............................   Passed    4.83 sec
+ 99/655 Test  #81: MODULE_BASE_para_gemm_parallel ............................   Passed    6.08 sec
+100/655 Test  #83: MODULE_BASE_blacs_connector_test ..........................   Passed    6.38 sec
+101/655 Test #101: MODULE_BASE_para_world_mpi ................................   Passed    3.89 sec
+102/655 Test #103: MODULE_BASE_para_mpi_func_mpi .............................   Passed    4.57 sec
+103/655 Test #104: MODULE_BASE_para_setup_mpi ................................   Passed    3.89 sec
+104/655 Test #111: MODULE_CELL_SYMMETRY_rotation_spin ........................   Passed    0.05 sec
+105/655 Test #112: MODULE_CELL_SYMMETRY_rho_soc ..............................   Passed    0.05 sec
+106/655 Test #113: MODULE_CELL_NEIGHBOR_sltk_atom ............................   Passed    0.00 sec
+107/655 Test #102: MODULE_BASE_para_collection_mpi ...........................   Passed    4.73 sec
+108/655 Test #114: MODULE_CELL_NEIGHBOR_sltk_grid ............................   Passed    0.05 sec
+109/655 Test #115: MODULE_CELL_NEIGHBOR_sltk_atom_arrange ....................   Passed    0.07 sec
+110/655 Test #116: MODULE_CELL_NEIGHBOR_neighbor_search ......................   Passed    0.05 sec
+111/655 Test #117: MODULE_CELL_NEIGHBOR_bin_manager ..........................   Passed    0.06 sec
+112/655 Test #118: MODULE_CELL_NEIGHBOR_allocator_and_list ...................   Passed    0.05 sec
+113/655 Test #119: MODULE_CELL_NEIGHBOR_page_allocator .......................   Passed    0.05 sec
+114/655 Test #105: MODULE_BASE_para_world_mpi_test ...........................   Passed    5.69 sec
+115/655 Test #106: MODULE_BASE_para_collection_mpi_test ......................   Passed    5.83 sec
+116/655 Test #107: MODULE_BASE_para_mpi_func_mpi_test ........................   Passed    6.27 sec
+117/655 Test #124: MODULE_CELL_cell_geometry .................................   Passed    0.07 sec
+118/655 Test #108: MODULE_BASE_para_setup_mpi_test ...........................   Passed    7.25 sec
+119/655 Test #109: MODULE_CELL_SYMMETRY_analysis .............................   Passed    7.45 sec
+120/655 Test #110: MODULE_CELL_SYMMETRY_symtrz ...............................   Passed    6.90 sec
+121/655 Test #121: MODULE_CELL_NEIGHBOR_domain_decomposition_np1 .............   Passed    7.20 sec
+122/655 Test #120: MODULE_CELL_NEIGHBOR_mdcell_migrate_mpi ...................   Passed    7.48 sec
+123/655 Test #125: MODULE_CELL_mdcell_cif_io .................................   Passed    4.22 sec
+124/655 Test #130: MODULE_CELL_read_orb_boundary_test ........................   Passed    0.06 sec
+125/655 Test #131: MODULE_CELL_read_pp_upf201_so_test ........................   Passed    0.06 sec
+126/655 Test #132: MODULE_CELL_index_test ....................................   Passed    0.05 sec
+127/655 Test #133: MODULE_CELL_klist_validation_test .........................   Passed    0.09 sec
+128/655 Test #134: MODULE_CELL_read_species_malformed_test ...................   Passed    0.10 sec
+129/655 Test #122: MODULE_CELL_NEIGHBOR_domain_decomposition_np4 .............   Passed    5.96 sec
+130/655 Test #135: MODULE_CELL_read_atoms_malformed_test .....................   Passed    0.09 sec
+131/655 Test #136: MODULE_CELL_read_atoms_helper_test ........................   Passed    0.09 sec
+132/655 Test #139: MODULE_CELL_stru_frame_io .................................   Passed    0.06 sec
+133/655 Test #140: MODULE_CELL_read_pp .......................................   Passed    0.16 sec
+134/655 Test #141: MODULE_CELL_pseudo_nc .....................................   Passed    0.09 sec
+135/655 Test #123: MODULE_CELL_NEIGHBOR_mdcell_reader_np4 ....................   Passed    6.20 sec
+136/655 Test #127: MODULE_CELL_mdcell_adapter ................................   Passed    3.06 sec
+137/655 Test #126: MODULE_CELL_mdcell_cif_io_np2 .............................   Passed    4.42 sec
+138/655 Test #145: MODULE_CELL_reciprocal_grid_test ..........................   Passed    0.05 sec
+139/655 Test #144: MODULE_CELL_klist_test ....................................   Passed    0.54 sec
+140/655 Test #147: MODULE_CELL_little_group_test .............................   Passed    0.11 sec
+141/655 Test #146: MODULE_CELL_qlist_test ....................................   Passed    0.85 sec
+142/655 Test #128: MODULE_CELL_mdcell_adapter_np2 ............................   Passed    3.96 sec
+143/655 Test #137: MODULE_CELL_klist_para ....................................   Passed    4.20 sec
+144/655 Test #129: MODULE_CELL_mdcell_adapter_np4 ............................   Passed    4.77 sec
+145/655 Test #152: MODULE_CELL_unitcell_test .................................   Passed    0.05 sec
+146/655 Test #153: MODULE_CELL_cal_ux_test ...................................   Passed    0.05 sec
+147/655 Test #154: MODULE_CELL_read_orb_test .................................   Passed    0.05 sec
+148/655 Test #155: MODULE_CELL_update_cell_test ..............................   Passed    0.06 sec
+149/655 Test #156: MODULE_CELL_cell_tools_test ...............................   Passed    0.05 sec
+150/655 Test #157: MODULE_CELL_read_atom_species_test ........................   Passed    0.07 sec
+151/655 Test #158: MODULE_CELL_read_atoms_test ...............................   Passed    0.08 sec
+152/655 Test #159: MODULE_CELL_unitcell_index_test ...........................   Passed    0.05 sec
+153/655 Test #143: MODULE_CELL_atom_spec .....................................   Passed    4.16 sec
+154/655 Test #160: MODULE_CELL_print_cell_test ...............................   Passed    0.06 sec
+155/655 Test #142: MODULE_CELL_atom_pseudo ...................................   Passed    4.86 sec
+156/655 Test #138: MODULE_CELL_klist_para_np4 ................................   Passed    5.86 sec
+157/655 Test #148: MODULE_CELL_ParaKpoints ...................................   Passed    8.92 sec
+158/655 Test #162: MODULE_CELL_unitcell_test_para ............................   Passed    8.04 sec
+159/655 Test #149: MODULE_CELL_bcast_atom_pseudo_test ........................   Passed   10.81 sec
+160/655 Test #163: MODULE_CELL_unitcell_test_setupcell .......................   Passed    8.40 sec
+161/655 Test #150: MODULE_CELL_bcast_atom_spec_test ..........................   Passed   11.09 sec
+162/655 Test #165: MODULE_CELL_SEP_TEST ......................................   Passed    3.32 sec
+163/655 Test #164: MODULE_CELL_unitcell_test_parallel ........................   Passed    8.72 sec
+164/655 Test #166: MODULE_CELL_read_sep_parallel .............................   Passed    4.03 sec
+165/655 Test #167: MODULE_CELL_SEP_CELL_TEST .................................   Passed    4.95 sec
+166/655 Test #161: MODULE_CELL_unitcell_test_readpp ..........................   Passed   14.51 sec
+167/655 Test #174: MODULE_PSI_Unittests ......................................   Passed    0.05 sec
+168/655 Test #169: MODULE_CELL_magnetism .....................................   Passed    5.60 sec
+169/655 Test #168: MODULE_CELL_sep_cell_parallel .............................   Passed    5.92 sec
+170/655 Test #176: MODULE_ESTATE_charge_moments ..............................   Passed    0.05 sec
+171/655 Test #177: MODULE_ESTATE_band_window .................................   Passed    0.05 sec
+172/655 Test #170: MODULE_CELL_cif_io ........................................   Passed    5.18 sec
+173/655 Test #178: MODULE_ESTATE_pcc_0d ......................................   Passed    0.06 sec
+174/655 Test #179: MODULE_ESTATE_pcc_2d ......................................   Passed    0.05 sec
+175/655 Test #181: MODULE_ESTATE_Elecstate_Op_UTs ............................   Passed    0.05 sec
+176/655 Test #180: MODULE_ESTATE_pot_pcc .....................................   Passed    0.08 sec
+177/655 Test #182: MODULE_ESTATE_elecstate_occupy ............................   Passed    0.06 sec
+178/655 Test #183: MODULE_ESTATE_elecstate_fp_energy .........................   Passed    0.05 sec
+179/655 Test #184: MODULE_ESTATE_elecstate_print .............................   Passed    0.05 sec
+180/655 Test #186: MODULE_ESTATE_elecstate_pw ................................   Passed    0.05 sec
+181/655 Test #188: MODULE_ESTATE_potentials_base .............................   Passed    0.00 sec
+182/655 Test #189: MODULE_ESTATE_occ_matrix ..................................   Passed    0.05 sec
+183/655 Test #171: MODULE_CELL_cif_io_parallel ...............................   Passed    6.04 sec
+184/655 Test #191: MODULE_ESTATE_occ_comput ..................................   Passed    0.05 sec
+185/655 Test #192: MODULE_ESTATE_potentials_new ..............................   Passed    0.06 sec
+186/655 Test #172: MODULE_CELL_unitcell_test_pw ..............................   Passed    4.32 sec
+187/655 Test #194: MODULE_ESTATE_u_ramping ...................................   Passed    0.05 sec
+188/655 Test #151: MODULE_CELL_parallel_kpoints_test .........................   Passed   18.26 sec
+189/655 Test #196: MODULE_CHARGE_charge ......................................   Passed    0.06 sec
+190/655 Test #197: MODULE_CHARGE_extra .......................................   Passed    0.06 sec
+191/655 Test #198: MODULE_CHARGE_tools .......................................   Passed    0.05 sec
+192/655 Test #199: MODULE_CHARGE_uspp ........................................   Passed    0.05 sec
+193/655 Test #200: MODULE_CHARGE_precond .....................................   Passed    0.05 sec
+194/655 Test #201: MODULE_CHARGE_drho ........................................   Passed    0.05 sec
+195/655 Test #202: MODULE_CHARGE_drho_inner ..................................   Passed    0.05 sec
+196/655 Test #203: MODULE_CHARGE_mix_rho .....................................   Passed    0.06 sec
+197/655 Test #204: MODULE_CHARGE_mix .........................................   Passed    0.06 sec
+198/655 Test #205: MODULE_CHARGE_symm ........................................   Passed    0.05 sec
+199/655 Test #206: MODULE_CHARGE_symm_detail .................................   Passed    0.05 sec
+200/655 Test #207: MODULE_CHARGE_atomic_inner ................................   Passed    0.05 sec
+201/655 Test #208: MODULE_CHARGE_atomic ......................................   Passed    0.05 sec
+202/655 Test #209: MODULE_CHARGE_tau .........................................   Passed    0.06 sec
+203/655 Test #175: MODULE_PSI_init_test ......................................   Passed    4.24 sec
+204/655 Test #190: MODULE_ESTATE_occ_mixer ...................................   Passed    4.17 sec
+205/655 Test #187: MODULE_ESTATE_elecstate_energy ............................   Passed    4.29 sec
+206/655 Test #173: MODULE_CELL_unitcell_test_pw_para .........................   Passed    5.63 sec
+207/655 Test #193: MODULE_ESTATE_mixing_driver ...............................   Passed    3.62 sec
+208/655 Test #195: MODULE_CHARGE_rhog_io .....................................   Passed    3.17 sec
+209/655 Test #185: MODULE_ESTATE_elecstate_base ..............................   Passed    4.78 sec
+210/655 Test #218: MODULE_ESTATE_dm_soc_magnetization_roundtrip_test .........   Passed    0.05 sec
+211/655 Test #219: MODULE_CHARGE_dmr .........................................   Passed    0.05 sec
+212/655 Test #210: MODULE_CHARGE_parallel ....................................   Passed    1.80 sec
+213/655 Test #221: MODULE_HAMILT_vdwd3EvaluatorTest ..........................   Passed    0.06 sec
+214/655 Test #211: MODULE_CHARGE_parallel_4np ................................   Passed    2.31 sec
+215/655 Test #213: MODULE_ESTATE_edm_tddft ...................................   Passed    2.43 sec
+216/655 Test #215: MODULE_ESTATE_dm_constructor_test .........................   Passed    2.56 sec
+217/655 Test #217: MODULE_ESTATE_dm_cal_DMR_test .............................   Passed    2.66 sec
+218/655 Test #216: MODULE_ESTATE_dm_init_test ................................   Passed    2.73 sec
+219/655 Test #220: MODULE_DM_mixing_driver ...................................   Passed    2.78 sec
+220/655 Test #228: MODULE_HAMILT_sccs_cavity .................................   Passed    0.00 sec
+221/655 Test #229: MODULE_HAMILT_sccs_parameters .............................   Passed    0.05 sec
+222/655 Test #212: MODULE_CHARGE_rhog_io_4np .................................   Passed    3.48 sec
+223/655 Test #234: MODULE_HAMILT_RpaCutoffConfig .............................   Passed    0.05 sec
+224/655 Test #235: MODULE_HAMILT_XCTest_PBE ..................................   Passed    0.01 sec
+225/655 Test #236: MODULE_HAMILT_XCTest_HSE ..................................   Passed    0.01 sec
+226/655 Test #237: MODULE_HAMILT_XCTest_PZ_SPN ...............................   Passed    0.00 sec
+227/655 Test #238: MODULE_HAMILT_XCTest_GRADCORR .............................   Passed    0.05 sec
+228/655 Test #239: MODULE_HAMILT_XCTest_SCAN .................................   Passed    0.01 sec
+229/655 Test #223: MODULE_HAMILT_surchem_cal_epsilon .........................   Passed    2.26 sec
+230/655 Test #224: MODULE_HAMILT_surchem_cal_pseudo ..........................   Passed    2.21 sec
+231/655 Test #243: MODULE_HAMILT_XCTest_SCANL_LAPL ...........................   Passed    0.01 sec
+232/655 Test #244: MODULE_HAMILT_XCTest_LAPL .................................   Passed    0.07 sec
+233/655 Test #245: MODULE_HAMILT_XC_Functional_UTs ...........................   Passed    0.07 sec
+234/655 Test #246: MODULE_HAMILT_XCTest_NCGGA_RADIAL .........................   Passed    0.00 sec
+235/655 Test #225: MODULE_HAMILT_surchem_cal_totn ............................   Passed    2.46 sec
+236/655 Test #227: MODULE_HAMILT_surchem_cal_vel .............................   Passed    3.24 sec
+237/655 Test #226: MODULE_HAMILT_surchem_cal_vcav ............................   Passed    3.30 sec
+238/655 Test #222: MODULE_HAMILT_vdwTest .....................................   Passed    5.32 sec
+239/655 Test #249: MODULE_LCAO_hcontainer_folding_test .......................   Passed    0.07 sec
+240/655 Test #240: MODULE_HAMILT_XCTest_VXC ..................................   Passed    4.18 sec
+241/655 Test #254: MODULE_LCAO_hcontainer_add_value_test .....................   Passed    0.07 sec
+242/655 Test #255: MODULE_LCAO_gint_common_test ..............................   Passed    0.07 sec
+243/655 Test #256: MODULE_LCAO_gint_precision_test ...........................   Passed    0.07 sec
+244/655 Test #257: MODULE_LCAO_gint_prec_ctrl_test ...........................   Passed    0.05 sec
+245/655 Test #258: MODULE_HAMILT_ewald_dnrm2 .................................   Passed    0.00 sec
+246/655 Test #259: MODULE_HAMILT_ewald_rgen ..................................   Passed    0.05 sec
+247/655 Test #260: MODULE_PW_radial_proj_test ................................   Passed    0.06 sec
+248/655 Test #261: MODULE_PW_projgen_test ....................................   Passed    0.05 sec
+249/655 Test #262: MODULE_PW_onsite_proj_channels ............................   Passed    0.00 sec
+250/655 Test #247: MODULE_LCAO_hcontainer_test ...............................   Passed    4.28 sec
+251/655 Test #265: MODULE_PW_pwdft_soc .......................................   Passed    0.08 sec
+252/655 Test #248: MODULE_LCAO_hcontainer_complex_test .......................   Passed    4.34 sec
+253/655 Test #267: MODULE_PW_test_dftu_pw_tools ..............................   Passed    0.05 sec
+254/655 Test #268: MODULE_PW_structure_factor_test ...........................   Passed    0.05 sec
+255/655 Test #269: MODULE_PW_pw_hybrid_source ................................   Passed    0.07 sec
+256/655 Test #270: MODULE_PW_nonlocal_maths ..................................   Passed    0.05 sec
+257/655 Test #271: MODULE_PW_op_pw_meta ......................................   Passed    0.05 sec
+258/655 Test #241: MODULE_HAMILT_XCTest_NCGGA_DISCRETE_FD ....................   Passed    5.83 sec
+259/655 Test #250: MODULE_LCAO_hcontainer_transfer_test ......................   Passed    4.84 sec
+260/655 Test #252: MODULE_LCAO_hcontainer_output_test ........................   Passed    5.17 sec
+261/655 Test #263: MODULE_PW_stress_ewa ......................................   Passed    6.42 sec
+262/655 Test #276: MODULE_PW_elecond .........................................   Passed    0.05 sec
+263/655 Test #277: deltaspin_force_cpu_test ..................................   Passed    0.00 sec
+264/655 Test #278: deltaspin_stress_cpu_test .................................   Passed    0.00 sec
+265/655 Test #279: MODULE_PW_Hamilt_Kernels_UTs ..............................   Passed    0.05 sec
+266/655 Test #280: onsite_op_test ............................................   Passed    0.05 sec
+267/655 Test #272: MODULE_PW_setup_dftu_pw ...................................   Passed    5.96 sec
+268/655 Test #282: MODULE_PW_sto_func ........................................   Passed    0.00 sec
+269/655 Test #283: MODULE_PW_Sto_Tool_UTs ....................................   Passed    0.05 sec
+270/655 Test #284: MODULE_PW_Sto_Hamilt_UTs ..................................   Passed    0.05 sec
+271/655 Test #273: MODULE_PW_op_pw_exx .......................................   Passed    6.11 sec
+272/655 Test #266: MODULE_PW_dftu_base_test ..................................   Passed    7.09 sec
+273/655 Test #281: MODULE_PW_OfDFT ...........................................   Passed    2.17 sec
+274/655 Test #274: MODULE_PW_stress_exx ......................................   Passed    5.83 sec
+275/655 Test #289: MODULE_DFPT_session_serial ................................   Passed    0.14 sec
+276/655 Test #290: MODULE_DFPT_pert_serial ...................................   Passed    0.35 sec
+277/655 Test #285: MODULE_PW_Sto_HSolver_UTs .................................   Passed    1.97 sec
+278/655 Test #293: MODULE_DFPT_q0_serial .....................................   Passed    0.09 sec
+279/655 Test #294: MODULE_DFPT_write_dyn_serial ..............................   Passed    0.06 sec
+280/655 Test #295: MODULE_DFPT_xc_analytic_serial ............................   Passed    0.11 sec
+281/655 Test #296: MODULE_DFPT_response_serial ...............................   Passed    0.33 sec
+282/655 Test #297: MODULE_DFPT_symm_serial ...................................   Passed    0.05 sec
+283/655 Test #291: MODULE_DFPT_rho_serial ....................................   Passed    1.88 sec
+284/655 Test #286: MODULE_PW_sto_wfc_output ..................................   Passed    3.06 sec
+285/655 Test #299: MODULE_DFPT_kq_basis_test .................................   Passed    0.15 sec
+286/655 Test #292: MODULE_DFPT_phon_serial ...................................   Passed    1.76 sec
+287/655 Test #300: MODULE_DFPT_stern_test ....................................   Passed    0.10 sec
+288/655 Test #301: MODULE_DFPT_pw_run_test ...................................   Passed    0.38 sec
+289/655 Test #298: MODULE_DFPT_pw_data_test ..................................   Passed    1.26 sec
+290/655 Test #288: MODULE_DFPT_hamilt_shift_test .............................   Passed    3.54 sec
+291/655 Test #275: MODULE_PW_op_pw_vel .......................................   Passed    8.91 sec
+292/655 Test #251: MODULE_LCAO_hcontainer_para_test ..........................   Passed   15.27 sec
+293/655 Test #302: MODULE_PW_cn_solver .......................................   Passed    5.45 sec
+294/655 Test #304: MODULE_LCAO_tddft_evolve_psi_test .........................   Passed    5.48 sec
+295/655 Test #306: MODULE_LCAO_tddft_band_energy_test ........................   Passed    5.20 sec
+296/655 Test #310: MODULE_LCAO_tddft_rad_interp_test .........................   Passed    0.05 sec
+297/655 Test #303: MODULE_PW_td_observables ..................................   Passed    5.88 sec
+298/655 Test #316: MODULE_DFTU_full_dc .......................................   Passed    0.00 sec
+299/655 Test #317: MODULE_DFTU_pots ..........................................   Passed    0.05 sec
+300/655 Test #305: MODULE_LCAO_tddft_middle_hamilt_test ......................   Passed    5.43 sec
+301/655 Test #318: MODULE_DFTU_energy ........................................   Passed    0.05 sec
+302/655 Test #320: MODULE_DFTU_for_r .........................................   Passed    0.05 sec
+303/655 Test #319: MODULE_DFTU_op_legacy .....................................   Passed    0.07 sec
+304/655 Test #321: MODULE_DFTU_str_r .........................................   Passed    0.05 sec
+305/655 Test #322: MODULE_DFTU_folding .......................................   Passed    0.05 sec
+306/655 Test #323: MODULE_DFTU_fs_r ..........................................   Passed    0.05 sec
+307/655 Test #324: MODULE_DFTU_fs_reduce .....................................   Passed    0.05 sec
+308/655 Test #325: MODULE_DFTU_fs_k ..........................................   Passed    0.05 sec
+309/655 Test #326: MODULE_DFTU_fs_accum ......................................   Passed    0.05 sec
+310/655 Test #307: MODULE_LCAO_tddft_norm_psi_test ...........................   Passed    5.19 sec
+311/655 Test #308: MODULE_LCAO_tddft_upsi_test ...............................   Passed    4.25 sec
+312/655 Test #330: MODULE_LCAO_deltaspin_basic_func_test .....................   Passed    0.05 sec
+313/655 Test #230: MODULE_HAMILT_sccs_poisson ................................   Passed   22.51 sec
+314/655 Test #332: deltaspin_pw_test .........................................   Passed    0.05 sec
+315/655 Test #331: MODULE_LCAO_deltaspin_spin_constrain_test .................   Passed    0.07 sec
+316/655 Test #333: deltaspin_core_test .......................................   Passed    0.05 sec
+317/655 Test #334: test_lambda_loop_helper ...................................   Passed    0.05 sec
+318/655 Test #335: MODULE_LCAO_deltaspin_state_test ..........................   Passed    0.05 sec
+319/655 Test #336: MODULE_LCAO_deltaspin_template_helpers ....................   Passed    0.05 sec
+320/655 Test #338: MODULE_LCAO_pos_op_csr_test ...............................   Passed    0.05 sec
+321/655 Test #309: MODULE_LCAO_tddft_propagator_test .........................   Passed    2.12 sec
+322/655 Test #340: MODULE_LCAO_ovlp_block ....................................   Passed    0.05 sec
+323/655 Test #311: MODULE_LCAO_tddft_boundary_fix ............................   Passed    2.87 sec
+324/655 Test #328: MODULE_DFTU_ijr ...........................................   Passed    2.97 sec
+325/655 Test #327: MODULE_DFTU_op ............................................   Passed    3.20 sec
+326/655 Test #329: MODULE_DFTU_base_io .......................................   Passed    3.18 sec
+327/655 Test #337: MODULE_LCAO_angmom_op_mat_test ............................   Passed    3.08 sec
+328/655 Test #339: MODULE_BSE_solver_test ....................................   Passed    3.11 sec
+329/655 Test #341: MODULE_LCAO_operator_overlap_test .........................   Passed    2.52 sec
+330/655 Test #342: MODULE_LCAO_operator_overlap_serial_test ..................   Passed    2.00 sec
+331/655 Test #343: MODULE_LCAO_operator_overlap_cd_test ......................   Passed    2.32 sec
+332/655 Test #344: MODULE_LCAO_operator_ekinetic_test ........................   Passed    2.69 sec
+333/655 Test #350: MODULE_LCAO_radial_tables .................................   Passed    0.65 sec
+334/655 Test #345: MODULE_LCAO_operator_ekinetic_serial_test .................   Passed    3.08 sec
+335/655 Test #346: MODULE_LCAO_operator_nonlocal_test ........................   Passed    4.19 sec
+336/655 Test #347: MODULE_LCAO_operator_T_NL_cd_test .........................   Passed    4.12 sec
+337/655 Test #354: MODULE_LCAO_integral_reuse ................................   Passed    0.31 sec
+338/655 Test #349: MODULE_RI_RS_host .........................................   Passed    4.24 sec
+339/655 Test #352: MODULE_LCAO_output_hcontainer_consistency_test ............   Passed    3.89 sec
+340/655 Test #351: MODULE_LCAO_init_dm_from_file_test ........................   Passed    3.97 sec
+341/655 Test #353: MODULE_LCAO_init_chg_hr_error_test ........................   Passed    4.14 sec
+342/655 Test #355: MODULE_LCAO_shared_radial_tables ..........................   Passed    3.86 sec
+343/655 Test #357: MODULE_HSOLVER_dav_subspace ...............................   Passed    4.31 sec
+344/655 Test #359: MODULE_HSOLVER_lobpcg .....................................   Passed    5.40 sec
+345/655 Test #360: MODULE_HSOLVER_parak2d_test ...............................   Passed    4.35 sec
+346/655 Test #363: MODULE_HSOLVER_cg_float ...................................   Passed    2.84 sec
+347/655 Test #362: MODULE_HSOLVER_cg .........................................   Passed    4.19 sec
+348/655 Test #368: MODULE_HSOLVER_base .......................................   Passed    0.05 sec
+349/655 Test #361: MODULE_HSOLVER_bpcg .......................................   Passed    5.44 sec
+350/655 Test #364: MODULE_HSOLVER_dav ........................................   Passed    3.09 sec
+351/655 Test #315: MODULE_LCAO_tddft_snap_psibeta_half_test ..................   Passed   19.99 sec
+352/655 Test #366: MODULE_HSOLVER_cg_real ....................................   Passed    5.67 sec
+353/655 Test #365: MODULE_HSOLVER_dav_float ..................................   Passed    6.25 sec
+354/655 Test #367: MODULE_HSOLVER_dav_real ...................................   Passed    6.13 sec
+355/655 Test #371: MODULE_HSOLVER_diago_scalapack ............................   Passed    5.34 sec
+356/655 Test #370: MODULE_HSOLVER_LCAO .......................................   Passed    7.38 sec
+357/655 Test #373: MODULE_HSOLVER_LCAO_sk_cut ................................   Passed    3.72 sec
+358/655 Test #372: MODULE_HSOLVER_diago_pxxxgvx ..............................   Passed    4.06 sec
+359/655 Test #375: MODULE_HSOLVER_ppcg .......................................   Passed    4.21 sec
+360/655 Test #376: MODULE_HSOLVER_ppcg_float .................................   Passed    4.12 sec
+361/655 Test #381: MODULE_HSOLVER_diago_hs_parallel ..........................   Passed    3.96 sec
+362/655 Test #382: MODULE_HSOLVER_linear_trans ...............................   Passed    3.22 sec
+363/655 Test #383: MODULE_HSOLVER_para_linear_trans ..........................   Passed    3.59 sec
+364/655 Test #390: MODULE_HSOLVER_empty_blocks ...............................   Passed    3.85 sec
+365/655 Test #385: MODULE_HSOLVER_parak2d_test_parallel ......................   Passed    6.45 sec
+366/655 Test #392: MODULE_HSOLVER_linalg .....................................   Passed    5.37 sec
+367/655 Test #394: MODULE_AO_ORB_nonlocal_test ...............................   Passed    4.12 sec
+368/655 Test #384: MODULE_HSOLVER_cg_parallel ................................   Passed   10.37 sec
+369/655 Test #395: MODULE_AO_ORB_read_test ...................................   Passed    5.85 sec
+370/655 Test #396: MODULE_AO_parallel_orbitals_test ..........................   Passed    5.40 sec
+371/655 Test #400: MODULE_AO_gaunt_table .....................................   Passed    0.06 sec
+372/655 Test #386: MODULE_HSOLVER_dav_parallel ...............................   Passed   14.45 sec
+373/655 Test #398: MODULE_AO_parallel_orbitals_composition_test ..............   Passed    5.65 sec
+374/655 Test #403: MODULE_NAO_smoothgen_test .................................   Passed    0.05 sec
+375/655 Test #404: MODULE_NAO_radial_set .....................................   Passed    0.05 sec
+376/655 Test #401: MODULE_AO_ORB_nonlocal_lm_test ............................   Passed    3.20 sec
+377/655 Test #406: MODULE_NAO_hydrogen_radials ...............................   Passed    0.08 sec
+378/655 Test #405: MODULE_NAO_two_center_bundle_projectors ...................   Passed    2.57 sec
+379/655 Test #402: MODULE_AO_ORB_atomic_lm_test ..............................   Passed    3.36 sec
+380/655 Test #407: MODULE_NAO_sphbes_radials .................................   Passed    4.49 sec
+381/655 Test #387: MODULE_HSOLVER_LCAO_parallel ..............................   Passed   21.94 sec
+382/655 Test #411: MODULE_NAO_atomic_radials .................................   Passed    6.73 sec
+383/655 Test #410: MODULE_NAO_numerical_radial ...............................   Passed    8.02 sec
+384/655 Test #397: MODULE_AO_parallel_orbitals_test_para .....................   Passed   20.31 sec
+385/655 Test #408: MODULE_NAO_two_center_table ...............................   Passed   12.67 sec
+386/655 Test #409: MODULE_NAO_two_center_integrator ..........................   Passed   13.33 sec
+387/655 Test #399: MODULE_AO_parallel_orbitals_composition_test_para .........   Passed   19.68 sec
+388/655 Test #417: MODULE_MD_func ............................................   Passed    0.06 sec
+389/655 Test #418: MODULE_MD_SNAP_model ......................................   Passed    0.02 sec
+390/655 Test #419: MODULE_MD_SNAP_cg .........................................   Passed    0.00 sec
+391/655 Test #420: MODULE_MD_SNAP_descriptor .................................   Passed    0.07 sec
+392/655 Test #421: MODULE_MD_SNAP_calculator .................................   Passed    0.07 sec
+393/655 Test #422: MODULE_MD_lj_forcefield ...................................   Passed    0.05 sec
+394/655 Test #423: MODULE_MD_snap_forcefield .................................   Passed    2.27 sec
+395/655 Test #424: MODULE_MD_dp_forcefield ...................................   Passed    0.05 sec
+396/655 Test #425: MODULE_MD_dp_aparam .......................................   Passed    0.00 sec
+397/655 Test #426: MODULE_MD_nep_forcefield ..................................   Passed    0.05 sec
+398/655 Test #427: MODULE_MD_fire ............................................   Passed    0.05 sec
+399/655 Test #428: MODULE_MD_base ............................................   Passed    0.05 sec
+400/655 Test #429: MODULE_MD_verlet ..........................................   Passed    0.05 sec
+401/655 Test #430: MODULE_MD_nhc .............................................   Passed    0.06 sec
+402/655 Test #412: MODULE_NAO_beta_radials ...................................   Passed    5.84 sec
+403/655 Test #431: MODULE_MD_msst ............................................   Passed    0.05 sec
+404/655 Test #433: MODULE_MD_final_step ......................................   Passed    0.00 sec
+405/655 Test #413: MODULE_NAO_pswfc_radials ..................................   Passed    5.79 sec
+406/655 Test #432: MODULE_MD_lgv .............................................   Passed    0.05 sec
+407/655 Test #414: MODULE_NAO_radial_collection ..............................   Passed    5.41 sec
+408/655 Test #415: MODULE_NAO_real_gaunt_table ...............................   Passed    5.34 sec
+409/655 Test #416: MODULE_NAO_two_center_bundle ..............................   Passed    4.81 sec
+410/655 Test #434: MODULE_MD_lj_forcefield_mpi ...............................   Passed    4.18 sec
+411/655 Test #448: MODULE_PW_grid_geometry ...................................   Passed    0.05 sec
+412/655 Test #449: MODULE_PW_basis_pw_serial .................................   Passed    0.07 sec
+413/655 Test #450: MODULE_PW_basis_pw_k_serial ...............................   Passed    0.05 sec
+414/655 Test #436: MODULE_MD_base_mpi ........................................   Passed    4.39 sec
+415/655 Test #440: INTEGRATION_MD_RT_boundary ................................   Passed    3.73 sec
+416/655 Test #444: MODULE_LCAO_tddft_td_folding ..............................   Passed    3.40 sec
+417/655 Test #454: MODULE_PW_PW_Kernels_UTs ..................................   Passed    0.05 sec
+418/655 Test #455: MODULE_ESOLVER_dfpt_pw ....................................   Passed    0.15 sec
+419/655 Test #456: MODULE_ESOLVER_forcefields ................................   Passed    0.05 sec
+420/655 Test #457: MODULE_IO_availability ....................................   Passed    0.00 sec
+421/655 Test #458: MODULE_IO_input_domain ....................................   Passed    0.00 sec
+422/655 Test #437: MODULE_MD_base_mpi_np4 ....................................   Passed    5.53 sec
+423/655 Test #435: MODULE_MD_lj_forcefield_mpi_np4 ...........................   Passed    5.59 sec
+424/655 Test #461: MODULE_IO_dense_text_body_test ............................   Passed    0.01 sec
+425/655 Test #451: MODULE_PW_pw_test .........................................   Passed    2.78 sec
+426/655 Test #452: MODULE_PW_pw_test_parallel ................................   Passed    3.70 sec
+427/655 Test #459: MODULE_IO_hsk_writer_test .................................   Passed    3.21 sec
+428/655 Test #453: MODULE_PW_pw_test_parallel_4np ............................   Passed    3.75 sec
+429/655 Test #462: MODULE_IO_lat_r_csr_test ..................................   Passed    2.97 sec
+430/655 Test #460: MODULE_IO_hsk_writer_test_parallel ........................   Passed    3.72 sec
+431/655 Test #463: MODULE_IO_vxc_op_tools_test ...............................   Passed    4.18 sec
+432/655 Test #464: MODULE_IO_hs_dense_io_test ................................   Passed    4.58 sec
+433/655 Test #470: MODULE_IO_output_mat_sparse_test ..........................   Passed    0.07 sec
+434/655 Test #466: MODULE_IO_hsr_writer_test .................................   Passed    4.82 sec
+435/655 Test #369: MODULE_HSOLVER_pw .........................................   Passed   58.45 sec
+436/655 Test #471: MODULE_IO_read_input_serial ...............................   Passed    1.09 sec
+437/655 Test #465: MODULE_IO_hs_dense_io_test_parallel .......................   Passed    5.63 sec
+438/655 Test #475: MODULE_IO_read_input_tool .................................   Passed    0.00 sec
+439/655 Test #468: MODULE_IO_hs_sparse_io_test ...............................   Passed    4.69 sec
+440/655 Test #477: MODULE_IO_read_cube .......................................   Passed    0.07 sec
+441/655 Test #476: MODULE_IO_rho_io ..........................................   Passed    0.20 sec
+442/655 Test #478: MODULE_IO_system_variable_test ............................   Passed    0.08 sec
+443/655 Test #480: MODULE_IO_parse_command_line_test .........................   Passed    0.00 sec
+444/655 Test #481: MODULE_IO_spin_tag ........................................   Passed    0.00 sec
+445/655 Test #482: MODULE_IO_wannier_spinor ..................................   Passed    0.00 sec
+446/655 Test #483: MODULE_IO_dftu_dc_check ...................................   Passed    0.00 sec
+447/655 Test #484: MODULE_IO_libxc_r_suffix ..................................   Passed    0.00 sec
+448/655 Test #485: MODULE_IO_frame_append ....................................   Passed    0.00 sec
+449/655 Test #486: MODULE_IO_provenance_header ...............................   Passed    0.00 sec
+450/655 Test #474: MODULE_IO_input_default ...................................   Passed    0.61 sec
+451/655 Test #467: MODULE_IO_hsr_writer_test_parallel ........................   Passed    6.15 sec
+452/655 Test #469: MODULE_IO_dhs_sparse_writer_test ..........................   Passed    4.07 sec
+453/655 Test #473: MODULE_IO_input_domain_reader .............................   Passed    2.48 sec
+454/655 Test #531: MODULE_IO_output_test .....................................   Passed    0.07 sec
+455/655 Test #532: MODULE_IO_td_efield_io_test ...............................   Passed    0.09 sec
+456/655 Test #533: MODULE_IO_td_vecpot_io_test ...............................   Passed    0.08 sec
+457/655 Test #472: MODULE_IO_read_item_serial ................................   Passed    3.97 sec
+458/655 Test #535: MODULE_IO_print_info ......................................   Passed    0.07 sec
+459/655 Test #479: MODULE_IO_write_bands .....................................   Passed    5.40 sec
+460/655 Test #529: MODULE_IO_read_exit_file_test .............................   Passed    5.19 sec
+461/655 Test #534: MODULE_IO_write_eig_occ_test ..............................   Passed    4.47 sec
+462/655 Test #539: MODULE_IO_parse_args ......................................   Passed    0.12 sec
+463/655 Test #540: MODULE_IO_test_read_input_sys .............................   Passed    0.05 sec
+464/655 Test #541: MODULE_IO_input_help_test .................................   Passed    0.10 sec
+465/655 Test #536: MODULE_IO_write_wfc_nao ...................................   Passed    5.66 sec
+466/655 Test #530: MODULE_IO_read_exit_file_test_para_4 ......................   Passed    8.20 sec
+467/655 Test #527: MODULE_IO_input_test_para .................................   Passed    9.74 sec
+468/655 Test #528: MODULE_IO_input_test_para_4 ...............................   Passed   10.91 sec
+469/655 Test #538: MODULE_IO_write_orb_info ..................................   Passed    5.54 sec
+470/655 Test #542: MODULE_IO_bessel_basis_test ...............................   Passed    4.99 sec
+471/655 Test #537: MODULE_IO_write_wfc_nao_para ..............................   Passed    7.45 sec
+472/655 Test #543: MODULE_IO_output_log_test .................................   Passed    5.31 sec
+473/655 Test #544: MODULE_IO_to_qo_test ......................................   Passed    5.77 sec
+474/655 Test #547: MODULE_IO_read_wf2rho_pw_test .............................   Passed    4.10 sec
+475/655 Test #545: MODULE_IO_read_wfc_pw_test ................................   Passed    6.16 sec
+476/655 Test #548: MODULE_IO_write_wfc_pw_test ...............................   Passed    3.77 sec
+477/655 Test #546: MODULE_IO_read_wfc_pw_test_parallel .......................   Passed    5.14 sec
+478/655 Test #549: MODULE_IO_read_wf2rho_pw_parallel .........................   Passed    3.74 sec
+479/655 Test #556: MODULE_IO_write_dmr_test ..................................   Passed    0.05 sec
+480/655 Test #552: MODULE_IO_orb_io_test .....................................   Passed    3.29 sec
+481/655 Test #554: MODULE_IO_write_dmk .......................................   Passed    3.66 sec
+482/655 Test #550: MODULE_IO_numerical_basis_test ............................   Passed    6.26 sec
+483/655 Test #557: MODULE_IO_read_wfc_nao_test ...............................   Passed    4.24 sec
+484/655 Test #553: MODULE_IO_orb_io_test_parallel ............................   Passed    5.57 sec
+485/655 Test #562: MODULE_IO_write_elf_logic_test ............................   Passed    0.00 sec
+486/655 Test #555: MODULE_IO_write_dmk_parallel ..............................   Passed    5.22 sec
+487/655 Test #564: MODULE_DOS_write_dos_pw ...................................   Passed    0.07 sec
+488/655 Test #565: MODULE_DOS_write_pdos_text ................................   Passed    0.06 sec
+489/655 Test #566: MODULE_DOS_pdos_npy_roundtrip .............................***Skipped   0.03 sec
+490/655 Test #567: MODULE_RELAX_socket_ipi_test ..............................   Passed    0.02 sec
+491/655 Test #568: MODULE_RELAX_socket_frame_test ............................   Passed    0.00 sec
+492/655 Test #563: MODULE_DOS_cal_dos ........................................   Passed    0.38 sec
+493/655 Test #570: MODULE_RELAX_line_search_test .............................   Passed    0.00 sec
+494/655 Test #571: MODULE_RELAX_matrix_methods_test ..........................   Passed    0.00 sec
+495/655 Test #572: MODULE_RELAX_cg_base_test .................................   Passed    0.00 sec
+496/655 Test #573: MODULE_RELAX_relax_sync_test ..............................   Passed    0.01 sec
+497/655 Test #574: MODULE_RELAX_lat_change_method_test .......................   Passed    0.07 sec
+498/655 Test #575: MODULE_RELAX_lattice_change_basic_test ....................   Passed    0.06 sec
+499/655 Test #576: MODULE_RELAX_lattice_change_cg_test .......................   Passed    0.06 sec
+500/655 Test #577: MODULE_RELAX_bfgs_basic_test ..............................   Passed    0.06 sec
+501/655 Test #578: MODULE_RELAX_ions_move_bfgs2_test .........................   Passed    0.07 sec
+502/655 Test #579: MODULE_RELAX_ions_move_basic_test .........................   Passed    0.06 sec
+503/655 Test #580: MODULE_RELAX_ions_move_bfgs_test ..........................   Passed    0.06 sec
+504/655 Test #581: MODULE_RELAX_ions_move_methods_test .......................   Passed    0.05 sec
+505/655 Test #582: MODULE_RELAX_ions_move_cg_test ............................   Passed    0.08 sec
+506/655 Test #583: MODULE_RELAX_ions_move_sd_test ............................   Passed    0.07 sec
+507/655 Test #584: MODULE_RELAX_relax_history_test ...........................   Passed    0.00 sec
+508/655 Test #585: MODULE_RELAX_relax_stru_io_test ...........................   Passed    0.07 sec
+509/655 Test #586: MODULE_RELAX_ions_move_lbfgs_test .........................   Passed    0.05 sec
+510/655 Test #587: MODULE_RELAX_relax_nsync_test .............................   Passed    0.06 sec
+511/655 Test #559: MODULE_IO_restart_exx_csr_test ............................   Passed    4.37 sec
+512/655 Test #558: MODULE_IO_read_wfc_nao_test_parallel ......................   Passed    7.05 sec
+513/655 Test #560: MODULE_IO_restart_exx_csr_test_parallel ...................   Passed    6.42 sec
+514/655 Test #348: MODULE_LCAO_operators_para_test ...........................   Passed   97.05 sec
+515/655 Test #592: MODULE_RI_EXX_SYMMETRY_symrot_writer ......................   Passed    0.06 sec
+516/655 Test #593: MODULE_RI_smooth_cut_coulomb ..............................   Passed    0.01 sec
+517/655 Test #594: MODULE_RI_exx_spin_pair ...................................   Passed    0.00 sec
+518/655 Test #561: MODULE_IO_restart_exx_csr_test_parallel4 ..................   Passed    6.90 sec
+519/655 Test #597: MODULE_RI_lri_cv_tools ....................................   Passed    0.05 sec
+520/655 Test #588: MODULE_RELAX_relax_driver_test ............................   Passed    5.15 sec
+521/655 Test #569: MODULE_RELAX_socket_driver_test ...........................   Passed    6.30 sec
+522/655 Test #590: MODULE_RI_EXX_SYMMETRY_abf_rotation .......................   Passed    2.66 sec
+523/655 Test #589: MODULE_RI_EXX_SYMMETRY_rotation ...........................   Passed    4.50 sec
+524/655 Test #602: MODULE_RI_ri_util .........................................   Passed    0.05 sec
+525/655 Test #603: MODULE_RI_dm_mixing_test ..................................   Passed    0.05 sec
+526/655 Test #604: MODULE_RI_ri_cv_io_test ...................................   Passed    0.05 sec
+527/655 Test #605: MODULE_RI_abfs_vector3_order ..............................   Passed    0.00 sec
+528/655 Test #606: MODULE_RI_ewald_gamma_g0 ..................................   Passed    0.00 sec
+529/655 Test #591: MODULE_RI_EXX_SYMMETRY_nspin4_restore .....................   Passed    2.19 sec
+530/655 Test #608: MODULE_RI_hybrid_gauge_phase_test .........................   Passed    0.05 sec
+531/655 Test #609: MODULE_RI_hybrid_image_domain_test ........................   Passed    0.05 sec
+532/655 Test #610: MODULE_RI_exx_info_test ...................................   Passed    0.05 sec
+533/655 Test #611: MODULE_RPA_librpa_stru_symmetry_test ......................   Passed    0.05 sec
+534/655 Test #612: MODULE_RPA_rpa_lri_detail_test ............................   Passed    0.05 sec
+535/655 Test #613: MODULE_RPA_rpa_lri_band_io_test ...........................   Passed    0.05 sec
+536/655 Test #614: MODULE_LR_lr_util_phys_test ...............................   Passed    0.05 sec
+537/655 Test #595: MODULE_RI_exx_distribution ................................   Passed    1.98 sec
+538/655 Test #616: MODULE_LR_lr_util_pp ......................................   Passed    0.05 sec
+539/655 Test #617: MODULE_LR_spectrum_mo_output_test .........................   Passed    0.05 sec
+540/655 Test #599: MODULE_RI_exx_workspace ...................................   Passed    2.18 sec
+541/655 Test #598: MODULE_RI_lri_cv ..........................................   Passed    2.32 sec
+542/655 Test #601: MODULE_RI_exx_lri .........................................   Passed    2.20 sec
+543/655 Test #607: MODULE_RI_invmat_ri .......................................   Passed    2.06 sec
+544/655 Test #600: MODULE_RI_ewald_vq ........................................   Passed    2.64 sec
+545/655 Test #615: MODULE_LR_lr_util_algo_test ...............................   Passed    2.09 sec
+546/655 Test #625: MODULE_LR_xc_kxc ..........................................   Passed    0.00 sec
+547/655 Test #618: MODULE_LR_ao_to_mo_test ...................................   Passed    1.98 sec
+548/655 Test #626: MODULE_LR_exx_projection ..................................   Passed    0.07 sec
+549/655 Test #627: MODULE_LR_grad_degen ......................................   Passed    0.06 sec
+550/655 Test #619: MODULE_LR_CVCX_test .......................................   Passed    6.66 sec
+551/655 Test #620: MODULE_LR_empty_blocks ....................................   Passed    7.34 sec
+552/655 Test #632: MODULE_LR_state_group .....................................   Passed    0.05 sec
+553/655 Test #623: MODULE_LR_dm_diff_test ....................................   Passed    7.34 sec
+554/655 Test #624: MODULE_LR_ri_benchmark_test ...............................   Passed    7.32 sec
+555/655 Test #622: MODULE_LR_dm_trans_test ...................................   Passed    7.46 sec
+556/655 Test #628: MODULE_LR_zeqlin_solv .....................................   Passed    6.72 sec
+557/655 Test #641: MODULE_LR_spectrum_weights ................................   Passed    0.00 sec
+558/655 Test #642: MODULE_LR_util_print ......................................   Passed    0.05 sec
+559/655 Test #630: MODULE_LR_gradient_amplitudes .............................   Passed    6.95 sec
+560/655 Test #631: MODULE_LR_state_ovlp ......................................   Passed    2.40 sec
+561/655 Test #633: MODULE_LR_state_track .....................................   Passed    3.06 sec
+562/655 Test #634: MODULE_LR_cal_edm .........................................   Passed    3.34 sec
+563/655 Test #649: MODULE_LR_window_response .................................   Passed    0.00 sec
+564/655 Test #635: MODULE_LR_dm_regressions ..................................   Passed    3.33 sec
+565/655 Test #643: MODULE_LR_initial_guess ...................................   Passed    3.38 sec
+566/655 Test #645: MODULE_LR_pot_hxc_lrtd ....................................   Passed    3.15 sec
+567/655 Test #653: lr_energy_collector .......................................   Passed    0.10 sec
+568/655 Test #646: MODULE_LR_xc_kernel .......................................***Failed    2.69 sec
+[ RUN      ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite (0 ms)
+[  PASSED  ] 5 tests.
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+569/655 Test #637: MODULE_LR_plotter_wiring_np1 ..............................   Passed    3.75 sec
+570/655 Test #655: dfpt_freq_collector .......................................   Passed    0.27 sec
+571/655 Test #650: compare_file_test .........................................   Passed    0.72 sec
+572/655 Test #652: lr_force_collector ........................................   Passed    1.02 sec
+573/655 Test #647: MODULE_LR_pot_grad_xc .....................................   Passed    2.16 sec
+574/655 Test #654: md_force_collector ........................................   Passed    2.31 sec
+575/655 Test #232: MODULE_HAMILT_sccs_poisson_mpi ............................   Passed    3.35 sec
+576/655 Test #242: MODULE_HAMILT_XCTest_NCGGA_DISCRETE_FD_MPI2 ...............   Passed    3.46 sec
+577/655 Test #264: MODULE_PW_stress_ewa_mpi ..................................   Passed    2.86 sec
+578/655 Test #356: MODULE_LCAO_shared_radial_tables_mpi ......................   Passed    3.56 sec
+579/655 Test #358: MODULE_HSOLVER_dav_subspace_parallel ......................   Passed    3.53 sec
+580/655 Test #377: MODULE_HSOLVER_ppcg_parallel_np2 ..........................   Passed    3.06 sec
+581/655 Test #393: MODULE_HSOLVER_linalg_parallel ............................   Passed    2.25 sec
+582/655 Test #638: MODULE_LR_plotter_wiring_np2 ..............................   Passed    2.22 sec
+583/655 Test #214: MODULE_ESTATE_edm_tddft_np4 ...............................   Passed    2.09 sec
+584/655 Test #651: catch_properties_test .....................................   Passed   14.75 sec
+585/655 Test #378: MODULE_HSOLVER_ppcg_parallel_np3 ..........................   Passed    3.14 sec
+586/655 Test #231: MODULE_HAMILT_sccs_poisson_omp4 ...........................   Passed   12.18 sec
+587/655 Test #253: MODULE_LCAO_hcontainer_output_test_parallel ...............   Passed    4.53 sec
+588/655 Test #233: MODULE_HAMILT_sccs_empty_partition_mpi ....................   Passed    4.68 sec
+589/655 Test #287: MODULE_PW_sto_wfc_output_mpi ..............................   Passed    3.08 sec
+590/655 Test #312: MODULE_LCAO_tddft_boundary_fix_np1_omp4 ...................   Passed    1.91 sec
+591/655 Test #313: MODULE_LCAO_tddft_boundary_fix_np4_omp1 ...................   Passed    2.18 sec
+592/655 Test #374: MODULE_HSOLVER_LCAO_sk_cut_parallel .......................   Passed    3.12 sec
+593/655 Test #379: MODULE_HSOLVER_ppcg_parallel_np4 ..........................   Passed    2.76 sec
+594/655 Test #380: MODULE_HSOLVER_ppcg_parallel_np6 ..........................   Passed    2.38 sec
+595/655 Test #388: MODULE_HSOLVER_diago_scalapack_parallel ...................   Passed    2.94 sec
+596/655 Test #389: MODULE_HSOLVER_diago_pxxxgvx_parallel .....................   Passed    4.48 sec
+597/655 Test #391: MODULE_HSOLVER_empty_blocks_mpi ...........................   Passed    3.08 sec
+598/655 Test #438: MODULE_MD_base_mpi_np1_omp4 ...............................   Passed    1.89 sec
+599/655 Test #441: INTEGRATION_MD_RT_boundary_np1_omp4 .......................   Passed    2.61 sec
+600/655 Test #442: INTEGRATION_MD_RT_boundary_np4_omp1 .......................   Passed    3.31 sec
+601/655 Test #445: MODULE_LCAO_tddft_td_folding_np1_omp4 .....................   Passed    2.33 sec
+602/655 Test #446: MODULE_LCAO_tddft_td_folding_np4_omp1 .....................   Passed    2.16 sec
+603/655 Test #487: MODULE_IO_input_error_mpi_missing_file ....................   Passed    2.35 sec
+604/655 Test #488: MODULE_IO_input_error_mpi_missing_header ..................   Passed    2.82 sec
+605/655 Test #489: MODULE_IO_input_error_mpi_unknown_parameter ...............   Passed    3.03 sec
+606/655 Test #490: MODULE_IO_input_error_mpi_duplicate_parameter .............   Passed    2.43 sec
+607/655 Test #491: MODULE_IO_input_error_mpi_duplicate_string_eof ............   Passed    2.19 sec
+608/655 Test #492: MODULE_IO_input_error_mpi_invalid_value ...................   Passed    6.24 sec
+609/655 Test #493: MODULE_IO_input_error_mpi_invalid_dependency ..............   Passed    2.28 sec
+610/655 Test #494: MODULE_IO_input_error_mpi_md_force_conflict ...............   Passed    2.12 sec
+611/655 Test #495: MODULE_IO_input_error_mpi_bse_requirement_conflict ........   Passed    2.12 sec
+612/655 Test #496: MODULE_IO_input_error_mpi_md_force_default ................   Passed    2.71 sec
+613/655 Test #497: MODULE_IO_input_error_mpi_stage_defaults ..................   Passed    3.40 sec
+614/655 Test #498: MODULE_IO_input_error_mpi_stage_explicit ..................   Passed    2.24 sec
+615/655 Test #499: MODULE_IO_input_error_mpi_stage_pressure_conflict .........   Passed    2.23 sec
+616/655 Test #500: MODULE_IO_input_error_mpi_stage_process_conflict ..........   Passed    2.56 sec
+617/655 Test #501: MODULE_IO_input_error_mpi_stage_no_gpu ....................   Passed    3.05 sec
+618/655 Test #502: MODULE_IO_input_error_mpi_stage_no_gpu_conflict ...........   Passed    3.32 sec
+619/655 Test #503: MODULE_IO_input_error_mpi_unsupported_libxc_cuda ..........   Passed    4.86 sec
+620/655 Test #504: MODULE_IO_input_error_mpi_dftu_default ....................   Passed    3.26 sec
+621/655 Test #505: MODULE_IO_input_error_mpi_dftu_fll ........................   Passed    2.31 sec
+622/655 Test #506: MODULE_IO_input_error_mpi_dftu_amf ........................   Passed    2.21 sec
+623/655 Test #507: MODULE_IO_input_error_mpi_dftu_mixed0 .....................   Passed    3.04 sec
+624/655 Test #508: MODULE_IO_input_error_mpi_dftu_mixed05 ....................   Passed    2.81 sec
+625/655 Test #509: MODULE_IO_input_error_mpi_dftu_mixed1 .....................   Passed    1.98 sec
+626/655 Test #510: MODULE_IO_input_error_mpi_dftu_alpha_below_zero ...........   Passed    2.01 sec
+627/655 Test #511: MODULE_IO_input_error_mpi_dftu_alpha_above_one ............   Passed    2.67 sec
+628/655 Test #512: MODULE_IO_input_error_mpi_dftu_alpha_nonfinite ............   Passed    2.54 sec
+629/655 Test #513: MODULE_IO_input_error_mpi_dftu_alpha_trailing .............   Passed    3.91 sec
+630/655 Test #514: MODULE_IO_input_error_mpi_out_dmk_zero_precision ..........   Passed    2.66 sec
+631/655 Test #515: MODULE_IO_input_error_mpi_out_hsk_zero_precision ..........   Passed    3.24 sec
+632/655 Test #516: MODULE_IO_input_error_mpi_out_mat_tk_zero_precision .......   Passed    2.97 sec
+633/655 Test #517: MODULE_IO_input_error_mpi_out_stru_negative_frequency .....   Passed    2.27 sec
+634/655 Test #518: MODULE_IO_input_error_mpi_out_mat_p_invalid_boolean .......   Passed    2.07 sec
+635/655 Test #519: MODULE_IO_input_error_mpi_out_mat_p_invalid_precision .....   Passed    2.94 sec
+636/655 Test #520: MODULE_IO_input_error_mpi_out_mat_p_extra_token ...........   Passed    3.18 sec
+637/655 Test #521: MODULE_IO_input_error_mpi_out_mat_exx_empty ...............   Passed    2.20 sec
+638/655 Test #522: MODULE_IO_input_error_mpi_out_mat_exx_invalid_boolean .....   Passed    2.22 sec
+639/655 Test #523: MODULE_IO_input_error_mpi_out_mat_exx_invalid_precision ...   Passed    3.81 sec
+640/655 Test #524: MODULE_IO_input_error_mpi_out_mat_exx_extra_token .........   Passed    5.07 sec
+641/655 Test #525: MODULE_IO_input_error_mpi_valid ...........................   Passed    2.15 sec
+642/655 Test #526: MODULE_IO_write_bands_parallel ............................   Passed    2.50 sec
+643/655 Test #596: MODULE_RI_exx_distribution_mpi ............................   Passed    3.55 sec
+644/655 Test #621: MODULE_LR_empty_blocks_mpi ................................   Passed    3.65 sec
+645/655 Test #629: MODULE_LR_zeqlin_failure_mpi ..............................   Passed    2.28 sec
+646/655 Test #636: MODULE_LR_sparse_rank_keys ................................   Passed    2.31 sec
+647/655 Test #639: MODULE_LR_plotter_wiring_np4 ..............................   Passed    2.97 sec
+648/655 Test #640: MODULE_LR_empty_z_mpi .....................................   Passed    3.36 sec
+649/655 Test #644: MODULE_LR_initial_guess_mpi ...............................   Passed    3.88 sec
+650/655 Test #648: MODULE_LR_xc_kernel_parallel ..............................***Failed    2.98 sec
+[ RUN      ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[ RUN      ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite (0 ms)
+[  PASSED  ] 0 tests.
+[ RUN      ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite (0 ms)
+[  PASSED  ] 0 tests.
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[ RUN      ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite (0 ms)
+[  PASSED  ] 0 tests.
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite (0 ms)
+[  PASSED  ] 0 tests.
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+[  FAILED  ] KernelXCTest.HseGroundResponseRetryFailsCollectivelyIfStillNonfinite
+651/655 Test #551: MODULE_IO_mulliken_test ...................................***Timeout 241.04 sec
+[ RUN      ] OutputMullikenSpinTest.Nspin4ZeroMomentPrintsZeroAngles
+652/655 Test #314: MODULE_LCAO_tddft_boundary_fix_np4_omp4 ...................   Passed    5.25 sec
+653/655 Test #439: MODULE_MD_base_mpi_np4_omp4 ...............................   Passed    3.53 sec
+654/655 Test #443: INTEGRATION_MD_RT_boundary_np4_omp4 .......................   Passed    4.18 sec
+655/655 Test #447: MODULE_LCAO_tddft_td_folding_np4_omp4 .....................   Passed    6.75 sec

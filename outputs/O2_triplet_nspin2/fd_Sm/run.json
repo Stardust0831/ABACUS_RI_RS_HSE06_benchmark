@@ -1,0 +1,14 @@
+{
+  "suite": "final",
+  "suite_revision": "22ffed3f3",
+  "input": "INPUT.fd_Sm",
+  "node": "node-F",
+  "allocation": "alloc-050",
+  "ranks": 2,
+  "omp": 8,
+  "allocated_gpus": 2,
+  "host_memory": "30G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 89.93340526300017
+}

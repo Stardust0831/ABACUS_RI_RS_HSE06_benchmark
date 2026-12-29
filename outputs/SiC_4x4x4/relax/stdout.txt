@@ -1,0 +1,22 @@
+ UNIFORM GRID DIM          : 54 * 54 * 54
+ UNIFORM GRID DIM (BIG)    : 27 * 27 * 27
+ DONE(1.60318    SEC) : SETUP UNITCELL
+ DONE(1.60453    SEC) : INIT K-POINTS
+ TOTAL NBASE 104
+ DONE(1.615      SEC) : INIT PLANEWAVE
+ DONE(1.76357    SEC) : CHARGE
+ DONE(1.76644    SEC) : POTENTIALS
+ DONE(2.08614    SEC) : INIT SCF
+ATOMIC_GRID points=208121 peak=26021 projected=18688 equivalent=100 volume=564.2842286 dr=0.225 lmax=8 gamma=0.7
+RI-RS setup 4.241719267 s
+RI-RS adjoint 5.409893161 s
+ DONE(53.254374  SEC) : INIT SCF
+ATOMIC_GRID points=208095 peak=26020 projected=18688 equivalent=100 volume=564.2859558 dr=0.225 lmax=8 gamma=0.7
+RI-RS setup 3.823298571 s
+RI-RS adjoint 5.372511882 s
+ DONE(102.557670 SEC) : INIT SCF
+ATOMIC_GRID points=208077 peak=26015 projected=18688 equivalent=100 volume=564.2886679 dr=0.225 lmax=8 gamma=0.7
+RI-RS setup 3.847145940 s
+RI-RS adjoint 5.226827266 s
+                     total           153.05 17       9.00   100.00
+ TOTAL  Time  : 153

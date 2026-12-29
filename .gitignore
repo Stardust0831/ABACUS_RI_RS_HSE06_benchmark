@@ -1,0 +1,7 @@
+__pycache__/
+cases/*/INPUT
+cases/*/OUT.*/
+cases/*/stdout.txt
+cases/*/stderr.txt
+cases/*/time.json
+*.chk

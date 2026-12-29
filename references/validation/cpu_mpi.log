@@ -1,0 +1,10 @@
+[100%] Built target abacus_std_para
+ABACUS version v3.11.0-beta16
+Parameter: exx_method
+Parameter: exx_rirs_alpha
+Parameter: exx_rirs_precision
+Parameter: exx_rirs_gpu_cache_mb
+ABACUS version v3.11.0-beta16
+349: [  PASSED  ] 10 tests.
+1/1 Test #349: MODULE_RI_RS_host ................   Passed    1.78 sec
+exit 1

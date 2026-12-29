@@ -1,0 +1,9 @@
+scope,revision,target,version,ctest_count,help_entries,valid_inputs,expected_rejections,passed,failed,timeouts,skipped,failures,skips,pdos_direct
+cpu_elpa,22ffed3f3,abacus_std_para,,656,0,0,0,651,4,1,1,MODULE_BASE_binstream MODULE_IO_mulliken_test MODULE_LR_xc_kernel MODULE_LR_xc_kernel_parallel,MODULE_DOS_pdos_npy_roundtrip,
+cpu_mpi,22ffed3f3,abacus_std_para,v3.11.0-beta16,1,4,0,1,1,0,0,0,,,
+cpu_omp,22ffed3f3,abacus_basic_omp,v3.11.0-beta16,0,0,0,0,0,0,0,0,,,
+cuda_libri,22ffed3f3,abacus_std_gpu,v3.11.0-beta16,3,4,2,6,3,0,0,0,,,
+cuda_standalone,22ffed3f3,abacus_basic_gpu,v3.11.0-beta16,3,4,2,6,3,0,0,0,,,
+integration,22ffed3f3,,,9,0,0,0,4,5,0,0,04_FF 08_RI tests_basic_nao_multik tests_pw_dfpt tests_pw_ksdft,,
+pdos_retry,22ffed3f3,,,0,0,0,0,0,0,0,0,,,passed
+upstream,af5755db9,,,4,0,0,0,0,4,1,0,MODULE_BASE_binstream MODULE_IO_mulliken_test MODULE_LR_xc_kernel MODULE_LR_xc_kernel_parallel,,

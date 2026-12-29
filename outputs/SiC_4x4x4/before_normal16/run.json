@@ -1,0 +1,15 @@
+{
+  "suite": "paired",
+  "suite_revision": "62dc5b93f",
+  "input": "INPUT.normal16",
+  "node": "node-D",
+  "allocation": "alloc-063",
+  "ranks": 4,
+  "omp": 8,
+  "allocated_gpus": 4,
+  "host_memory": "60G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 46.77707621920854,
+  "pair_order": 1
+}

@@ -1,0 +1,19 @@
+ UNIFORM GRID DIM          : 54 * 54 * 54
+ UNIFORM GRID DIM (BIG)    : 27 * 27 * 27
+ DONE(0.569203   SEC) : SETUP UNITCELL
+ DONE(0.570531   SEC) : INIT K-POINTS
+ TOTAL NBASE 104
+ DONE(0.580577   SEC) : INIT PLANEWAVE
+ DONE(0.727519   SEC) : CHARGE
+ DONE(4.32273    SEC) : POTENTIALS
+ DONE(32.5269    SEC) : INIT SCF
+ Updating EXX and rerun SCF	4.462e+00 (s)
+ Updating EXX and rerun SCF	4.227e+00 (s)
+ Updating EXX and rerun SCF	3.990e+00 (s)
+ Updating EXX and rerun SCF	4.196e+00 (s)
+ Updating EXX and rerun SCF	4.204e+00 (s)
+ Updating EXX and rerun SCF	4.200e+00 (s)
+ Updating EXX and rerun SCF	4.245e+00 (s)
+ Updating EXX and rerun SCF	4.002e+00 (s)
+                   total              165.07 13       12.70  100.00
+ TOTAL  Time  : 165

@@ -1,0 +1,14 @@
+{
+  "suite": "HSE",
+  "suite_revision": "ab4a1c89c",
+  "input": "INPUT.libri_tight",
+  "node": "node-G",
+  "allocation": "alloc-007",
+  "ranks": 8,
+  "omp": 8,
+  "allocated_gpus": 8,
+  "host_memory": "120G",
+  "state": "OUT_OF_MEMORY",
+  "exit_code": 137,
+  "elapsed_s": 91.97152819900657
+}

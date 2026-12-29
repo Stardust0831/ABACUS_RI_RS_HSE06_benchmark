@@ -1,0 +1,32 @@
+[100%] Built target abacus_std_gpu
+ABACUS version v3.11.0-beta16
+Parameter: exx_method
+Parameter: exx_rirs_alpha
+Parameter: exx_rirs_precision
+Parameter: exx_rirs_gpu_cache_mb
+  INPUT parameters have been successfully checked!
+  INPUT parameters have been successfully checked!
+ RI-RS requires zero unscreened exchange. Use exx_method libri for other configurations.
+ RI-RS requires nspin=1 or 2, kpar=1 and bndpar=1. Use exx_method libri for other configurations.
+ABACUS version v3.11.0-beta16
+353: [  PASSED  ] 10 tests.
+1/3 Test #353: MODULE_RI_RS_host ................   Passed    3.12 sec
+354: [  PASSED  ] 11 tests.
+2/3 Test #354: MODULE_RI_RS_gpu .................   Passed    4.03 sec
+3/3 Test #678: 08_RI_rirs .......................   Passed    7.17 sec
+[  PASSED  ] 2 tests.
+[  PASSED  ] 2 tests.
+[  PASSED  ] 2 tests.
+[  PASSED  ] 2 tests.
+Testing dft_functional pbe0
+exit 1
+Testing nspin 4
+exit 1
+Testing exx_rirs_alpha 0
+exit 1
+Testing exx_rirs_gpu_cache_mb -1
+exit 1
+Testing exx_rirs_precision invalid
+exit 1
+Testing exx_method invalid
+exit 1

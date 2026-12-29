@@ -1,0 +1,2872 @@
+
+                              ABACUS v3.11.0-beta16
+
+               Atomic-orbital Based Ab-initio Computation at UStc
+
+                     Website: http://abacus.ustc.edu.cn/
+               Documentation: https://abacus.deepmodeling.com/
+                  Repository: https://github.com/abacusmodeling/abacus-develop
+                              https://github.com/deepmodeling/abacus-develop
+                      Commit: unknown
+
+    Start Time is Tue Dec 29 18:24:42 2026
+
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.ABACUS/
+                           global_in_card = INPUT
+ Write Input parameters to file: OUT.ABACUS/INPUT.info
+                               pseudo_dir =
+                              orbital_dir =
+                                    DRANK = 1
+                                    DSIZE = 2
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+ #ENERGY SOLVER# ksdft_lcao
+ RUNNING WITH DEVICE  : CPU / AMD Ryzen Threadripper PRO 5995WX 64-Cores (x1)
+                        GPU / Tesla V100-SXM2-16GB (x2)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                        #Setup Unitcell#                            |
+ | From the input file and the structure file we know the number of   |
+ | different elements in this unitcell, then we list the detail       |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ READING UNITCELL INFORMATION
+                       Number of elements = 1
+                  Lattice constant (Bohr) = 1
+              Lattice constant (Angstrom) = 0.529177
+
+ READING ATOM TYPE 1
+                               Atom label = O
+                      L=0, number of zeta = 2
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 1
+            Number of atoms for this type = 2
+               magnetization of element 1 = 1
+
+                        TOTAL ATOM NUMBER = 2
+
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+    O     0.500000000000     0.500000000000     0.447500000000  1.0000
+    O     0.500000000000     0.500000000000     0.552500000000  1.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+    O                  0                  0                  0
+    O                  0                  0                  0
+
+                     Cell volume (Bohr^3) = 11661.1
+                        Cell volume (A^3) = 1728
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+             +22.6767                  +0                  +0
+                   +0            +22.6767                  +0
+                   +0                  +0            +22.6767
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+           +0.0440981                  -0                  +0
+                   -0          +0.0440981                  -0
+                   +0                  -0          +0.0440981
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Read Pseudopotentials Files#                      |
+ | ABACUS supports norm-conserving (NC) pseudopotentials for both     |
+ | plane wave basis set and numerical atomic orbital basis set.       |
+ | In addition, ABACUS supports ultrasoft pseudopotentials (USPP)     |
+ | for plane wave basis set.                                          |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = PP_ORB/O_ONCV_PBE-1.0.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                Nonlinear core correction = 0
+                        Valence electrons = 6
+                                     Lmax = 1
+                           Number of zeta = 0
+                     Number of projectors = 4
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                    DFT functional set to = HSE
+         Number of pseudo atomic orbitals = 0
+   The user-specified total magnetization = 2
+             Electron number of element O = 6
+       Total electron number of element O = 12
+          Autoset the number of electrons = 12
+               Occupied electronic states = 6
+                 Number of basis (NLOCAL) = 26
+     Number of electronic states (NBANDS) = 18
+ Libxc v7.2.1
+	S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+ XC: HSE06
+	J. Heyd, G. E. Scuseria, and M. Ernzerhof,  J. Chem. Phys. 118, 8207 (2003)
+	J. Heyd, G. E. Scuseria, and M. Ernzerhof,  J. Chem. Phys. 124, 219906 (2006)
+	A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, and G. E. Scuseria,  J. Chem. Phys. 125, 224106 (2006)
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |           #Setup Plane Waves of Charge/Potential#                  |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+  Energy cutoff for charge/potential (Ry) = 400
+            FFT grid for charge/potential = [ 150, 150, 150 ]
+           Number of FFT grids this proc. = 1687500
+                Division for big FFT grid = [ 3, 3, 3 ]
+      FFT (big) grid for charge/potential = [ 50, 50, 50 ]
+     Number of FFT (big) grids this proc. = 62500
+                    Number of plane waves = 1575365
+        Number of sticks on FFT x-y plane = 16389
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1           8195         787683
+        2           8194         787682
+ --------------- SUM -------------------
+        2          16389        1575365
+
+                            Number of |g| = 4345
+                                  Max |g| = 10.1316
+                                  Min |g| = 0.00194464
+ DONE : SETUP UNITCELL Time : 0.608301 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                       #Setup K-points#                             |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+ SETUP K-POINTS
+                                    nspin = 2
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 1
+           Number of irreducible k-points = 1
+
+ K-POINTS REDUCTION ACCORDING TO SYMMETRY
+     IBZ    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT  ibz2bz
+       1  0.00000000  0.00000000  0.00000000  1.0000       0
+
+                               nkstot now = 1
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  1.0000
+
+ Write K-point information to file: OUT.ABACUS/KPT.info
+
+       Number of k-points in this process = 1
+       Minimum distributed k-point number = 1
+                             nks(nspin=2) = 2
+                          nkstot(nspin=2) = 2
+
+ K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  1.0000
+       2  0.00000000  0.00000000  0.00000000  1.0000
+
+
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  1.0000
+       2  0.00000000  0.00000000  0.00000000  1.0000
+
+ DONE : INIT K-POINTS Time : 0.609673 (SEC)
+
+
+ *** Memory Allocation Warning ***  Chg::rho 25.7492 MB
+
+ *** Memory Allocation Warning ***  Chg::rho_save 25.7492 MB
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup charge mixing parameters                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                              mixing_type = broyden
+                              mixing_beta = 0.2
+                               mixing_gg0 = 1
+                           mixing_gg0_min = 0.1
+                          mixing_beta_mag = 0.4
+                           mixing_gg0_mag = 0
+                              mixing_ndim = 8
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |              #Setup Plane Waves of Wave Functions#                 |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the wave    |
+ | functions of electrons.                                            |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     Energy cutoff for wavefunc (unit:Ry) = 100
+              FFT grid for wave functions = [ 150, 150, 150 ]
+              Number of total plane waves = 196949
+        Number of sticks on FFT x-y plane = 4093
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1           2047          98475
+        2           2046          98474
+ --------------- sum -------------------
+        2           4093         196949
+ DONE : INIT PLANEWAVE Time : 0.676186 (SEC)
+
+                                 init_chg = atomic
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT O
+ Max number of nonlocal projectors (all elements) = 4
+ Write NAO orbital table to file: OUT.ABACUS/nao.txt
+
+ ABACUS: LCAO dense-matrix memory estimate (lower bound)
+   NLOCAL=26  nbands=18  nspin=2  nks=2  gamma_only=false  solver=cusolver
+   required (full matrices, one copy): H 10.56 KB + S 10.56 KB + DMK 21.12 KB + Psi 14.62 KB
+     = 56.88 KB total
+
+ DONE : CHARGE Time : 0.848372 (SEC)
+
+
+ *** Memory Allocation Warning ***  Pot::veff 25.7492 MB
+
+ *** Memory Allocation Warning ***  Pot::veff_smooth 25.7492 MB
+ DONE : POTENTIALS Time : 0.875413 (SEC)
+
+ ================================================================
+ Ionic_Step: 1
+ ================================================================
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 8
+  Nonlocal proj. max radius cutoff (Bohr) = 1.5
+                     Search radius (Bohr) = 19
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 19
+          Radius (unit: lattice constant) = 19
+                      Max number of cells = [ 2, 2, 2 ]
+                      Min number of cells = [ 1, 1, 1 ]
+                 Min coordinates of atoms = [ -11.3, -11.3, -12.5 ]
+                 Max coordinates of atoms = [ 34, 34, 35.2 ]
+                   Number of needed cells = [ 3, 3, 3 ]
+                                ParaV.nnr = 338
+ DONE : INIT SCF Time : 1.65563 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.0105
+               Electron density deviation = 0.10127
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5736621318       -864.9640477199
+  E_Harris       -63.1639146137       -859.3891467318
+  E_Fermi_up     -0.4819334606        -6.5570411217
+  E_Fermi_dw     -0.6727012372        -9.1525698771
+  E_gap_up(k)    0.6375697823         8.6745819122
+  E_gap_dw(k)    0.4344090692         5.9104386046
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.0168
+               Electron density deviation = 0.0698004
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5715465658       -864.9352639668
+  E_Harris       -63.2293043007       -860.2788190653
+  E_Fermi_up     -0.4775248348        -6.4970586897
+  E_Fermi_dw     -0.6817839063        -9.2761459308
+  E_gap_up(k)    0.6445375685         8.7693835071
+  E_gap_dw(k)    0.4446430207         6.0496786569
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03469
+               Electron density deviation = 0.0189307
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5749001955       -864.9808924402
+  E_Harris       -63.4046760622       -862.6648742901
+  E_Fermi_up     -0.4659619789        -6.3397379640
+  E_Fermi_dw     -0.3851583212        -5.2403478004
+  E_gap_up(k)    0.6550457760         8.9123550041
+  E_gap_dw(k)    0.4654679423         6.3330162514
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03299
+               Electron density deviation = 0.00544078
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750359933       -864.9827400646
+  E_Harris       -63.5170879948       -864.1943170963
+  E_Fermi_up     -0.4642182028        -6.3160126730
+  E_Fermi_dw     -0.3784859890        -5.1495660630
+  E_gap_up(k)    0.6436862705         8.7578010032
+  E_gap_dw(k)    0.4656885156         6.3360173056
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03277
+               Electron density deviation = 0.00315862
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750393607       -864.9827858800
+  E_Harris       -63.5421555906       -864.5353792345
+  E_Fermi_up     -0.4618745361        -6.2841254517
+  E_Fermi_dw     -0.3769870346        -5.1291717427
+  E_gap_up(k)    0.6435411769         8.7558269031
+  E_gap_dw(k)    0.4655585837         6.3342494915
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03241
+               Electron density deviation = 0.00150005
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750579705       -864.9830390797
+  E_Harris       -63.5522273151       -864.6724120766
+  E_Fermi_up     -0.4602870212        -6.2625262032
+  E_Fermi_dw     -0.3758306229        -5.1134379543
+  E_gap_up(k)    0.6439617017         8.7615484374
+  E_gap_dw(k)    0.4650808204         6.3277491878
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 0.000835956
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750700542       -864.9832034862
+  E_Harris       -63.5602658277       -864.7817816516
+  E_Fermi_up     -0.4595201848        -6.2520928595
+  E_Fermi_dw     -0.3749933604        -5.1020464142
+  E_gap_up(k)    0.6439976492         8.7620375279
+  E_gap_dw(k)    0.4650325960         6.3270930609
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 0.000424815
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750731430       -864.9832455120
+  E_Harris       -63.5683982876       -864.8924294452
+  E_Fermi_up     -0.4588661441        -6.2431941791
+  E_Fermi_dw     -0.3743281899        -5.0929963049
+  E_gap_up(k)    0.6439844248         8.7618575999
+  E_gap_dw(k)    0.4650169216         6.3268798003
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 0.000324749
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750787450       -864.9833217310
+  E_Harris       -63.5701310026       -864.9160042422
+  E_Fermi_up     -0.4587179637        -6.2411780812
+  E_Fermi_dw     -0.3741886559        -5.0910978476
+  E_gap_up(k)    0.6439811833         8.7618134981
+  E_gap_dw(k)    0.4650085224         6.3267655237
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 0.000174766
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750830560       -864.9833803848
+  E_Harris       -63.5730204984       -864.9553178494
+  E_Fermi_up     -0.4584917456        -6.2381002259
+  E_Fermi_dw     -0.3739656198        -5.0880632857
+  E_gap_up(k)    0.6439569648         8.7614839883
+  E_gap_dw(k)    0.4650079090         6.3267571771
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 4.7481e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750833459       -864.9833843294
+  E_Harris       -63.5747468673       -864.9788063024
+  E_Fermi_up     -0.4583540422        -6.2362266753
+  E_Fermi_dw     -0.3738275257        -5.0861844193
+  E_gap_up(k)    0.6439327492         8.7611545174
+  E_gap_dw(k)    0.4650071622         6.3267470169
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 3.3265e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750836498       -864.9833884635
+  E_Harris       -63.5748405359       -864.9800807303
+  E_Fermi_up     -0.4583475086        -6.2361377816
+  E_Fermi_dw     -0.3738211391        -5.0860975247
+  E_gap_up(k)    0.6439293251         8.7611079312
+  E_gap_dw(k)    0.4650067221         6.3267410283
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.78213e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837478       -864.9833897979
+  E_Harris       -63.5750363927       -864.9827454986
+  E_Fermi_up     -0.4583320346        -6.2359272469
+  E_Fermi_dw     -0.3738054066        -5.0858834736
+  E_gap_up(k)    0.6439256823         8.7610583678
+  E_gap_dw(k)    0.4650063750         6.3267363059
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 9.44932e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837851       -864.9833903047
+  E_Harris       -63.5750619941       -864.9830938235
+  E_Fermi_up     -0.4583303571        -6.2359044229
+  E_Fermi_dw     -0.3738038631        -5.0858624731
+  E_gap_up(k)    0.6439239974         8.7610354441
+  E_gap_dw(k)    0.4650063640         6.3267361565
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 5.71139e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837874       -864.9833903366
+  E_Harris       -63.5750881555       -864.9834497668
+  E_Fermi_up     -0.4583283323        -6.2358768739
+  E_Fermi_dw     -0.3738018378        -5.0858349170
+  E_gap_up(k)    0.6439230603         8.7610226931
+  E_gap_dw(k)    0.4650062767         6.3267349688
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 3.693e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837942       -864.9833904290
+  E_Harris       -63.5750782019       -864.9833143418
+  E_Fermi_up     -0.4583292740        -6.2358896862
+  E_Fermi_dw     -0.3738027151        -5.0858468532
+  E_gap_up(k)    0.6439227743         8.7610188019
+  E_gap_dw(k)    0.4650062675         6.3267348444
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.38943e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837935       -864.9833904187
+  E_Harris       -63.5750808548       -864.9833504361
+  E_Fermi_up     -0.4583291681        -6.2358882454
+  E_Fermi_dw     -0.3738025655        -5.0858448177
+  E_gap_up(k)    0.6439224558         8.7610144692
+  E_gap_dw(k)    0.4650062385         6.3267344488
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.1542e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837895       -864.9833903649
+  E_Harris       -63.5750788442       -864.9833230806
+  E_Fermi_up     -0.4583293549        -6.2358907874
+  E_Fermi_dw     -0.3738027541        -5.0858473843
+  E_gap_up(k)    0.6439224683         8.7610146395
+  E_gap_dw(k)    0.4650062443         6.3267345277
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 2.86556e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837889       -864.9833903564
+  E_Harris       -63.5750834963       -864.9833863761
+  E_Fermi_up     -0.4583290183        -6.2358862070
+  E_Fermi_dw     -0.3738024270        -5.0858429339
+  E_gap_up(k)    0.6439223873         8.7610135365
+  E_gap_dw(k)    0.4650062373         6.3267344325
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.6212e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903616
+  E_Harris       -63.5750824056       -864.9833715354
+  E_Fermi_up     -0.4583291155        -6.2358875305
+  E_Fermi_dw     -0.3738025249        -5.0858442651
+  E_gap_up(k)    0.6439224109         8.7610138577
+  E_gap_dw(k)    0.4650062358         6.3267344124
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        21
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 9.18006e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903619
+  E_Harris       -63.5750834060       -864.9833851470
+  E_Fermi_up     -0.4583290353        -6.2358864384
+  E_Fermi_dw     -0.3738024445        -5.0858431713
+  E_gap_up(k)    0.6439223958         8.7610136530
+  E_gap_dw(k)    0.4650062331         6.3267343763
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        22
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 6.11692e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903619
+  E_Harris       -63.5750835764       -864.9833874649
+  E_Fermi_up     -0.4583290187        -6.2358862130
+  E_Fermi_dw     -0.3738024278        -5.0858429440
+  E_gap_up(k)    0.6439223969         8.7610136672
+  E_gap_dw(k)    0.4650062331         6.3267343763
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        23
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 4.00736e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903622
+  E_Harris       -63.5750833918       -864.9833849539
+  E_Fermi_up     -0.4583290331        -6.2358864091
+  E_Fermi_dw     -0.3738024424        -5.0858431430
+  E_gap_up(k)    0.6439224023         8.7610137412
+  E_gap_dw(k)    0.4650062335         6.3267343809
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        24
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.65431e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903622
+  E_Harris       -63.5750836148       -864.9833879882
+  E_Fermi_up     -0.4583290157        -6.2358861719
+  E_Fermi_dw     -0.3738024253        -5.0858429097
+  E_gap_up(k)    0.6439223986         8.7610136902
+  E_gap_dw(k)    0.4650062329         6.3267343733
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        25
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.19924e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903622
+  E_Harris       -63.5750836832       -864.9833889184
+  E_Fermi_up     -0.4583290109        -6.2358861063
+  E_Fermi_dw     -0.3738024203        -5.0858428417
+  E_gap_up(k)    0.6439223966         8.7610136639
+  E_gap_dw(k)    0.4650062328         6.3267343715
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        26
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 6.4683e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903623
+  E_Harris       -63.5750837402       -864.9833896939
+  E_Fermi_up     -0.4583290062        -6.2358860433
+  E_Fermi_dw     -0.3738024154        -5.0858427754
+  E_gap_up(k)    0.6439223964         8.7610136615
+  E_gap_dw(k)    0.4650062327         6.3267343700
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        27
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 4.67345e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903621
+  E_Harris       -63.5750837480       -864.9833897999
+  E_Fermi_up     -0.4583290056        -6.2358860342
+  E_Fermi_dw     -0.3738024147        -5.0858427665
+  E_gap_up(k)    0.6439223966         8.7610136634
+  E_gap_dw(k)    0.4650062327         6.3267343703
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        28
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.53946e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903621
+  E_Harris       -63.5750837839       -864.9833902882
+  E_Fermi_up     -0.4583290027        -6.2358859950
+  E_Fermi_dw     -0.3738024119        -5.0858427284
+  E_gap_up(k)    0.6439223965         8.7610136624
+  E_gap_dw(k)    0.4650062327         6.3267343706
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        29
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+               Electron density deviation = 1.25249e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903622
+  E_Harris       -63.5750837882       -864.9833903469
+  E_Fermi_up     -0.4583290024        -6.2358859906
+  E_Fermi_dw     -0.3738024116        -5.0858427240
+  E_gap_up(k)    0.6439223965         8.7610136617
+  E_gap_dw(k)    0.4650062327         6.3267343706
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        30
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.03249
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 9.38664e-10
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5750837893       -864.9833903623
+  E_KS(sigma->0) -63.5750837893       -864.9833903623
+  E_Harris       -63.5750837905       -864.9833903785
+  E_band         -13.9460629299       -189.7459205130
+  E_one_elec     -128.2499675467      -1744.9303269501
+  E_Hartree      65.9671940736        897.5297204732
+  E_xc           -13.5883266879       -184.8786692408
+  E_Ewald        12.2960163716        167.2958853554
+  E_entropy(-TS) -0.0000000000        -0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -169.3098494353      -2303.5786798424
+  E_exx          0.0000000000         0.0000000000
+  E_Fermi_up     -0.4583290022        -6.2358859884
+  E_Fermi_dw     -0.3738024114        -5.0858427218
+  E_gap_up(k)    0.6439223964         8.7610136613
+  E_gap_dw(k)    0.4650062327         6.3267343705
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05345
+               Electron density deviation = 0.0059207
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5259545363       -864.3149525828
+  E_Harris       -69.0812179506       -939.8981889081
+  E_Fermi_up     0.1043211657         1.4193622749
+  E_Fermi_dw     -0.4567489565        -6.2143883635
+  E_gap_up(k)    0.8470984473         11.5253656497
+  E_gap_dw(k)    0.6096003213         8.2940378729
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05685
+               Electron density deviation = 0.00468427
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261107741       -864.3170783076
+  E_Harris       -63.5531208852       -864.6845697215
+  E_Fermi_up     0.1034288688         1.4072219537
+  E_Fermi_dw     -0.4568844339        -6.2162316289
+  E_gap_up(k)    0.8489593058         11.5506839295
+  E_gap_dw(k)    0.6102362385         8.3026899695
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05997
+               Electron density deviation = 0.00250916
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261429946       -864.3175166887
+  E_Harris       -63.5079176441       -864.0695480739
+  E_Fermi_up     0.1014952598         1.3809138531
+  E_Fermi_dw     -0.4583614574        -6.2363275638
+  E_gap_up(k)    0.8507636798         11.5752336966
+  E_gap_dw(k)    0.6110409060         8.3136380322
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05914
+               Electron density deviation = 0.00117958
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261486414       -864.3175935181
+  E_Harris       -63.5268667308       -864.3273636255
+  E_Fermi_up     0.1023408860         1.3924191881
+  E_Fermi_dw     -0.4574560426        -6.2240087645
+  E_gap_up(k)    0.8502135482         11.5677487727
+  E_gap_dw(k)    0.6106833880         8.3087737503
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05932
+               Electron density deviation = 0.000323381
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261488571       -864.3175964521
+  E_Harris       -63.5267049816       -864.3251629142
+  E_Fermi_up     0.1025209033         1.3948684491
+  E_Fermi_dw     -0.4572100891        -6.2206623947
+  E_gap_up(k)    0.8501868230         11.5673851575
+  E_gap_dw(k)    0.6106977096         8.3089686062
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05949
+               Electron density deviation = 0.000204897
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490560       -864.3175991596
+  E_Harris       -63.5278685046       -864.3409934571
+  E_Fermi_up     0.1025576036         1.3953677826
+  E_Fermi_dw     -0.4571215884        -6.2194582807
+  E_gap_up(k)    0.8502154160         11.5677741849
+  E_gap_dw(k)    0.6107135289         8.3091838392
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05948
+               Electron density deviation = 9.14992e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490790       -864.3175994714
+  E_Harris       -63.5265479025       -864.3230257435
+  E_Fermi_up     0.1024842007         1.3943690851
+  E_Fermi_dw     -0.4572070611        -6.2206211970
+  E_gap_up(k)    0.8502304765         11.5679790938
+  E_gap_dw(k)    0.6107116875         8.3091587849
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05943
+               Electron density deviation = 2.58719e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490845       -864.3175995468
+  E_Harris       -63.5262237880       -864.3186159405
+  E_Fermi_up     0.1024690070         1.3941623640
+  E_Fermi_dw     -0.4572350512        -6.2210020210
+  E_gap_up(k)    0.8502198311         11.5678342559
+  E_gap_dw(k)    0.6107019897         8.3090268394
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 1.08446e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995572
+  E_Harris       -63.5260249906       -864.3159111624
+  E_Fermi_up     0.1024636119         1.3940889598
+  E_Fermi_dw     -0.4572407462        -6.2210795057
+  E_gap_up(k)    0.8502250577         11.5679053670
+  E_gap_dw(k)    0.6107052697         8.3090714664
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05943
+               Electron density deviation = 4.27815e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995578
+  E_Harris       -63.5260982092       -864.3169073533
+  E_Fermi_up     0.1024670514         1.3941357563
+  E_Fermi_dw     -0.4572378852        -6.2210405796
+  E_gap_up(k)    0.8502222202         11.5678667610
+  E_gap_dw(k)    0.6107041479         8.3090562039
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 1.27915e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490854       -864.3175995584
+  E_Harris       -63.5261631306       -864.3177906539
+  E_Fermi_up     0.1024705889         1.3941838870
+  E_Fermi_dw     -0.4572338193        -6.2209852611
+  E_gap_up(k)    0.8502214847         11.5678567539
+  E_gap_dw(k)    0.6107046736         8.3090633567
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 3.00911e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490854       -864.3175995583
+  E_Harris       -63.5261567736       -864.3177041618
+  E_Fermi_up     0.1024700397         1.3941764141
+  E_Fermi_dw     -0.4572344614        -6.2209939972
+  E_gap_up(k)    0.8502213314         11.5678546678
+  E_gap_dw(k)    0.6107045751         8.3090620163
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 4.34099e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490854       -864.3175995583
+  E_Harris       -63.5261498412       -864.3176098419
+  E_Fermi_up     0.1024695310         1.3941694927
+  E_Fermi_dw     -0.4572349975        -6.2210012907
+  E_gap_up(k)    0.8502214651         11.5678564874
+  E_gap_dw(k)    0.6107045636         8.3090618597
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 4.35531e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995582
+  E_Harris       -63.5261491742       -864.3176007676
+  E_Fermi_up     0.1024694878         1.3941689049
+  E_Fermi_dw     -0.4572350378        -6.2210018399
+  E_gap_up(k)    0.8502214933         11.5678568715
+  E_gap_dw(k)    0.6107045700         8.3090619461
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 1.8513e-08
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995582
+  E_Harris       -63.5261485720       -864.3175925740
+  E_Fermi_up     0.1024694826         1.3941688344
+  E_Fermi_dw     -0.4572350473        -6.2210019689
+  E_gap_up(k)    0.8502214953         11.5678568981
+  E_gap_dw(k)    0.6107045707         8.3090619562
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 7.3272e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995582
+  E_Harris       -63.5261488608       -864.3175965028
+  E_Fermi_up     0.1024695021         1.3941690995
+  E_Fermi_dw     -0.4572350299        -6.2210017313
+  E_gap_up(k)    0.8502214892         11.5678568148
+  E_gap_dw(k)    0.6107045715         8.3090619673
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 4.96771e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995582
+  E_Harris       -63.5261489607       -864.3175978621
+  E_Fermi_up     0.1024695087         1.3941691902
+  E_Fermi_dw     -0.4572350240        -6.2210016517
+  E_gap_up(k)    0.8502214872         11.5678567875
+  E_gap_dw(k)    0.6107045717         8.3090619695
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 6.81843e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490854       -864.3175995582
+  E_Harris       -63.5261488211       -864.3175959631
+  E_Fermi_up     0.1024695012         1.3941690873
+  E_Fermi_dw     -0.4572350314        -6.2210017527
+  E_gap_up(k)    0.8502214892         11.5678568156
+  E_gap_dw(k)    0.6107045716         8.3090619679
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 1.24552e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995582
+  E_Harris       -63.5261490574       -864.3175991781
+  E_Fermi_up     0.1024695125         1.3941692408
+  E_Fermi_dw     -0.4572350196        -6.2210015916
+  E_gap_up(k)    0.8502214868         11.5678567828
+  E_gap_dw(k)    0.6107045717         8.3090619698
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+               Electron density deviation = 1.804e-09
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490854       -864.3175995583
+  E_Harris       -63.5261491345       -864.3176002271
+  E_Fermi_up     0.1024695165         1.3941692958
+  E_Fermi_dw     -0.4572350152        -6.2210015320
+  E_gap_up(k)    0.8502214854         11.5678567638
+  E_gap_dw(k)    0.6107045717         8.3090619700
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        21
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2
+       Absolute magnetism (Bohr mag/cell) = 2.05944
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 6.08287e-10
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5261490853       -864.3175995582
+  E_KS(sigma->0) -63.5261490853       -864.3175995582
+  E_Harris       -63.5261490918       -864.3175996465
+  E_band         -15.7229483191       -213.9216864987
+  E_one_elec     -128.2304407182      -1744.6646508186
+  E_Hartree      65.9507805349        897.3064028221
+  E_xc           -10.7781403241       -146.6441222518
+  E_Ewald        12.2960163716        167.2958853554
+  E_entropy(-TS) -0.0000000000        -0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -169.2679209060      -2303.0082129345
+  E_exx          -2.7643649495        -37.6111146653
+  E_Fermi_up     0.1024695141         1.3941692628
+  E_Fermi_dw     -0.4572350177        -6.2210015661
+  E_gap_up(k)    0.8502214859         11.5678567706
+  E_gap_dw(k)    0.6107045715         8.3090619676
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -864.31759956 eV
+ #FERMI ENERGY# 0 eV
+ Write Eigenvalues and occupations to file: OUT.ABACUS/eig_occ.txt
+ Write Mulliken population to file: OUT.ABACUS/mulliken.txt
+-------------------------------------------------
+ Total Magnetism (uB)
+-------------------------------------------------
+                         O1         0.9999960216
+                         O2         1.0000039784
+-------------------------------------------------
+
+
+ #TOTAL-FORCE (eV/Angstrom)#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z
+ -------------------------------------------------------------------------
+        O1         0.0000227368         0.0000182886         3.8633677309
+        O2        -0.0000227368        -0.0000182886        -3.8633677309
+ -------------------------------------------------------------------------
+                Net force vector (eV/Ang) = [ -9.7854e-08, 1.0008e-08, 4.7242e-07 ]
+                     Total drift (ev/Ang) = 4.8256e-07
+
+ #TOTAL-STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z
+ ----------------------------------------------------------------
+         -0.0213442554        -0.0000000007        -0.0000132683
+         -0.0000000007        -0.0213442742        -0.0000106922
+         -0.0000132683        -0.0000106922        -4.5268253301
+ ----------------------------------------------------------------
+ #TOTAL-PRESSURE# (EXCLUDE KINETIC PART OF IONS): -1.523171 kbar
+ Write Structure at current step to file: OUT.ABACUS/STRU_NOW
+
+ Largest force is 3.863368 eV/Angstrom while threshold is 0.000100 eV/Angstrom
+
+ Relaxation is not converged yet!
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+    O     0.500000094737     0.500000076203     0.463597371961  1.0000
+    O     0.499999905263     0.499999923797     0.536402628039  1.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+    O     0.000000000000     0.000000000000     0.000000000000
+    O     0.000000000000     0.000000000000     0.000000000000
+
+ ================================================================
+ Ionic_Step: 2
+ ================================================================
+ NEW-OLD atomic charge density approx. for the potential !
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 8.000
+  Nonlocal proj. max radius cutoff (Bohr) = 1.500
+                     Search radius (Bohr) = 19.001
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 19.001
+          Radius (unit: lattice constant) = 19.001
+                      Max number of cells = [ 2, 2, 2 ]
+                      Min number of cells = [ 1, 1, 1 ]
+                 Min coordinates of atoms = [ -11.338, -11.338, -12.164 ]
+                 Max coordinates of atoms = [ 34.015, 34.015, 34.841 ]
+                   Number of needed cells = [ 3, 3, 3 ]
+                                ParaV.nnr = 338
+ DONE : INIT SCF Time : 56.208225 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.016338
+               Electron density deviation = 0.109691
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7203676710       -853.3543809811
+  E_Harris       -53.6916159263       -730.5119114259
+  E_Fermi_up     -0.2955171346        -4.0207168869
+  E_Fermi_dw     -0.2054572853        -2.7953897751
+  E_gap_up(k)    0.7341186997         9.9881973236
+  E_gap_dw(k)    0.9751883066         13.2681175921
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.016614
+               Electron density deviation = 0.072874
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.6929110745       -852.9808148211
+  E_Harris       -60.4437520100       -822.3794358352
+  E_Fermi_up     -0.2299147943        -3.1281512574
+  E_Fermi_dw     -0.1408035797        -1.9157309829
+  E_gap_up(k)    0.6808163225         9.2629812770
+  E_gap_dw(k)    0.9910167114         13.4834740886
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.017147
+               Electron density deviation = 0.023270
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048786710       -853.1436423243
+  E_Harris       -62.8690387204       -855.3771543795
+  E_Fermi_up     -0.1135415244        -1.5448116912
+  E_Fermi_dw     -0.0240662346        -0.3274379206
+  E_gap_up(k)    0.5853940578         7.9646947618
+  E_gap_dw(k)    1.0092581884         13.7316621160
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.014979
+               Electron density deviation = 0.007341
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049606330       -853.1447574744
+  E_Harris       -62.7106405104       -853.2220361717
+  E_Fermi_up     -0.1252247855        -1.7037706130
+  E_Fermi_dw     -0.0362915339        -0.4937716500
+  E_gap_up(k)    0.5885051200         8.0070229336
+  E_gap_dw(k)    1.0013192387         13.6236471629
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.014985
+               Electron density deviation = 0.004049
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049539188       -853.1446661225
+  E_Harris       -62.8227332666       -854.7471363596
+  E_Fermi_up     -0.1204832704        -1.6392589907
+  E_Fermi_dw     -0.0319657994        -0.4349170128
+  E_gap_up(k)    0.5853627625         7.9642689674
+  E_gap_dw(k)    1.0014178500         13.6249888393
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015195
+               Electron density deviation = 0.000757
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049837637       -853.1450721836
+  E_Harris       -62.6751277738       -852.7388606020
+  E_Fermi_up     -0.1275165303        -1.7349514015
+  E_Fermi_dw     -0.0397874975        -0.5413366754
+  E_gap_up(k)    0.5919719744         8.0541919086
+  E_gap_dw(k)    1.0006421737         13.6144352210
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015253
+               Electron density deviation = 0.000127
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049855229       -853.1450961187
+  E_Harris       -62.7072136394       -853.1754111995
+  E_Fermi_up     -0.1260232757        -1.7146346297
+  E_Fermi_dw     -0.0382224054        -0.5200425046
+  E_gap_up(k)    0.5908468999         8.0388844839
+  E_gap_dw(k)    1.0007149994         13.6154260653
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015243
+               Electron density deviation = 0.000094
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854858       -853.1450956145
+  E_Harris       -62.7080192084       -853.1863715281
+  E_Fermi_up     -0.1259933891        -1.7142280020
+  E_Fermi_dw     -0.0381921522        -0.5196308889
+  E_gap_up(k)    0.5907913166         8.0381282348
+  E_gap_dw(k)    1.0007168906         13.6154517971
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015241
+               Electron density deviation = 0.000021
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854935       -853.1450957187
+  E_Harris       -62.7056807471       -853.1545551299
+  E_Fermi_up     -0.1261099312        -1.7158136390
+  E_Fermi_dw     -0.0383228225        -0.5214087489
+  E_gap_up(k)    0.5908641355         8.0391189865
+  E_gap_dw(k)    1.0007207033         13.6155036712
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+               Electron density deviation = 0.000001
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854945       -853.1450957319
+  E_Harris       -62.7049521095       -853.1446415069
+  E_Fermi_up     -0.1261466362        -1.7163130364
+  E_Fermi_dw     -0.0383607083        -0.5219242127
+  E_gap_up(k)    0.5908863085         8.0394206661
+  E_gap_dw(k)    1.0007241336         13.6155503426
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+               Electron density deviation = 0.000001
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854945       -853.1450957319
+  E_Harris       -62.7049551976       -853.1446835225
+  E_Fermi_up     -0.1261466219        -1.7163128419
+  E_Fermi_dw     -0.0383605474        -0.5219220226
+  E_gap_up(k)    0.5908864500         8.0394225916
+  E_gap_dw(k)    1.0007241687         13.6155508211
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854944       -853.1450957319
+  E_Harris       -62.7049839732       -853.1450750337
+  E_Fermi_up     -0.1261454387        -1.7162967424
+  E_Fermi_dw     -0.0383591566        -0.5219031001
+  E_gap_up(k)    0.5908852640         8.0394064543
+  E_gap_dw(k)    1.0007241175         13.6155501237
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854945       -853.1450957319
+  E_Harris       -62.7049849929       -853.1450889074
+  E_Fermi_up     -0.1261453903        -1.7162960848
+  E_Fermi_dw     -0.0383591456        -0.5219029510
+  E_gap_up(k)    0.5908852329         8.0394060313
+  E_gap_dw(k)    1.0007240654         13.6155494157
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854945       -853.1450957319
+  E_Harris       -62.7049851818       -853.1450914785
+  E_Fermi_up     -0.1261453792        -1.7162959328
+  E_Fermi_dw     -0.0383591336        -0.5219027873
+  E_gap_up(k)    0.5908852263         8.0394059421
+  E_gap_dw(k)    1.0007240677         13.6155494468
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854945       -853.1450957319
+  E_Harris       -62.7049854802       -853.1450955383
+  E_Fermi_up     -0.1261453602        -1.7162956756
+  E_Fermi_dw     -0.0383591112        -0.5219024828
+  E_gap_up(k)    0.5908852142         8.0394057772
+  E_gap_dw(k)    1.0007240752         13.6155495483
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854945       -853.1450957319
+  E_Harris       -62.7049854856       -853.1450956112
+  E_Fermi_up     -0.1261453598        -1.7162956695
+  E_Fermi_dw     -0.0383591108        -0.5219024770
+  E_gap_up(k)    0.5908852141         8.0394057763
+  E_gap_dw(k)    1.0007240755         13.6155495529
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.015239
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7049854945       -853.1450957319
+  E_KS(sigma->0) -62.7049854945       -853.1450957319
+  E_Harris       -62.7049854972       -853.1450957694
+  E_band         -16.3457520936       -222.3953665680
+  E_one_elec     -150.1529182833      -2042.9352599818
+  E_Hartree      76.3265208507        1038.4755920850
+  E_xc           -14.5072735546       -197.3815827878
+  E_Ewald        25.6286854928        348.6961549526
+  E_entropy(-TS) -0.0000000000        -0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -194.9725911418      -2652.7381933531
+  E_exx          0.0000000000         0.0000000000
+  E_Fermi_up     -0.1261453590        -1.7162956590
+  E_Fermi_dw     -0.0383591102        -0.5219024686
+  E_gap_up(k)    0.5908852138         8.0394057711
+  E_gap_dw(k)    1.0007240761         13.6155495601
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.023088
+               Electron density deviation = 0.004290
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048000898       -853.1425731717
+  E_Harris       -68.6420992723       -933.9236727852
+  E_Fermi_up     -0.2171886872        -2.9550036867
+  E_Fermi_dw     -0.1206703134        -1.6418038414
+  E_gap_up(k)    0.7384432611         10.0470360006
+  E_gap_dw(k)    1.2279277311         16.7068138748
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024076
+               Electron density deviation = 0.003285
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048355998       -853.1430563105
+  E_Harris       -62.6227398143       -852.0260858463
+  E_Fermi_up     -0.2156086884        -2.9335067009
+  E_Fermi_dw     -0.1190045486        -1.6191399490
+  E_gap_up(k)    0.7385739067         10.0488135251
+  E_gap_dw(k)    1.2288825377         16.7198046850
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024856
+               Electron density deviation = 0.001544
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048605915       -853.1433963403
+  E_Harris       -62.7362158793       -853.5700069166
+  E_Fermi_up     -0.2093449336        -2.8482839439
+  E_Fermi_dw     -0.1128926693        -1.5359835651
+  E_gap_up(k)    0.7348888733         9.9986760732
+  E_gap_dw(k)    1.2285590897         16.7154039500
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024657
+               Electron density deviation = 0.000458
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048649338       -853.1434554196
+  E_Harris       -62.6967660596       -853.0332645837
+  E_Fermi_up     -0.2112685466        -2.8744560425
+  E_Fermi_dw     -0.1147163509        -1.5607960260
+  E_gap_up(k)    0.7358555520         10.0118284118
+  E_gap_dw(k)    1.2284732483         16.7142360170
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024718
+               Electron density deviation = 0.000439
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048648930       -853.1434548650
+  E_Harris       -62.7133870686       -853.2594050129
+  E_Fermi_up     -0.2106581145        -2.8661506867
+  E_Fermi_dw     -0.1141092276        -1.5525356902
+  E_gap_up(k)    0.7355332513         10.0074432861
+  E_gap_dw(k)    1.2284295338         16.7136412511
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024657
+               Electron density deviation = 0.000088
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048650958       -853.1434576248
+  E_Harris       -62.7017221469       -853.1006956106
+  E_Fermi_up     -0.2111563656        -2.8729297411
+  E_Fermi_dw     -0.1145619237        -1.5586949365
+  E_gap_up(k)    0.7358321828         10.0115104576
+  E_gap_dw(k)    1.2284165092         16.7134640422
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024656
+               Electron density deviation = 0.000012
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651256       -853.1434580295
+  E_Harris       -62.7049058731       -853.1440124275
+  E_Fermi_up     -0.2110037631        -2.8708534770
+  E_Fermi_dw     -0.1144024237        -1.5565248269
+  E_gap_up(k)    0.7357453684         10.0103292879
+  E_gap_dw(k)    1.2284301385         16.7136494780
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024658
+               Electron density deviation = 0.000021
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651268       -853.1434580460
+  E_Harris       -62.7053650471       -853.1502598108
+  E_Fermi_up     -0.2109575075        -2.8702241373
+  E_Fermi_dw     -0.1143539677        -1.5558655503
+  E_gap_up(k)    0.7357127540         10.0098855460
+  E_gap_dw(k)    1.2284292715         16.7136376824
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024655
+               Electron density deviation = 0.000005
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651270       -853.1434580485
+  E_Harris       -62.7050316402       -853.1457235767
+  E_Fermi_up     -0.2109758016        -2.8704730413
+  E_Fermi_dw     -0.1143717975        -1.5561081372
+  E_gap_up(k)    0.7357216124         10.0100060700
+  E_gap_dw(k)    1.2284311388         16.7136630888
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000002
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580502
+  E_Harris       -62.7047922784       -853.1424668931
+  E_Fermi_up     -0.2109883442        -2.8706436927
+  E_Fermi_dw     -0.1143845811        -1.5562820664
+  E_gap_up(k)    0.7357310949         10.0101350862
+  E_gap_dw(k)    1.2284328208         16.7136859732
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000001
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_Harris       -62.7048546031       -853.1433148635
+  E_Fermi_up     -0.2109849113        -2.8705969851
+  E_Fermi_dw     -0.1143810081        -1.5562334531
+  E_gap_up(k)    0.7357289588         10.0101060233
+  E_gap_dw(k)    1.2284331468         16.7136904081
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_Harris       -62.7048615950       -853.1434099929
+  E_Fermi_up     -0.2109841215        -2.8705862395
+  E_Fermi_dw     -0.1143802582        -1.5562232504
+  E_gap_up(k)    0.7357283265         10.0100974204
+  E_gap_dw(k)    1.2284328374         16.7136861988
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_Harris       -62.7048593508       -853.1433794591
+  E_Fermi_up     -0.2109843057        -2.8705887460
+  E_Fermi_dw     -0.1143804502        -1.5562258626
+  E_gap_up(k)    0.7357284164         10.0100986441
+  E_gap_dw(k)    1.2284327985         16.7136856695
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_Harris       -62.7048642392       -853.1434459698
+  E_Fermi_up     -0.2109841411        -2.8705865060
+  E_Fermi_dw     -0.1143802776        -1.5562235140
+  E_gap_up(k)    0.7357282696         10.0100966464
+  E_gap_dw(k)    1.2284327777         16.7136853873
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_Harris       -62.7048648404       -853.1434541493
+  E_Fermi_up     -0.2109841174        -2.8705861845
+  E_Fermi_dw     -0.1143802545        -1.5562231994
+  E_gap_up(k)    0.7357282388         10.0100962272
+  E_gap_dw(k)    1.2284327683         16.7136852593
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_Harris       -62.7048650558       -853.1434570794
+  E_Fermi_up     -0.2109841171        -2.8705861796
+  E_Fermi_dw     -0.1143802546        -1.5562232009
+  E_gap_up(k)    0.7357282331         10.0100961490
+  E_gap_dw(k)    1.2284327666         16.7136852363
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_Harris       -62.7048652193       -853.1434593048
+  E_Fermi_up     -0.2109841118        -2.8705861077
+  E_Fermi_dw     -0.1143802496        -1.5562231339
+  E_gap_up(k)    0.7357282291         10.0100960947
+  E_gap_dw(k)    1.2284327662         16.7136852304
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         2  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024654
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -62.7048651271       -853.1434580504
+  E_KS(sigma->0) -62.7048651271       -853.1434580504
+  E_Harris       -62.7048651539       -853.1434584151
+  E_band         -18.2615993636       -248.4618059375
+  E_one_elec     -150.2263551333      -2043.9344195841
+  E_Hartree      76.4178786537        1039.7185787634
+  E_xc           -11.4921176681       -156.3582823722
+  E_Ewald        25.6286854928        348.6961549526
+  E_entropy(-TS) -0.0000000000        -0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -195.0990188881      -2654.4583310874
+  E_exx          -3.0329564724        -41.2654898101
+  E_Fermi_up     -0.2109841151        -2.8705861526
+  E_Fermi_dw     -0.1143802531        -1.5562231806
+  E_gap_up(k)    0.7357282315         10.0100961275
+  E_gap_dw(k)    1.2284327666         16.7136852357
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -853.14345805037 eV
+ #FERMI ENERGY# 0.00000000000 eV
+ Write Eigenvalues and occupations to file: OUT.ABACUS/eig_occ.txt
+ Write Mulliken population to file: OUT.ABACUS/mulliken.txt
+-------------------------------------------------
+ Total Magnetism (uB)
+-------------------------------------------------
+                         O1         0.9999974019
+                         O2         1.0000025981
+-------------------------------------------------
+
+
+ #TOTAL-FORCE (eV/Angstrom)#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z
+ -------------------------------------------------------------------------
+        O1         0.0002905212         0.0003477278      -101.1695473217
+        O2        -0.0002905212        -0.0003477278       101.1695473217
+ -------------------------------------------------------------------------
+                Net force vector (eV/Ang) = [ 1.3939e-07, 5.4092e-08, -2.1411e-08 ]
+                     Total drift (ev/Ang) = 1.5104e-07
+
+ #TOTAL-STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z
+ ----------------------------------------------------------------
+         -0.0205442177         0.0000000004        -0.0002235471
+          0.0000000004        -0.0205442242        -0.0002259943
+         -0.0002235471        -0.0002259943        81.9207405877
+ ----------------------------------------------------------------
+ #TOTAL-PRESSURE# (EXCLUDE KINETIC PART OF IONS): 27.293217 kbar
+ Write Structure at current step to file: OUT.ABACUS/STRU_NOW
+
+ Largest force is 101.169547 eV/Angstrom while threshold is 0.000100 eV/Angstrom
+
+ Relaxation is not converged yet!
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+    O     0.500000003485     0.500000002803     0.448092100747  1.0000
+    O     0.499999996515     0.499999997197     0.551907899253  1.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+    O     0.000000000000     0.000000000000     0.000000000000
+    O     0.000000000000     0.000000000000     0.000000000000
+
+ ================================================================
+ Ionic_Step: 3
+ ================================================================
+ first order charge density extrapolation !
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 8.000
+  Nonlocal proj. max radius cutoff (Bohr) = 1.500
+                     Search radius (Bohr) = 19.001
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 19.001
+          Radius (unit: lattice constant) = 19.001
+                      Max number of cells = [ 2, 2, 2 ]
+                      Min number of cells = [ 1, 1, 1 ]
+                 Min coordinates of atoms = [ -11.338, -11.338, -12.515 ]
+                 Max coordinates of atoms = [ 34.015, 34.015, 35.192 ]
+                   Number of needed cells = [ 3, 3, 3 ]
+                                ParaV.nnr = 338
+ DONE : INIT SCF Time : 95.710465 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.027277
+               Electron density deviation = 0.222284
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.6088713088       -865.4430931478
+  E_Harris       -64.9244542429       -883.3425172431
+  E_Fermi_up     -0.1114085670        -1.5157913168
+  E_Fermi_dw     -0.3426901128        -4.6625381819
+  E_gap_up(k)    0.5711431982         7.7708018689
+  E_gap_dw(k)    0.4641523654         6.3151169094
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.024687
+               Electron density deviation = 0.137604
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5343732257       -864.4294947280
+  E_Harris       -67.3855790084       -916.8278375434
+  E_Fermi_up     -0.2601940378        -3.5401214996
+  E_Fermi_dw     -0.4997069514        -6.7988618687
+  E_gap_up(k)    0.6297217555         8.5678040290
+  E_gap_dw(k)    0.4696938432         6.3905125824
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.026037
+               Electron density deviation = 0.050287
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5766405092       -865.0045706233
+  E_Harris       -63.2460094516       -860.5061043035
+  E_Fermi_up     -0.4847258089        -6.5950329692
+  E_Fermi_dw     -0.4035160464        -5.4901174656
+  E_gap_up(k)    0.6818142397         9.2765586372
+  E_gap_dw(k)    0.4792450235         6.5204630573
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031363
+               Electron density deviation = 0.024705
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5759460859       -864.9951225096
+  E_Harris       -63.0684723279       -858.0905878144
+  E_Fermi_up     -0.4967861235        -6.7591219664
+  E_Fermi_dw     -0.4112341277        -5.5951273483
+  E_gap_up(k)    0.6756653699         9.1928989724
+  E_gap_dw(k)    0.4818386069         6.5557505700
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.034053
+               Electron density deviation = 0.006957
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765511481       -865.0033548028
+  E_Harris       -63.6236371997       -865.6439934010
+  E_Fermi_up     -0.4649123936        -6.3254576238
+  E_Fermi_dw     -0.3797022017        -5.1661134869
+  E_gap_up(k)    0.6633594333         9.0254681146
+  E_gap_dw(k)    0.4817762630         6.5549023385
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.032158
+               Electron density deviation = 0.000797
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765727791       -865.0036491074
+  E_Harris       -63.5782037551       -865.0258396747
+  E_Fermi_up     -0.4668098875        -6.3512743530
+  E_Fermi_dw     -0.3825722666        -5.2051627223
+  E_gap_up(k)    0.6620521707         9.0076818945
+  E_gap_dw(k)    0.4814558102         6.5505423536
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031828
+               Electron density deviation = 0.000514
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765734733       -865.0036585532
+  E_Harris       -63.5689433161       -864.8998449384
+  E_Fermi_up     -0.4671705223        -6.3561810404
+  E_Fermi_dw     -0.3831139800        -5.2125331120
+  E_gap_up(k)    0.6621226888         9.0086413425
+  E_gap_dw(k)    0.4813626229         6.5492744751
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031888
+               Electron density deviation = 0.000171
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736261       -865.0036606309
+  E_Harris       -63.5755736133       -864.9900547593
+  E_Fermi_up     -0.4667322731        -6.3502183553
+  E_Fermi_dw     -0.3826684964        -5.2064719966
+  E_gap_up(k)    0.6621718402         9.0093100820
+  E_gap_dw(k)    0.4813351498         6.5489006846
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+               Electron density deviation = 0.000008
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736373       -865.0036607832
+  E_Harris       -63.5766821228       -865.0051368046
+  E_Fermi_up     -0.4666668649        -6.3493284305
+  E_Fermi_dw     -0.3825643471        -5.2050549721
+  E_gap_up(k)    0.6622066235         9.0097833329
+  E_gap_dw(k)    0.4813519646         6.5491294624
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031942
+               Electron density deviation = 0.000004
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736372       -865.0036607827
+  E_Harris       -63.5766590914       -865.0048234459
+  E_Fermi_up     -0.4666682511        -6.3493472905
+  E_Fermi_dw     -0.3825656376        -5.2050725298
+  E_gap_up(k)    0.6622081760         9.0098044561
+  E_gap_dw(k)    0.4813528662         6.5491417291
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+               Electron density deviation = 0.000001
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736378       -865.0036607901
+  E_Harris       -63.5765722886       -865.0036424341
+  E_Fermi_up     -0.4666736833        -6.3494211995
+  E_Fermi_dw     -0.3825717692        -5.2051559550
+  E_gap_up(k)    0.6622073636         9.0097934024
+  E_gap_dw(k)    0.4813533964         6.5491489428
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736378       -865.0036607901
+  E_Harris       -63.5765749564       -865.0036787315
+  E_Fermi_up     -0.4666739263        -6.3494245053
+  E_Fermi_dw     -0.3825718947        -5.2051576632
+  E_gap_up(k)    0.6622072893         9.0097923911
+  E_gap_dw(k)    0.4813536386         6.5491522374
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736378       -865.0036607901
+  E_Harris       -63.5765734384       -865.0036580776
+  E_Fermi_up     -0.4666738620        -6.3494236304
+  E_Fermi_dw     -0.3825718522        -5.2051570850
+  E_gap_up(k)    0.6622074435         9.0097944896
+  E_gap_dw(k)    0.4813535512         6.5491510486
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736378       -865.0036607901
+  E_Harris       -63.5765736008       -865.0036602874
+  E_Fermi_up     -0.4666738502        -6.3494234705
+  E_Fermi_dw     -0.3825718380        -5.2051568917
+  E_gap_up(k)    0.6622074472         9.0097945400
+  E_gap_dw(k)    0.4813535500         6.5491510319
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736378       -865.0036607901
+  E_Harris       -63.5765736116       -865.0036604346
+  E_Fermi_up     -0.4666738494        -6.3494234596
+  E_Fermi_dw     -0.3825718374        -5.2051568824
+  E_gap_up(k)    0.6622074471         9.0097945387
+  E_gap_dw(k)    0.4813535499         6.5491510315
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736378       -865.0036607901
+  E_Harris       -63.5765736305       -865.0036606916
+  E_Fermi_up     -0.4666738482        -6.3494234427
+  E_Fermi_dw     -0.3825718363        -5.2051568676
+  E_gap_up(k)    0.6622074469         9.0097945356
+  E_gap_dw(k)    0.4813535499         6.5491510312
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.031941
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5765736378       -865.0036607901
+  E_KS(sigma->0) -63.5765736378       -865.0036607901
+  E_Harris       -63.5765736426       -865.0036608558
+  E_band         -13.9934628364       -190.3908293259
+  E_one_elec     -128.8767595951      -1753.4582702690
+  E_Hartree      66.2720051224        901.6768875503
+  E_xc           -13.6110632350       -185.1880158349
+  E_Ewald        12.6392440699        171.9657377634
+  E_entropy(-TS) -0.0000000000        -0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -170.0062682432      -2313.0539438241
+  E_exx          0.0000000000         0.0000000000
+  E_Fermi_up     -0.4666738473        -6.3494234308
+  E_Fermi_dw     -0.3825718356        -5.2051568585
+  E_gap_up(k)    0.6622074466         9.0097945316
+  E_gap_dw(k)    0.4813535499         6.5491510306
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.052365
+               Electron density deviation = 0.005822
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5295515605       -864.3638926070
+  E_Harris       -69.0936432198       -940.0672433686
+  E_Fermi_up     0.0996680392         1.3560532413
+  E_Fermi_dw     -0.4660405489        -6.3408069635
+  E_gap_up(k)    0.8624381549         11.7340730797
+  E_gap_dw(k)    0.6278264785         8.5420174625
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.055668
+               Electron density deviation = 0.004595
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297051493       -864.3659822910
+  E_Harris       -63.5525159351       -864.6763389534
+  E_Fermi_up     0.0988795248         1.3453249530
+  E_Fermi_dw     -0.4660985460        -6.3415960548
+  E_gap_up(k)    0.8642624331         11.7588936574
+  E_gap_dw(k)    0.6284611191         8.5506521913
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058663
+               Electron density deviation = 0.002435
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297352290       -864.3663915463
+  E_Harris       -63.5147083596       -864.1619404984
+  E_Fermi_up     0.0973565070         1.3246032330
+  E_Fermi_dw     -0.4671789707        -6.3562959870
+  E_gap_up(k)    0.8660988255         11.7838790586
+  E_gap_dw(k)    0.6292522671         8.5614163117
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.057869
+               Electron density deviation = 0.001139
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297400701       -864.3664574124
+  E_Harris       -63.5298761696       -864.3683091410
+  E_Fermi_up     0.0980091760         1.3334832496
+  E_Fermi_dw     -0.4664662243        -6.3465985749
+  E_gap_up(k)    0.8655304029         11.7761452718
+  E_gap_dw(k)    0.6289009769         8.5566367636
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058054
+               Electron density deviation = 0.000271
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297402226       -864.3664594877
+  E_Harris       -63.5301229623       -864.3716669281
+  E_Fermi_up     0.0981943271         1.3360023595
+  E_Fermi_dw     -0.4662136683        -6.3431623740
+  E_gap_up(k)    0.8655142411         11.7759253796
+  E_gap_dw(k)    0.6289176461         8.5568635601
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058198
+               Electron density deviation = 0.000196
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403180       -864.3664607848
+  E_Harris       -63.5312622352       -864.3871675316
+  E_Fermi_up     0.0982353923         1.3365610804
+  E_Fermi_dw     -0.4661270514        -6.3419838907
+  E_gap_up(k)    0.8655403000         11.7762799282
+  E_gap_dw(k)    0.6289296929         8.5570274655
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058187
+               Electron density deviation = 0.000089
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403379       -864.3664610553
+  E_Harris       -63.5301256130       -864.3717029920
+  E_Fermi_up     0.0981726338         1.3357072071
+  E_Fermi_dw     -0.4662016168        -6.3429984054
+  E_gap_up(k)    0.8655538150         11.7764638103
+  E_gap_dw(k)    0.6289275661         8.5569985276
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058147
+               Electron density deviation = 0.000021
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403425       -864.3664611185
+  E_Harris       -63.5297790733       -864.3669880776
+  E_Fermi_up     0.0981561021         1.3354822815
+  E_Fermi_dw     -0.4662304578        -6.3433908067
+  E_gap_up(k)    0.8655436255         11.7763251737
+  E_gap_dw(k)    0.6289185612         8.5568760107
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058152
+               Electron density deviation = 0.000009
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403431       -864.3664611263
+  E_Harris       -63.5296362065       -864.3650442760
+  E_Fermi_up     0.0981527414         1.3354365578
+  E_Fermi_dw     -0.4662343810        -6.3434441853
+  E_gap_up(k)    0.8655477690         11.7763815494
+  E_gap_dw(k)    0.6289211524         8.5569112655
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058147
+               Electron density deviation = 0.000005
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403431       -864.3664611270
+  E_Harris       -63.5296955669       -864.3658519155
+  E_Fermi_up     0.0981556557         1.3354762091
+  E_Fermi_dw     -0.4662320069        -6.3434118839
+  E_gap_up(k)    0.8655448266         11.7763415161
+  E_gap_dw(k)    0.6289200828         8.5568967123
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000001
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297550078       -864.3666606501
+  E_Fermi_up     0.0981588040         1.3355190435
+  E_Fermi_dw     -0.4662283710        -6.3433624144
+  E_gap_up(k)    0.8655441771         11.7763326798
+  E_gap_dw(k)    0.6289207009         8.5569051223
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297472394       -864.3665549552
+  E_Fermi_up     0.0981582157         1.3355110384
+  E_Fermi_dw     -0.4662290219        -6.3433712706
+  E_gap_up(k)    0.8655441173         11.7763318651
+  E_gap_dw(k)    0.6289206198         8.5569040188
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297394371       -864.3664487993
+  E_Fermi_up     0.0981576835         1.3355037978
+  E_Fermi_dw     -0.4662295821        -6.3433788927
+  E_gap_up(k)    0.8655442855         11.7763341547
+  E_gap_dw(k)    0.6289206060         8.5569038313
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        14
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297405217       -864.3664635572
+  E_Fermi_up     0.0981577298         1.3355044276
+  E_Fermi_dw     -0.4662295271        -6.3433781444
+  E_gap_up(k)    0.8655442897         11.7763342114
+  E_gap_dw(k)    0.6289206161         8.5569039691
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        15
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297405791       -864.3664643370
+  E_Fermi_up     0.0981577583         1.3355048157
+  E_Fermi_dw     -0.4662294993        -6.3433777658
+  E_gap_up(k)    0.8655442794         11.7763340712
+  E_gap_dw(k)    0.6289206165         8.5569039744
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        16
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297401955       -864.3664591183
+  E_Fermi_up     0.0981577418         1.3355045910
+  E_Fermi_dw     -0.4662295178        -6.3433780176
+  E_gap_up(k)    0.8655442840         11.7763341337
+  E_gap_dw(k)    0.6289206160         8.5569039670
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        17
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297404387       -864.3664624276
+  E_Fermi_up     0.0981577534         1.3355047488
+  E_Fermi_dw     -0.4662295064        -6.3433778628
+  E_gap_up(k)    0.8655442821         11.7763341082
+  E_gap_dw(k)    0.6289206166         8.5569039758
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        18
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297402102       -864.3664593190
+  E_Fermi_up     0.0981577433         1.3355046114
+  E_Fermi_dw     -0.4662295171        -6.3433780079
+  E_gap_up(k)    0.8655442848         11.7763341445
+  E_gap_dw(k)    0.6289206160         8.5569039676
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        19
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297403159       -864.3664607564
+  E_Fermi_up     0.0981577480         1.3355046756
+  E_Fermi_dw     -0.4662295118        -6.3433779368
+  E_gap_up(k)    0.8655442838         11.7763341313
+  E_gap_dw(k)    0.6289206161         8.5569039687
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        20
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_Harris       -63.5297403341       -864.3664610035
+  E_Fermi_up     0.0981577495         1.3355046963
+  E_Fermi_dw     -0.4662295103        -6.3433779157
+  E_gap_up(k)    0.8655442836         11.7763341282
+  E_gap_dw(k)    0.6289206161         8.5569039692
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         3  #ELEC ITER#        21
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = 2.000000
+       Absolute magnetism (Bohr mag/cell) = 2.058149
+ Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
+               Electron density deviation = 0.000000
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV
+ ----------------------------------------------------------
+  E_KohnSham     -63.5297403432       -864.3664611274
+  E_KS(sigma->0) -63.5297403432       -864.3664611274
+  E_Harris       -63.5297403454       -864.3664611584
+  E_band         -15.7741262763       -214.6179983290
+  E_one_elec     -128.8606653120      -1753.2392963140
+  E_Hartree      66.2596101628        901.5082454732
+  E_xc           -10.7961261592       -146.8888320921
+  E_Ewald        12.6392440699        171.9657377634
+  E_entropy(-TS) -0.0000000000        -0.0000000000
+  E_descf        0.0000000000         0.0000000000
+  E_localpp      -169.9711706748      -2312.5764169084
+  E_exx          -2.7718031047        -37.7123159579
+  E_Fermi_up     0.0981577499         1.3355047018
+  E_Fermi_dw     -0.4662295099        -6.3433779106
+  E_gap_up(k)    0.8655442834         11.7763341256
+  E_gap_dw(k)    0.6289206162         8.5569039694
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -864.36646112742 eV
+ #FERMI ENERGY# 0.00000000000 eV
+ Write Eigenvalues and occupations to file: OUT.ABACUS/eig_occ.txt
+ Write Mulliken population to file: OUT.ABACUS/mulliken.txt
+-------------------------------------------------
+ Total Magnetism (uB)
+-------------------------------------------------
+                         O1         0.9999967366
+                         O2         1.0000032634
+-------------------------------------------------
+
+
+ #TOTAL-FORCE (eV/Angstrom)#
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z
+ -------------------------------------------------------------------------
+        O1         0.0000370865         0.0000127246         3.0005723584
+        O2        -0.0000370865        -0.0000127246        -3.0005723584
+ -------------------------------------------------------------------------
+                Net force vector (eV/Ang) = [ -1.0653e-07, 3.1593e-09, -6.1880e-07 ]
+                     Total drift (ev/Ang) = 6.2791e-07
+
+ #TOTAL-STRESS (kbar)#
+ ----------------------------------------------------------------
+              Stress_x             Stress_y             Stress_z
+ ----------------------------------------------------------------
+         -0.0213639796        -0.0000000008        -0.0000212449
+         -0.0000000008        -0.0213639963        -0.0000072147
+         -0.0000212449        -0.0000072147        -3.4819823586
+ ----------------------------------------------------------------
+ #TOTAL-PRESSURE# (EXCLUDE KINETIC PART OF IONS): -1.174903 kbar
+ Write Structure at current step to file: OUT.ABACUS/STRU_NOW
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -864.3664611274215304 eV
+ --------------------------------------------
+
+
+
+ Largest force is 3.0005723584345318 eV/Angstrom while threshold is 0.0001000000000000 eV/Angstrom
+
+ Relaxation is not converged yet!
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+    O     0.500000006113     0.500000004917     0.448538722948  1.0000
+    O     0.499999993887     0.499999995083     0.551461277052  1.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+    O     0.000000000000     0.000000000000     0.000000000000
+    O     0.000000000000     0.000000000000     0.000000000000
+
+ Write Final structure to file: OUT.ABACUS/STRU_FINAL
+ Relaxation method: cg
+ Relaxation stopped after 3 ionic step(s) (relax_nmax = 3 reached).
+ Largest force per step (eV/Angstrom):
+  3.863e+00 1.012e+02 3.001e+00
+ Relaxation is not converged after reaching relax_nmax!
+
+ TIME STATISTICS
+-----------------------------------------------------------------------
+     CLASS_NAME             NAME         TIME/s  CALLS   AVG/s  PER/%
+-----------------------------------------------------------------------
+                     total               135.27 17       7.96   100.00
+ Driver              atomic_world        135.27 1        135.27 100.00
+ PW_Basis_Sup        recip2real          23.97  1261     0.02   17.72
+ PW_Basis_Sup        recip2real_copy_g   2.20   1261     0.00   1.62
+ PW_Basis_Sup        gathers_copy_pack   1.75   1261     0.00   1.30
+ PW_Basis_Sup        gathers_zero_mpi    1.53   1261     0.00   1.13
+ PW_Basis_Sup        gathers_copy_unpack 1.83   1261     0.00   1.35
+ PW_Basis_Sup        recip2real_copy_r   2.82   1261     0.00   2.08
+ Relax_Driver        relax_driver        134.36 1        134.36 99.33
+ ESolver_KS          runner              126.14 3        42.05  93.25
+ ESolver_KS_LCAO     before_scf          2.54   3        0.85   1.88
+ Potential           init_pot            1.76   3        0.59   1.30
+ Potential           cal_veff            83.89  130      0.65   62.02
+ H_Hartree_pw        v_hartree           6.62   130      0.05   4.90
+ PW_Basis_Sup        real2recip          18.56  1328     0.01   13.72
+ PW_Basis_Sup        real2recip_copy_r   2.73   1328     0.00   2.02
+ PW_Basis_Sup        gatherp_copy_pack   2.11   1328     0.00   1.56
+ PW_Basis_Sup        gatherp_copy_unpack 2.08   1328     0.00   1.54
+ PW_Basis_Sup        real2recip_copy_g   1.52   1328     0.00   1.12
+ PotXC               cal_veff            76.06  130      0.59   56.23
+ XC_Functional       v_xc                34.24  67       0.51   25.31
+ ESolver_KS          scf_loop            123.25 3        41.08  91.12
+ HSolverLCAO         solve               21.41  124      0.17   15.83
+ HSolverLCAO         parakSolve          11.55  124      0.09   8.54
+ HamiltLCAO          updateHk            10.13  248      0.04   7.49
+ OperatorLCAO        init                10.13  1240     0.01   7.49
+ Veff                contributeHR        10.12  248      0.04   7.48
+ Gint                cal_gint_vl         10.12  248      0.04   7.48
+ LCAO_domain         dm2rho              9.79   124      0.08   7.23
+ Gint                cal_gint_rho        8.60   124      0.07   6.36
+ Charge_Mixing       mix_rho             12.54  118      0.11   9.27
+ Charge_Mixing       mix_rho_real        11.50  118      0.10   8.50
+ module_charge       kerker_screen_real  2.35   29       0.08   1.74
+ Broyden_Mixing      tem_cal_coef        2.76   118      0.02   2.04
+ ModuleIO            ctrl_iter_lcao      2.60   124      0.02   1.92
+ XC_Functional_Libxc v_xc_libxc          41.15  63       0.65   30.42
+ Libxc               xc_lda/gga_exc_vxc  8.67   63       0.14   6.41
+ Libxc               xc_cuda_exc_vxc     8.67   63       0.14   6.41
+ ESolver_KS_LCAO     cal_force           8.21   3        2.74   6.07
+ Force_Stress_LCAO   getForceStress      8.21   3        2.74   6.07
+ Stress              stress_gga          7.23   3        2.41   5.35
+-----------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)------------------
+                         total       393.0341
+                      Chg::rho        51.4984
+                 Chg::rho_save        51.4984
+                     Pot::veff        51.4984
+              Pot::veff_smooth        51.4984
+                    ORB::Jl(x)        36.8502
+                 Chg::rho_core        25.7492
+                 Pot::veff_fix        25.7492
+                  SF::strucFac        24.0382
+                     Chg::rhog        24.0382
+                Chg::rhog_save        24.0382
+                Chg::rhog_core        12.0191
+                  PW_B_K::gcar         9.0156
+                   PW_B_K::gk2         3.0052
+
+ Start  Time  : Tue Dec 29 18:24:42 2026
+ Finish Time  : Tue Dec 29 18:26:57 2026
+ Total  Time  : 0 h 2 mins 15 secs
