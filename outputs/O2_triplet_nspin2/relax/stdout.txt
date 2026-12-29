@@ -1,22 +1,22 @@
  UNIFORM GRID DIM          : 150 * 150 * 150
  UNIFORM GRID DIM (BIG)    : 50 * 50 * 50
- DONE(0.608316   SEC) : SETUP UNITCELL
- DONE(0.609677   SEC) : INIT K-POINTS
+ DONE(0.611095   SEC) : SETUP UNITCELL
+ DONE(0.612751   SEC) : INIT K-POINTS
  TOTAL NBASE 26
- DONE(0.67619    SEC) : INIT PLANEWAVE
- DONE(0.848379   SEC) : CHARGE
- DONE(0.875418   SEC) : POTENTIALS
- DONE(1.65566    SEC) : INIT SCF
-ATOMIC_GRID points=61430 peak=30715 projected=4824 equivalent=100 volume=2715.273669 dr=0.225 lmax=8 gamma=0.7
-RI-RS setup 0.507604665 s
-RI-RS adjoint 0.079635562 s
- DONE(56.208280  SEC) : INIT SCF
-ATOMIC_GRID points=61434 peak=30717 projected=4824 equivalent=100 volume=2563.756641 dr=0.225 lmax=8 gamma=0.7
-RI-RS setup 0.233220676 s
-RI-RS adjoint 0.126035335 s
- DONE(95.710511  SEC) : INIT SCF
-ATOMIC_GRID points=61428 peak=30714 projected=4824 equivalent=100 volume=2710.15554 dr=0.225 lmax=8 gamma=0.7
-RI-RS setup 0.205304673 s
-RI-RS adjoint 0.089087124 s
-                     total               135.27 17       7.96   100.00
- TOTAL  Time  : 135
+ DONE(0.685854   SEC) : INIT PLANEWAVE
+ DONE(0.870057   SEC) : CHARGE
+ DONE(0.892126   SEC) : POTENTIALS
+ DONE(1.80929    SEC) : INIT SCF
+ATOMIC_GRID points=59678 peak=29839 projected=7104 equivalent=100 volume=2715.273669 dr=0.225 lmax=8 gamma=0.7
+RI-RS setup 0.539516210 s
+RI-RS adjoint 0.129786300 s
+ DONE(65.565248  SEC) : INIT SCF
+ATOMIC_GRID points=59682 peak=29841 projected=7104 equivalent=100 volume=2563.85341 dr=0.225 lmax=8 gamma=0.7
+RI-RS setup 0.233367267 s
+RI-RS adjoint 0.149998116 s
+ DONE(110.720454 SEC) : INIT SCF
+ATOMIC_GRID points=59676 peak=29838 projected=7104 equivalent=100 volume=2710.15285 dr=0.225 lmax=8 gamma=0.7
+RI-RS setup 0.243223735 s
+RI-RS adjoint 0.168424576 s
+                     total               158.92 17       9.35   100.00
+ TOTAL  Time  : 158

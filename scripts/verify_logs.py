@@ -9,6 +9,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from benchmark import benchmark_rows, check_readme, timing
+
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'references'
 OUT = ROOT / 'outputs'
@@ -18,6 +20,8 @@ O2 = 'O2_triplet_nspin2'
 FE = 'bcc_Fe_6x6x6_nspin2'
 SLAB = 'MgO96_Ag8_slab'
 SIC = 'SiC_4x4x4'
+REVISION = 'd6beba26b'
+HISTORICAL = 'normal16_22ffed3f3'
 QUADS = {'SiC': SIC, 'AlAs': 'AlAs_4x4x4', 'AlP': 'AlP_4x4x4', 'H2O': 'H2O_Gamma',
          'Si8': 'Si8_8x8x8', 'BTO': 'BTO5_3x3x3', 'Ag': 'Ag32_Gamma'}
 
@@ -124,7 +128,11 @@ def parse(path):
     setup = re.findall(r'RI-RS setup ([\d.]+)', stdout)
     adjoint = re.findall(r'RI-RS adjoint ([\d.]+)', stdout)
     method = 'PBE' if opt['dft_functional'] == 'pbe' else opt.get('exx_method', 'libri')
-    require((method == 'rirs') == (meta['suite'] in ('final', 'paired')), path)
+    current = meta['suite'] in ('shell', 'coverage')
+    require(current == (meta['suite_revision'] == REVISION), f'Revision in {path}')
+    require((method == 'rirs') == (current or meta['suite'] in ('final', 'paired')), path)
+    if current:
+        require(meta['input'] == 'INPUT.' + path.name, f'Input name in {path}')
     if method == 'rirs':
         require(opt['exx_rirs_alpha'] == '16' and opt['exx_rirs_gpu_cache_mb'] == '128', path)
         require(opt['exx_rirs_precision'] == ('tight' if path.name == 'tight16' else 'normal'), path)
@@ -138,6 +146,10 @@ def parse(path):
             require(meta['exit_code'] == 0 and 'SCF IS NOT CONVERGED' not in log, path)
             require(steps == (1 if calc == 'scf' else 3), f'SCF steps {steps} in {path}')
             require(len(grids) == (steps if method == 'rirs' else 0), f'grid count in {path}')
+            require(len(setup) == len(grids), f'setup count in {path}')
+            derivatives = opt['cal_force'] == '1' or opt['cal_stress'] == '1'
+            require(len(adjoint) == len(grids)*derivatives, f'adjoint count in {path}')
+            require('TIME STATISTICS' in log, f'Missing timers in {path}')
     if status != 'COMPLETED':
         require(not steps and method == 'libri', f'Partial result in {path}')
     details = []
@@ -170,6 +182,8 @@ def parse(path):
                 cal_force=opt['cal_force'], cal_stress=opt['cal_stress'], steps=steps,
                 rebuilds=len(grids), box_bohr=length, wall_s=meta['elapsed_s'] if steps else None,
                 **samples(path))
+    if status == 'COMPLETED' and calc == 'scf' and (current or path.name == 'libri_default'):
+        info.update(timing(log, info, setup))
     return info, details
 
 
@@ -188,7 +202,10 @@ def run_tables():
         if details:
             info.update(details[-1][0])
         runs[key] = info
-    require(len(runs) == 115, 'Run inventory')
+    require(len(runs) == 125, 'Run inventory')
+    require(Counter(r['suite'] for r in runs.values()) ==
+            {'shell': 17, 'coverage': 13, 'final': 31, 'paired': 6, 'HSE': 27, 'spin': 31},
+            'Suite inventory')
     require(inputs == {p.parent.name+'/'+p.name for p in (ROOT/'cases').glob('*/INPUT.*')},
             'INPUT inventory')
     return runs, frames, vectors
@@ -198,7 +215,7 @@ def paired(runs):
     for (system, name), old in runs.items():
         if old['suite'] != 'paired':
             continue
-        new = runs[system, name[7:]]
+        new = runs[system, HISTORICAL if name == 'before_normal16' else name[7:]]
         common = ('system', 'input', 'node', 'allocation', 'ranks', 'omp')
         require(all(new[k] == old[k] for k in common), 'Unpaired run '+name)
         require({old['pair_order'], new['pair_order']} == {1, 2}, name)
@@ -227,9 +244,11 @@ def four_center(runs, vectors):
             ('Ag', 'energy', 'SCF', ag, 'eV/cell', 'meV/atom')]:
         ref.append(dict(system=name, observable=what, reference=loc, ref_value=val,
                         ref_unit=unit, error_unit=error))
-    for label in ['normal16', 'tight16']:
+    for label in ['normal16', 'tight16', 'libri_default']:
         for item in ref:
             system = QUADS[item['system']]
+            if item['system'] == 'Ag' and label == 'libri_default':
+                continue
             what = item['observable']
             info = runs[system, label]
             if what == 'energy':
@@ -246,8 +265,10 @@ def four_center(runs, vectors):
 def bto_forces(vectors):
     reference, _ = components((REF/'BTO135_bare/running_scf.log').read_text())
     require(len(reference) == 405, 'BTO-135 component count')
+    current, _ = vectors[BTO, 'normal16', 1]
     for component, ref in reference.items():
-        row = dict(component=component, reference_meV_A=ref)
+        row = dict(component=component, reference_meV_A=ref, normal16_meV_A=current[component],
+                   normal16_error_meV_A=current[component]-ref)
         for node in ['A', 'B']:
             for prefix, tag in [('before_', 'before'), ('', 'after')]:
                 force, _ = vectors[BTO, prefix+'normal16_'+node, 1]
@@ -260,7 +281,9 @@ def bto_forces(vectors):
 def differences(runs, vectors):
     for ref in rows(REF/'displacements.csv'):
         system, mode = ref['system'], ref['mode']
-        center = 'normal16' if system == O2 else 'fd_center'
+        center = HISTORICAL if system == O2 else 'fd_center'
+        require(all(runs[system, name]['suite_revision'] == '22ffed3f3'
+                    for name in (center, 'fd_'+mode+'p', 'fd_'+mode+'m')), 'FD revisions')
         force, stress = vectors[system, center, 1]
         value = (force if mode == 'F' else stress)[ref['component']]
         plus, minus = [runs[system, 'fd_'+mode+sign]['energy_eV'] for sign in 'pm']
@@ -283,25 +306,32 @@ def compare(runs, vectors):
         if ref['suite'] not in ('HSE', 'spin'):
             continue
         if system == BTO:
-            candidates = ['normal16_A', 'normal16_B']
+            candidates = ['normal16', 'normal16_A', 'normal16_B']
         elif ref['calculation'] != 'scf':
             candidates = [ref['calculation'].replace('-', '_')]
-        elif name.startswith('fd_') or system == QUADS['BTO']:
+        elif name.startswith('fd_'):
             candidates = ['fd_center']
+        elif system == QUADS['BTO']:
+            candidates = ['fd_center', 'normal16', 'tight16']
         else:
             candidates = ['normal16', 'tight16']
         for variant in candidates:
             if (system, variant) not in runs:
                 continue
             rirs = runs[system, variant]
-            fields = ('mesh', 'atoms', 'scf_thr', 'calculation', 'nspin', 'solver', 'cutoff_Ry')
+            fields = ('mesh', 'atoms', 'calculation', 'nspin', 'solver', 'cutoff_Ry')
             require(all(rirs[k]==ref[k] for k in fields), (system, name, variant))
+            same_thr = rirs['scf_thr'] == ref['scf_thr']
+            if not same_thr:
+                require(system == QUADS['BTO'] and variant in ('normal16', 'tight16') and
+                        (rirs['scf_thr'], ref['scf_thr']) == ('1e-10', '1e-9'), 'SCF thresholds')
             status = ref['status']
             same = rirs['node'] == ref['node']
             complete = status == 'COMPLETED'
             matched = all(rirs[k]==ref[k] for k in ('cal_force', 'cal_stress', 'ranks', 'allocated_gpus', 'omp', 'host_memory'))
             entry = dict(system=system, rirs=variant, baseline=name, baseline_suite=ref['suite'],
-                         suite_revision=ref['suite_revision'], status=status,
+                         suite_revision=ref['suite_revision'], rirs_revision=rirs['suite_revision'],
+                         rirs_scf_thr=rirs['scf_thr'], baseline_scf_thr=ref['scf_thr'], status=status,
                          pairing='same_node' if same else 'same_hardware',
                          allocation='shared' if rirs['allocation']==ref['allocation'] else 'separate',
                          same_resources_and_outputs=matched)
@@ -311,7 +341,7 @@ def compare(runs, vectors):
                 entry['rirs_'+field] = rirs.get(field)
                 entry['baseline_'+field] = ref.get(field) if complete or field!='peak_MiB' else None
             scf = complete and ref['steps'] == 1
-            ratio = ref['wall_s']/rirs['wall_s'] if complete and matched else None
+            ratio = ref['wall_s']/rirs['wall_s'] if complete and matched and same_thr else None
             energy = (rirs['energy_eV']-ref['energy_eV'])*1000/ref['atoms'] if scf else None
             gap = None
             if scf and ref['gap_eV'] is not None and rirs['gap_eV'] is not None:
@@ -360,15 +390,18 @@ def tables():
         for (system, name, step), arrays in vectors.items()
         for comp in arrays for key, value in comp.items()]
     yield 'gpu_speedup_22ffed3f3', list(paired(runs))
-    yield 'four_center_verdict_22ffed3f3', list(four_center(runs, vectors))
+    direct = list(four_center(runs, vectors))
+    yield 'four_center_verdict', direct
     yield 'libri_pbe_comparison', list(compare(runs, vectors))
-    yield 'bto135_forces405', list(bto_forces(vectors))
+    bare = list(bto_forces(vectors))
+    yield 'bto135_forces405', bare
+    yield 'benchmarks', list(benchmark_rows(runs, vectors, direct, bare))
     yield 'smooth_fd_22ffed3f3', list(differences(runs, vectors))
-    yield 'magnetic_relax_vacuum_22ffed3f3', [
+    yield 'magnetic_relax_vacuum', [
         dict(frame, box_bohr=info['box_bohr'], rebuilds=info['rebuilds'],
              wall_s=info['wall_s'], peak_MiB=info['peak_MiB'])
         for frame in frames for info in [runs[frame['system'], frame['run']]]
-        if info['suite']=='final' and (info['run'] in ('relax', 'cell_relax') or
+        if info['suite_revision']==REVISION and (info['run'] in ('relax', 'cell_relax') or
            info['system']==SLAB or (info['system'] in (O2, FE) and info['run']=='normal16'))]
     yield 'build_and_ctest', list(validation())
 
@@ -392,6 +425,8 @@ def main():
     expected = set()
     for name, records in tables():
         verify(name, records)
+        if name == 'benchmarks':
+            check_readme(ROOT, records)
         expected.add(name)
     require({p.stem for p in (ROOT/'results').glob('*.csv')}==expected, 'Unknown results file')
     print('PASS  All result cells match the archive.')

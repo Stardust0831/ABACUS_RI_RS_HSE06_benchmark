@@ -1,6 +1,10 @@
 # ABACUS RI-RS HSE06 benchmarks
 
-This archive covers 15 LCAO systems for the atom-centred RI-RS implementation in [ABACUS](https://github.com/deepmodeling/abacus-develop), commit `22ffed3f3629e0c61e9e122ce3e1a746ec8646a5` on `af5755db9`. It contains inputs, measurements and reference tables. Calculations ran on the [Open-SAI](https://www.open-sai.com/?lang=en-US) 16V100 cluster with 16 GiB V100 GPUs.
+This archive compares atom-centred RI-RS at [`d6beba26b`](https://github.com/deepmodeling/abacus-develop/commit/d6beba26be8fb0590ee21a681e7dedab98096582) with the default GPU LibRI implementation of LCAO HSE06. It covers 15 systems on [Open-SAI](https://www.open-sai.com/?lang=en-US) 16 GiB V100 GPUs. Each system links to its input files and each method to its measured output.
+
+- Across SiC, Si8, AlP, AlAs, BTO-5 and ZnO, LibRI took **3.0–6.1×** as long overall and **4.1–18.2×** as long for forces and stress. Its sampled peak GPU memory was **3.3–6.3×** as high. The ratios use individual ABACUS runs in separate allocations.
+- For SiC, AlP, AlAs, H₂O and Ag-32, absolute RI-RS energy differences from direct four-centre exchange were **0.04–0.26 meV/atom**. On Si8, moving from normal to tight reduced the maximum force error from 8.49 to 3.23 meV/Å and increased the energy difference from 2.18 to 2.64 meV/atom.
+- BTO-135 completed a force calculation in **583.71 s** at **2,964 MiB/GPU**. Extending the 104-atom slab from 32.00 to 55.12 bohr left its fine grid and sampled peak unchanged at **1,509,584 points** and **1,786 MiB/GPU**.
 
 ## Audit the archive
 
@@ -8,15 +12,68 @@ This archive covers 15 LCAO systems for the atom-centred RI-RS implementation in
 python3 scripts/verify_logs.py
 ```
 
-Python 3.9 or newer is sufficient. The verifier reads the archived inputs, SCF logs, stdout excerpts, launcher metadata, GPU samples, reference tables and validation logs. It compares every result cell exactly at the stored precision and checks the [asset manifest](pseudopotentials_orbitals/SHA256SUMS). An audit pass means the tables match the evidence, including failed runs.
+The verifier needs Python 3.9+ and the standard library. It checks all 39 [asset digests](pseudopotentials_orbitals/SHA256SUMS), reads the input decks, run logs, launcher metadata, GPU samples and [reference data](references), and recomputes every cell in [results](results). It also verifies the two tables below and their relative links.
 
-| Directory | Contents |
-| --- | --- |
-| [cases](cases/) | `INPUT.*` variants with shared `STRU` and `KPT`. Variant-specific files are selected in the input. |
-| [pseudopotentials_orbitals](pseudopotentials_orbitals/) | UPF potentials and NAOs deduplicated by content. The water and oxide oxygen orbitals with the same original name differ. |
-| [outputs](outputs/) | One directory per attempt. Each includes `running_*.log`, `stdout.txt` timing excerpts, `run.json` and `gpu.csv`. |
-| [references](references/) | Direct four-centre tables, BTO-135 force reference, displacement metadata and build/test excerpts. |
-| [results](results/) | [Run inventory](results/runs.csv), [ionic steps](results/frames.csv), [force and stress components](results/force_stress.csv) and derived comparisons. |
+[Benchmark rows](results/benchmarks.csv) include the paths, exact differences and `tight16` results. The [run inventory](results/runs.csv) covers all 125 attempts, including failures and historical controls. [Ionic steps](results/frames.csv) and [force and stress components](results/force_stress.csv) retain the quantities used in the comparisons.
+
+## GPU timings and accuracy
+
+RI-RS uses `normal16` unless stated otherwise. Differences are method minus reference. The last column gives energy in **meV/atom**, the largest absolute error among referenced force components in **meV/Å**, and signed xx stress in **kbar**. A dash means no comparison is available. Effective k counts exclude spin duplication.
+
+### Direct four-centre exchange
+
+| System · atoms / mesh / effective k / GPUs | Method | SCF (EXX) | EXX setup (s) | SCF (s) | Force/stress (s) | Other (s) | Total (s) | Peak MiB/GPU | ΔE / max abs. ΔF / Δσxx |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SiC · 8 / 4×4×4 / 36 / 4](cases/SiC_4x4x4) | [LibRI](outputs/SiC_4x4x4/libri_default) | 64 (8) | 23.37 | 58.44 | 49.19 | 2.07 | 133.07 | 5920 | +10.836 / 0.224 / +1.899 |
+| [SiC · 8 / 4×4×4 / 36 / 4](cases/SiC_4x4x4) | [RI-RS](outputs/SiC_4x4x4/normal16) | 40 (23) | 4.62 | 23.04 | 7.26 | 1.40 | 36.32 | 940 | +0.258 / 0.059 / +0.034 |
+| [Si8 · 8 / 8×8×8 / 260 / 4](cases/Si8_8x8x8) | [LibRI](outputs/Si8_8x8x8/libri_default) | 51 (9) | 6.97 | 189.08 | 25.00 | 3.28 | 224.33 | 2686 | +8.256 / 0.864 / +0.476 |
+| [Si8 · 8 / 8×8×8 / 260 / 4](cases/Si8_8x8x8) | [RI-RS](outputs/Si8_8x8x8/normal16) | 26 (15) | 2.68 | 57.13 | 3.21 | 1.07 | 64.09 | 802 | +2.181 / 8.492 / +0.059 |
+| [H₂O · 3 / Γ / 1 / 1](cases/H2O_Gamma) | [LibRI](outputs/H2O_Gamma/libri_default) | 146 (9) | 3.92 | 250.43 | 3.50 | 3.99 | 261.84 | 542 | +0.720 / 6.914 / +0.001 |
+| [H₂O · 3 / Γ / 1 / 1](cases/H2O_Gamma) | [RI-RS](outputs/H2O_Gamma/normal16) | 69 (36) | 0.60 | 129.64 | 3.34 | 3.33 | 136.91 | 552 | +0.179 / 5.847 / +0.002 |
+| [AlP · 8 / 4×4×4 / 36 / 4](cases/AlP_4x4x4) | [LibRI](outputs/AlP_4x4x4/libri_default) | 90 (10) | 56.76 | 141.51 | 147.50 | 2.57 | 348.34 | 6856 | +4.475 / 0.460 / +0.217 |
+| [AlP · 8 / 4×4×4 / 36 / 4](cases/AlP_4x4x4) | [RI-RS](outputs/AlP_4x4x4/normal16) | 54 (34) | 5.65 | 43.66 | 8.10 | 1.54 | 58.95 | 1096 | +0.083 / 3.546 / -0.037 |
+| [AlAs · 8 / 4×4×4 / 36 / 4](cases/AlAs_4x4x4) | [LibRI](outputs/AlAs_4x4x4/libri_default) | 89 (10) | 49.52 | 126.00 | 112.88 | 2.32 | 290.72 | 6664 | +3.780 / 0.516 / +0.136 |
+| [AlAs · 8 / 4×4×4 / 36 / 4](cases/AlAs_4x4x4) | [RI-RS](outputs/AlAs_4x4x4/normal16) | 56 (38) | 5.09 | 33.99 | 7.32 | 1.29 | 47.69 | 1060 | +0.043 / 4.874 / -0.062 |
+| [BTO-5 · 5 / 3×3×3 / 14 / 4](cases/BTO5_3x3x3) | [LibRI](outputs/BTO5_3x3x3/libri_default) | 37 (17) | 55.07 | 82.66 | 69.85 | 2.40 | 209.98 | 6238 | +3.458 / 1.794 / +0.622 |
+| [BTO-5 · 5 / 3×3×3 / 14 / 4](cases/BTO5_3x3x3) | [RI-RS](outputs/BTO5_3x3x3/normal16) | 69 (48) | 7.41 | 42.25 | 17.18 | 2.94 | 69.78 | 1534 | +1.992 / 0.895 / -0.458 |
+| [Ag-32 · 32 / Γ / 1 / 4](cases/Ag32_Gamma) | [RI-RS](outputs/Ag32_Gamma/normal16) | 43 (29) | 29.41 | 23.65 | 0.00 | 1.62 | 54.68 | 1022 | -0.040 / – / – |
+
+For H₂O the table gives raw forces. Removing the mean force difference along each axis gives maxima of 2.259 meV/Å for LibRI, 3.102 for RI-RS and 1.792 for [tight RI-RS](outputs/H2O_Gamma/tight16). The [tight Si8 run](outputs/Si8_8x8x8/tight16) uses the same 8×8×8 mesh. Ag-32 is energy-only and has no default LibRI run here.
+
+[All four-centre comparisons](results/four_center_verdict.csv) use screened exchange without an RI fit. [H₂O](references/five_systems.csv) and [Ag-32](references/Ag/four_center.csv) use self-consistent direct exchange. Ag-32 uses the `g32tight` energy on the 80 grid. AlAs, AlP, Si8 and BTO-5 use tight LibRI orbitals at each geometry with direct exchange and a diagonal gap correction. [SiC](references/SiC) uses the `w6` corrected energy, gap and derivatives on the 64 grid. Frozen-orbital differences include orbital relaxation. BTO-5 uses the same geometry with SCF thresholds of `1e-9` for LibRI and `1e-10` for RI-RS.
+
+### Low-dimensional, magnetic and large systems
+
+For the first six systems the reference is the corresponding tight GPU LibRI run. BTO-135 uses a separate [bare-exchange force reference](references/BTO135_bare). The two slab rows compare cell heights.
+
+| System · atoms / mesh / effective k / GPUs | Method | SCF (EXX) | EXX setup (s) | SCF (s) | Force/stress (s) | Other (s) | Total (s) | Peak MiB/GPU | ΔE / max abs. ΔF / Δσxx |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [h-BN · 8 / 6×6×1 / 20 / 4](cases/hBN_6x6x1) | [LibRI](outputs/hBN_6x6x1/libri_default) | 132 (11) | 10.80 | 46.52 | 11.05 | 0.85 | 69.22 | 1708 | +1.782 / 0.278 / +0.028 |
+| [h-BN · 8 / 6×6×1 / 20 / 4](cases/hBN_6x6x1) | [RI-RS](outputs/hBN_6x6x1/normal16) | 65 (37) | 3.04 | 23.42 | 6.25 | 2.21 | 34.92 | 858 | -4.171 / 0.906 / -0.043 |
+| [Graphene · 8 / 12×12×1 / 74 / 4](cases/Graphene_12x12x1) | [LibRI](outputs/Graphene_12x12x1/libri_default) | 126 (12) | 10.15 | 157.76 | 20.07 | 1.98 | 189.96 | 1982 | +1.378 / 0.412 / +0.089 |
+| [Graphene · 8 / 12×12×1 / 74 / 4](cases/Graphene_12x12x1) | [RI-RS](outputs/Graphene_12x12x1/normal16) | 73 (46) | 4.43 | 57.74 | 9.24 | 1.72 | 73.13 | 896 | -3.953 / 1.389 / +0.043 |
+| [ZnO · 4 / 4×4×3 / 26 / 4](cases/ZnO_4x4x3) | [LibRI](outputs/ZnO_4x4x3/libri_default) | 29 (13) | 35.53 | 56.84 | 65.61 | 1.74 | 159.72 | 6216 | +3.494 / 0.273 / +1.393 |
+| [ZnO · 4 / 4×4×3 / 26 / 4](cases/ZnO_4x4x3) | [RI-RS](outputs/ZnO_4x4x3/normal16) | 67 (51) | 3.84 | 25.10 | 6.92 | 1.80 | 37.66 | 1158 | +1.385 / 4.845 / +2.952 |
+| [MoS₂ · 3 / 3×3×1 / 5 / 4](cases/MoS2_3x3x1) | [LibRI](outputs/MoS2_3x3x1/libri_default) | 36 (15) | 12.81 | 20.11 | 8.23 | 1.26 | 42.41 | 776 | +50.472 / 0.458 / +6.608 |
+| [MoS₂ · 3 / 3×3×1 / 5 / 4](cases/MoS2_3x3x1) | [RI-RS](outputs/MoS2_3x3x1/normal16) | 74 (53) | 2.85 | 12.99 | 5.62 | 2.65 | 24.11 | 972 | -4.371 / 10.435 / -0.269 |
+| [O₂ · 2 / Γ / 1 / 2](cases/O2_triplet_nspin2) | [LibRI](outputs/O2_triplet_nspin2/libri_default) | 44 (14) | 6.76 | 81.84 | 7.65 | 2.74 | 98.99 | 510 | +3.001 / 6.363 / +0.022 |
+| [O₂ · 2 / Γ / 1 / 2](cases/O2_triplet_nspin2) | [RI-RS](outputs/O2_triplet_nspin2/normal16) | 51 (21) | 0.52 | 92.66 | 3.39 | 2.78 | 99.35 | 542 | -1.246 / 3.524 / +0.000 |
+| [bcc-Fe · 1 / 6×6×6 / 112 / 4](cases/bcc_Fe_6x6x6_nspin2) | [LibRI](outputs/bcc_Fe_6x6x6_nspin2/libri_default) | 39 (22) | 29.39 | 167.81 | 104.05 | 1.19 | 302.44 | 6016 | +4.327 / 0.000 / +0.599 |
+| [bcc-Fe · 1 / 6×6×6 / 112 / 4](cases/bcc_Fe_6x6x6_nspin2) | [RI-RS](outputs/bcc_Fe_6x6x6_nspin2/normal16) | 92 (75) | 5.57 | 178.06 | 9.84 | 2.17 | 195.64 | 1446 | -3.875 / 0.000 / +1.009 |
+| [BTO-135 · 135 / Γ / 1 / 8](cases/BTO135_Gamma) | [RI-RS](outputs/BTO135_Gamma/normal16) | 65 (44) | 93.71 | 315.02 | 169.53 | 5.45 | 583.71 | 2964 | – / 4.842 / – |
+| [MgO96+Ag8 (32.00) · 104 / Γ / 1 / 8](cases/MgO96_Ag8_slab) | [RI-RS](outputs/MgO96_Ag8_slab/normal16_32.00) | 94 (8) | 45.35 | 182.92 | 0.00 | 6.27 | 234.54 | 1786 | – / – / – |
+| [MgO96+Ag8 (55.12) · 104 / Γ / 1 / 8](cases/MgO96_Ag8_slab) | [RI-RS](outputs/MgO96_Ag8_slab/normal16_55.12) | 98 (8) | 45.18 | 253.37 | 0.00 | 9.56 | 308.11 | 1786 | – / – / – |
+
+- The tight references for [h-BN](outputs/hBN_6x6x1/libri_tight), [graphene](outputs/Graphene_12x12x1/libri_tight), [ZnO](outputs/ZnO_4x4x3/libri_tight), [MoS₂](outputs/MoS2_3x3x1/libri_tight), [O₂](outputs/O2_triplet_nspin2/libri_tight) and [bcc-Fe](outputs/bcc_Fe_6x6x6_nspin2/libri_tight) are independent approximations. O₂ and unstrained bcc-Fe use `nspin=2`. Their RI-RS moments are 2.00000 and 2.73157 μB/cell. MoS₂, O₂ and H₂O used more GPU memory with RI-RS than with default LibRI.
+- BTO-135 used eight GPUs for forces only. Across [405 components](results/bto135_forces405.csv), the RMS error was 1.551 meV/Å. LibRI ran out of host memory on [8 GPUs](outputs/BTO135_Gamma/libri_default), [8 with forces only](outputs/BTO135_Gamma/libri_force) and [16 GPUs](outputs/BTO135_Gamma/libri_16). On 32 GPUs [one attempt](outputs/BTO135_Gamma/libri_32) produced no converged result and [the retry](outputs/BTO135_Gamma/libri_retry) was cancelled.
+- Both MgO96+Ag8 runs are energy-only. No slab LibRI baseline is archived. The [step records](results/magnetic_relax_vacuum.csv) also show three converged SCFs and three grid builds each for [O₂ relaxation](outputs/O2_triplet_nspin2/relax), [SiC relaxation](outputs/SiC_4x4x4/relax) and [SiC cell relaxation](outputs/SiC_4x4x4/cell_relax).
+
+### Reading the measurements
+
+- **Time** comes from `TIME STATISTICS` in `running_scf.log`. LibRI setup sums the printed `Exx_LRI::init` and `cal_exx_ions` timers. Only `init` appears for H₂O and only `cal_exx_ions` for Si8. Unprinted setup stays in Other. RI-RS setup comes from `stdout.txt` and is subtracted once from `ESolver_KS::scf_loop`. Force/stress uses `ESolver_KS_LCAO::cal_force`, including the RI-RS adjoint. A zero means derivatives were disabled. Other is the residual from `total` at 0.01 s precision. Launcher elapsed time is recorded separately in `run.json`.
+- **SCF (EXX)** gives total electronic iterations and exchange updates. The initial semilocal stage precedes the first restart of `#ELEC ITER#`. Each subsequent iteration updates exchange in single-loop runs. Outer-loop runs update once per hybrid cycle. The seven-system LibRI series (`ab4a1c89c`) and RI-RS slab use the outer loop. The other LibRI series (`62dc5b93f`) and remaining RI-RS rows use the single loop. Convergence and loop choice both affect timings.
+- **Peak memory** is the largest sum of sampled rank memory on one GPU at one timestamp in `gpu.csv`. Sampling can miss brief peaks. GPU indices are local to each run. Node and allocation aliases are consistent across runs. Revision labels come from the source archives because the binaries print `Commit: unknown`.
+- **Additional comparisons** with PBE and tight LibRI are in [libri_pbe_comparison.csv](results/libri_pbe_comparison.csv). AlAs and AlP tight LibRI exhausted host memory at 4, 8 and 16 ranks. The successful runs used four compute ranks with a full-node reservation.
 
 ## Reproduce a run
 
@@ -32,7 +89,7 @@ export ABACUS="$PWD/build/abacus_basic_gpu"
 "$ABACUS" --version
 ```
 
-For the timing configuration and native LibRI baselines, use a separate build with `-DENABLE_LIBRI=ON -DENABLE_LIBRI_GPU=ON`, a GPU-enabled LibRI and LibComm, and target `abacus_std_gpu`. Set `ABACUS` to that executable. The RI-RS code runs with either build. The earlier `62dc5b93f` timing control used this [timer-only patch](references/baseline-timers.patch).
+For the timing configuration and native LibRI baselines, use a separate build with `-DENABLE_LIBRI=ON -DENABLE_LIBRI_GPU=ON`, a GPU-enabled LibRI and LibComm, and target `abacus_std_gpu`. Set `ABACUS` to that executable. The RI-RS code runs with either build.
 
 Run the following from the benchmark root in a GPU allocation. Use one rank per GPU and the `ranks` and `omp` values in the selected [run](outputs/SiC_4x4x4/normal16/run.json). The example uses Open MPI with four physical cores and eight hardware threads per rank.
 
@@ -45,95 +102,11 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
 mpirun -np 4 --map-by ppr:4:node:pe=4 --bind-to core "$ABACUS" > stdout.txt
 ```
 
-Use a fresh case copy at the same depth for each variant to keep `OUT.ABACUS` separate. `INPUT.relax` and `INPUT.cell_relax` select ionic runs. The two slab inputs end in `32.00` and `55.12`. Decks preserve computational settings, with relative asset paths, explicit geometry selectors and unused descriptor entries removed. `normal16` and `tight16` use `exx_rirs_alpha 16` and a 128 MiB per-GPU interaction cache. Additional blocks stream from host memory. The slab uses a separate exchange loop. All other final RI-RS runs update exchange each hybrid iteration.
+Use a fresh case copy at the same depth for each variant to keep `OUT.ABACUS` separate. `INPUT.relax` and `INPUT.cell_relax` select ionic runs. The two slab inputs end in `32.00` and `55.12`. Decks preserve computational settings, with relative asset paths, explicit geometry selectors and unused descriptor entries removed. `normal16` and `tight16` use `exx_rirs_alpha 16` and a 128 MiB per-GPU interaction cache. Additional blocks stream from host memory. The slab uses a separate exchange loop. The other RI-RS runs at `d6beba26b` update exchange each hybrid iteration.
 
-## Accuracy against direct exchange
+## Historical checks
 
-Values are **normal16 / tight16**. Signed differences are RI-RS minus the direct reference. ΔE is in meV/atom, Δgap in meV, the largest absolute error over referenced force components in meV/Å, and Δσxx in kbar. A dash indicates no reference.
+The following controls retain their original revisions. They are separate from the `d6beba26b` measurements above.
 
-| System | ΔE | Δgap | Max abs. ΔF | Δσxx |
-| --- | ---: | ---: | ---: | ---: |
-| SiC | 0.2675 / 0.0916 | 2.1568 / 2.4932 | 0.0443 / 0.5085 | 0.0029 / -0.1485 |
-| AlAs | -0.1321 / -0.1041 | 3.1791 / 1.0202 | 5.2510 / 5.1815 | -0.1208 / 0.0626 |
-| AlP | -0.1098 / -0.1591 | 3.1990 / 1.6833 | 3.4269 / 5.0418 | -0.0591 / 0.0040 |
-| Si8 | 7.2275 / 7.1291 | 0.6886 / 1.4484 | 7.5419 / 7.4550 | -1.5909 / -1.5283 |
-| H₂O | 0.3170 / 0.7496 | -0.9737 / -0.7359 | 11.2636 / 6.4436 | 0.0028 / 0.0022 |
-| BTO-5 | 2.0904 / 1.0441 | -0.4876 / -1.0663 | 1.1602 / 2.3951 | -0.5068 / -0.1529 |
-| Ag-32 | -0.0406 / 0.1256 | — | — | — |
-
-[All 98 comparisons](results/four_center_verdict_22ffed3f3.csv) use direct screened four-centre exchange without an RI fit. The references have different scopes.
-
-- [H₂O](references/five_systems.csv) and [Ag-32](references/Ag/four_center.csv) use self-consistent direct exchange. Ag uses only the `g32tight` total energy on the 80 grid.
-- AlAs, AlP, Si8 and BTO-5 use converged tight LibRI orbitals at each geometry, with direct exchange and a first-order diagonal gap correction. [SiC](references/SiC/) uses the `w6` corrected energy, diagonal gap and corrected derivatives on the 64 grid. Frozen-orbital comparisons include orbital relaxation differences.
-- The H₂O normal16 force error is the largest in the table. Tightening the fit does not improve every observable. The archived direct references are fixed inputs to this audit. Recomputing them requires a separate direct-exchange implementation.
-
-## End-to-end time and memory
-
-Each cell gives **seconds / sampled peak MiB per GPU**. These single runs used the same hardware class in separate allocations on different nodes. GPU counts are active ranks. PBE provides a semilocal cost comparison. The [method table](results/libri_pbe_comparison.csv) also lists energies, gaps, magnetism, force and stress differences and pairing flags.
-
-| System | GPU | PBE | LibRI default | LibRI tight | RI-RS normal16 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| SiC | 4 | 15.57 / 458 | 137.03 / 5920 | 167.84 / 6176 | 36.05 / 914 |
-| AlAs | 4 | 16.93 / 466 | 294.50 / 6664 | 422.05 / 7466 | 36.96 / 1010 |
-| AlP | 4 | 18.24 / 466 | 352.33 / 6856 | 513.86 / 7722 | 48.42 / 1038 |
-| Si8 | 4 | 31.20 / 456 | 227.72 / 2686 | 266.28 / 6814 | 61.96 / 790 |
-| H₂O | 1 | 70.95 / 490 | 263.29 / 542 | 318.69 / 542 | 113.10 / 536 |
-| BTO-5 | 4 | 12.91 / 510 | 212.50 / 6238 | — | 89.82 / 1420 |
-| BTO-135 | 8 | 97.29 / 1502 | OOM | — | 524.62 / 2692 |
-| ZnO | 4 | 9.04 / 466 | 162.95 / 6216 | 307.23 / 6728 | 39.53 / 1158 |
-| bcc-Fe | 4 | 26.87 / 458 | 304.49 / 6016 | 589.30 / 6368 | 179.57 / 1446 |
-| O₂ | 2 | 47.04 / 462 | 101.79 / 510 | 102.99 / 512 | 85.71 / 486 |
-| MoS₂ | 4 | 7.78 / 464 | 45.32 / 776 | 58.17 / 840 | 31.51 / 972 |
-| Graphene | 4 | 29.65 / 456 | 193.95 / 1982 | 153.80 / 5726 | 76.55 / 826 |
-| h-BN | 4 | 17.24 / 458 | 71.10 / 1708 | 87.26 / 4492 | 43.10 / 800 |
-
-The seven-system HSE archive (`ab4a1c89c`) supplied AlAs, AlP, Si8, SiC, water, graphene and h-BN baselines. Its native LibRI uses the outer loop. The spin and materials archive (`62dc5b93f`) supplied the other baselines, with single-loop LibRI. `suite_revision` identifies the archived source series. The launch records do not embed an individual Git hash. Loop choice and convergence history contribute to wall time. MoS₂ used more GPU memory with RI-RS than with default LibRI.
-
-- BTO-5 uses `fd_center` here to match the baseline threshold. The reference comparison above uses `normal16`. AlP has a separate FD basis and Si8 uses 4×4×4 for FD versus 8×8×8 above.
-- BTO-135 shows node A. RI-RS computed forces only, while PBE also computed stress. Native LibRI ran out of host memory on 8 and 16 GPUs, including a force-only attempt on 8. The two-node attempts returned no converged result. Failed attempts retain elapsed time and partial peak samples only in the inventory. No failed time enters a speed ratio.
-- AlAs and AlP tight LibRI ran out of host memory at 4, 8 and 16 ranks. The completed entries used four compute ranks with a full-node reservation. The 16-rank attempts also had a full node.
-
-## Paired CUDA timings
-
-Each row compares `62dc5b93f` → `22ffed3f3` with identical files, devices, node and allocation. Times in seconds give **before → after (before / after)**. Fit and adjoint are rank-zero timers around `fit` and `compute_force_stress`. Changes include quadrature, support and memory scheduling alongside CUDA kernels.
-
-| Pair | Fit | Adjoint | Wall | MiB/GPU | Mean GPU % |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| SiC | 8.36 → 3.85 (2.17×) | 12.38 → 4.72 (2.62×) | 46.78 → 36.05 (1.30×) | 990 → 914 | 21.1 → 27.1 |
-| AlAs | 9.30 → 3.97 (2.35×) | 14.02 → 4.09 (3.43×) | 50.86 → 36.96 (1.38×) | 1058 → 1010 | 17.7 → 21.7 |
-| BTO-135 node-A | 97.06 → 68.08 (1.43×) | 153.83 → 123.30 (1.25×) | 603.08 → 524.62 (1.15×) | 2736 → 2692 | 45.2 → 67.8 |
-| BTO-135 node-B | 73.03 → 87.01 (0.84×) | 134.64 → 141.00 (0.95×) | 560.50 → 682.80 (0.82×) | 2890 → 2848 | 43.2 → 57.2 |
-| bcc-Fe | 5.98 → 5.38 (1.11×) | 11.42 → 9.51 (1.20×) | 199.00 → 179.57 (1.11×) | 1546 → 1446 | 11.7 → 12.6 |
-| ZnO | 4.99 → 3.66 (1.36×) | 9.14 → 6.25 (1.46×) | 40.86 → 39.53 (1.03×) | 1248 → 1158 | 30.3 → 30.7 |
-
-BTO-135 ran old first on node A, away from the concurrent full-suite tests. On node B it ran new first and shared the node with that workload. The two wall-time results go in opposite directions. [Pair data](results/gpu_speedup_22ffed3f3.csv) includes sample counts and utilization percentiles.
-
-Launcher wall time covers `mpirun` through exit and excludes queueing. `gpu.csv` aggregates sampled rank memory per timestamp and anonymized GPU, with device-wide utilization when available. Peak memory is the largest such sum. Utilization includes communication, startup and teardown. Sampling can miss short peaks. Node and allocation aliases are consistent across runs. GPU indices are local to each run.
-
-## Forces, spin and geometry
-
-Against a separate historical bare-exchange reference, the largest error among 405 BTO-135 force components was 4.776875 meV/Å on node A and 4.776865 meV/Å on node B. Independent SCF central differences for one force and one stress component per system across five systems gave maximum residuals of 2.654734 meV/Å and 0.080811 kbar.
-
-| SCF | Force (meV/Å) | Stress (kbar) |
-| --- | ---: | ---: |
-| Si8 | Si1.x · 0.115513 | xx · 0.035196 |
-| SiC | Si1.x · 0.289492 | xx · 0.021596 |
-| AlP | Al1.x · 2.654734 | xx · 0.061156 |
-| O₂ | O2.z · 2.138770 | zz · 0.000092 |
-| BTO-5 | Ti1.z · 2.567046 | zz · 0.080811 |
-
-The [finite differences](results/smooth_fd_22ffed3f3.csv) start each displaced SCF from atomic densities. Forces use −(E+ − E−)/(2h) with h = 0.001 Å, converted to meV/Å. Stress uses −(E+ − E−) × 1602.176634/(2hV) with strain h = 0.0002 and volume V in Å³. The analytic derivatives hold the density metric and support fixed in the rotating frame. Displacements rebuild both. The [BTO-135 comparison](results/bto135_forces405.csv) is separate from the seven four-centre references.
-
-| Check | Result |
-| --- | ---: |
-| `nspin=2` · O₂ / bcc-Fe | 2.00000 / 2.73157 μB/cell |
-| O₂ relax · SiC relax · SiC cell-relax | 3 converged SCFs and 3 grid builds each |
-| MgO96+Ag8 · 32.00 → 55.12 bohr | 1,552,016 → 1,552,016 fine-grid points |
-
-[Step records](results/magnetic_relax_vacuum_22ffed3f3.csv) cover short paths only. Neither ionic convergence nor equal slab energies is implied. Gaps in the CSVs follow the final ABACUS `E_gap(k)` or spin-resolved lines, including finite-mesh values for metals. Blank cells denote unavailable quantities. `energy_eV` uses `!FINAL_ETOT_IS` where available and `printed_total_eV` retains the shorter SCF printout.
-
-## Build and test record
-
-All four builds succeeded. Focused CTest passed 3/3, 3/3, 1/1 for CUDA with LibRI, CUDA without LibRI and CPU + MPI, respectively. OpenMP-only had build and version checks. CPU + ELPA recorded 656 results with 651 passes, 4 failures and 1 skip. The failures reproduced on `af5755db9` (binstream, a Mulliken timeout and both XC kernel tests). The skipped PDOS check passed separately with NumPy. Of 9 separate integration suites, 5 still failed. Their upstream status is unknown.
-
-See [test counts and names](results/build_and_ctest.csv) and [CTest excerpts](references/validation/). Build the registered test targets before using `ctest --test-dir build --output-on-failure -V -R '^(MODULE_RI_RS_.*|08_RI_rirs)$'`.
+- [Paired timings](results/gpu_speedup_22ffed3f3.csv) compare `62dc5b93f` with a [timer-only patch](references/baseline-timers.patch) against `22ffed3f3` on the same node and allocation. The [finite differences](results/smooth_fd_22ffed3f3.csv) use `22ffed3f3` for both the centre and each displacement. The historical O₂ centre and four paired controls carry the suffix `_22ffed3f3`. BTO-135 retains both node A and node B pairs.
+- [Build and test counts](results/build_and_ctest.csv) come from the archived [validation logs](references/validation). At `22ffed3f3`, focused CTest passed 3/3 with CUDA and LibRI, 3/3 with CUDA without LibRI and 1/1 with CPU and MPI. CPU + ELPA recorded 651 passes, 4 failures also seen on `af5755db9`, and 1 skip. The skipped PDOS test passed separately with NumPy. Five of nine integration suites failed, with upstream status unknown.

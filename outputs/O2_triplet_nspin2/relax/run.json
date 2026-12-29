@@ -1,14 +1,14 @@
 {
-  "suite": "final",
-  "suite_revision": "22ffed3f3",
+  "suite": "coverage",
+  "suite_revision": "d6beba26b",
   "input": "INPUT.relax",
-  "node": "node-X",
-  "allocation": "alloc-054",
+  "node": "node-R",
+  "allocation": "alloc-114",
   "ranks": 2,
   "omp": 8,
   "allocated_gpus": 2,
   "host_memory": "30G",
   "state": "COMPLETED",
   "exit_code": 0,
-  "elapsed_s": 137.04968931496842
+  "elapsed_s": 160.61033916898305
 }

@@ -1,0 +1,14 @@
+{
+  "suite": "coverage",
+  "suite_revision": "d6beba26b",
+  "input": "INPUT.tight16",
+  "node": "node-AL",
+  "allocation": "alloc-105",
+  "ranks": 4,
+  "omp": 8,
+  "allocated_gpus": 4,
+  "host_memory": "60G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 48.32620799599681
+}

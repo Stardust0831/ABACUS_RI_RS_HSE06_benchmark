@@ -9,7 +9,7 @@
                               https://github.com/deepmodeling/abacus-develop
                       Commit: unknown
 
-    Start Time is Tue Dec 29 18:24:06 2026
+    Start Time is Tue Dec 29 22:54:57 2026
 
  ------------------------------------------------------------------------------------
 
@@ -161,7 +161,7 @@
                             Number of |g| = 136
                                   Max |g| = 10.0912
                                   Min |g| = 0
- DONE : SETUP UNITCELL Time : 0.505548 (SEC)
+ DONE : SETUP UNITCELL Time : 1.53229 (SEC)
 
 
  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -873,7 +873,7 @@
      223  0.33333333  0.50000000  0.50000000  0.0093
      224  0.50000000  0.50000000  0.50000000  0.0046
 
- DONE : INIT K-POINTS Time : 0.508633 (SEC)
+ DONE : INIT K-POINTS Time : 1.53455 (SEC)
 
 
  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -914,7 +914,7 @@
         4             58            578
  --------------- sum -------------------
         4            233           2315
- DONE : INIT PLANEWAVE Time : 0.515388 (SEC)
+ DONE : INIT PLANEWAVE Time : 1.54224 (SEC)
 
                                  init_chg = atomic
 
@@ -928,9 +928,9 @@
    required (full matrices, one copy): H 11.39 KB + S 11.39 KB + DMK 2.49 MB + Psi 1.85 MB
      = 4.36 MB total
 
- DONE : CHARGE Time : 0.65408 (SEC)
+ DONE : CHARGE Time : 1.68745 (SEC)
 
- DONE : POTENTIALS Time : 0.65436 (SEC)
+ DONE : POTENTIALS Time : 1.68785 (SEC)
 
  ================================================================
  SELF-CONSISTENT
@@ -960,7 +960,7 @@
                  Max coordinates of atoms = [ 48.7, 48.7, 48.7 ]
                    Number of needed cells = [ 13, 13, 13 ]
                                 ParaV.nnr = 66444
- DONE : INIT SCF Time : 1.03778 (SEC)
+ DONE : INIT SCF Time : 2.08764 (SEC)
 
 
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -1101,7 +1101,7 @@
       Energy           Rydberg                 eV
  ----------------------------------------------------------
   E_KohnSham     -236.6831170527      -3220.2390123176
-  E_Harris       -236.6844588089      -3220.2572678478
+  E_Harris       -236.6844588089      -3220.2572678479
   E_Fermi        1.3581583240         18.4786919920
   E_gap(k)       0.0226759935         0.3085227190
  ----------------------------------------------------------
@@ -1132,12 +1132,12 @@
        Absolute magnetism (Bohr mag/cell) = 2.30176
               Electron number for spin up = 9.11808
             Electron number for spin down = 6.88192
-               Electron density deviation = 1.60645e-06
+               Electron density deviation = 1.60644e-06
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
   E_KohnSham     -236.6831170561      -3220.2390123645
-  E_Harris       -236.6831118974      -3220.2389421764
+  E_Harris       -236.6831118973      -3220.2389421755
   E_Fermi        1.3581157373         18.4781125705
   E_gap(k)       0.0226422377         0.3080634477
  ----------------------------------------------------------
@@ -1150,14 +1150,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.30177
               Electron number for spin up = 9.11809
             Electron number for spin down = 6.88191
-               Electron density deviation = 8.63062e-07
+               Electron density deviation = 8.63034e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
   E_KohnSham     -236.6831170562      -3220.2390123647
-  E_Harris       -236.6831569700      -3220.2395554200
-  E_Fermi        1.3581169493         18.4781290613
-  E_gap(k)       0.0226403855         0.3080382483
+  E_Harris       -236.6831569692      -3220.2395554093
+  E_Fermi        1.3581169493         18.4781290610
+  E_gap(k)       0.0226403856         0.3080382486
  ----------------------------------------------------------
 
 
@@ -1173,7 +1173,7 @@
       Energy           Rydberg                 eV
  ----------------------------------------------------------
   E_KohnSham     -236.6831170562      -3220.2390123647
-  E_Harris       -236.6831120296      -3220.2389439756
+  E_Harris       -236.6831120297      -3220.2389439756
   E_Fermi        1.3581157121         18.4781122276
   E_gap(k)       0.0226407477         0.3080431755
  ----------------------------------------------------------
@@ -1259,7 +1259,7 @@
               Electron number for spin up = 9.11808
             Electron number for spin down = 6.88192
  Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
-               Electron density deviation = 5.08922e-10
+               Electron density deviation = 5.08915e-10
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
@@ -1284,35 +1284,35 @@
  --> #ION MOVE#         1  #ELEC ITER#         1
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.54789
-       Absolute magnetism (Bohr mag/cell) = 2.69339
+       Absolute magnetism (Bohr mag/cell) = 2.6934
               Electron number for spin up = 9.27395
             Electron number for spin down = 6.72605
-               Electron density deviation = 0.0263977
+               Electron density deviation = 0.026398
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5610742664      -3218.5785350249
-  E_Harris       -246.8654636755      -3358.7769453992
-  E_Fermi        1.3167503181         17.9153071700
-  E_gap(k)       0.0170320828         0.2317333742
+  E_KohnSham     -236.5610750019      -3218.5785450317
+  E_Harris       -246.8654517143      -3358.7767826584
+  E_Fermi        1.3167504781         17.9153093468
+  E_gap(k)       0.0170320481         0.2317329033
  ----------------------------------------------------------
 
 
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
  --> #ION MOVE#         1  #ELEC ITER#         2
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.69481
-       Absolute magnetism (Bohr mag/cell) = 2.85769
+          Total magnetism (Bohr mag/cell) = 2.6948
+       Absolute magnetism (Bohr mag/cell) = 2.8577
               Electron number for spin up = 9.3474
             Electron number for spin down = 6.6526
-               Electron density deviation = 0.0260714
+               Electron density deviation = 0.0260715
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5709494862      -3218.7128942826
-  E_Harris       -236.5628900803      -3218.6032404396
-  E_Fermi        1.3329445287         18.1356407077
-  E_gap(k)       0.0246067526         0.3347920443
+  E_KohnSham     -236.5709512107      -3218.7129177456
+  E_Harris       -236.5628843062      -3218.6031618786
+  E_Fermi        1.3329449529         18.1356464791
+  E_gap(k)       0.0246063041         0.3347859429
  ----------------------------------------------------------
 
 
@@ -1320,17 +1320,17 @@
  --> #ION MOVE#         1  #ELEC ITER#         3
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73054
-       Absolute magnetism (Bohr mag/cell) = 2.90813
+       Absolute magnetism (Bohr mag/cell) = 2.90814
               Electron number for spin up = 9.36527
             Electron number for spin down = 6.63473
-               Electron density deviation = 0.0214383
+               Electron density deviation = 0.0214321
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5735870085      -3218.7487796142
-  E_Harris       -236.5820110948      -3218.8633951890
-  E_Fermi        1.3454445577         18.3057123283
-  E_gap(k)       0.0081761943         0.1112428304
+  E_KohnSham     -236.5735896187      -3218.7488151279
+  E_Harris       -236.5820440462      -3218.8638435154
+  E_Fermi        1.3454485794         18.3057670459
+  E_gap(k)       0.0081765910         0.1112482273
  ----------------------------------------------------------
 
 
@@ -1338,17 +1338,17 @@
  --> #ION MOVE#         1  #ELEC ITER#         4
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.7314
-       Absolute magnetism (Bohr mag/cell) = 2.92446
+       Absolute magnetism (Bohr mag/cell) = 2.92449
               Electron number for spin up = 9.3657
             Electron number for spin down = 6.6343
-               Electron density deviation = 0.0152694
+               Electron density deviation = 0.0152529
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5746146049      -3218.7627607810
-  E_Harris       -236.4716475343      -3217.3618219146
-  E_Fermi        1.3493476747         18.3588169585
-  E_gap(k)       0.0100889694         0.1372674710
+  E_KohnSham     -236.5746153784      -3218.7627713053
+  E_Harris       -236.4719100774      -3217.3653939967
+  E_Fermi        1.3493626957         18.3590213296
+  E_gap(k)       0.0100897990         0.1372787575
  ----------------------------------------------------------
 
 
@@ -1356,17 +1356,17 @@
  --> #ION MOVE#         1  #ELEC ITER#         5
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73153
-       Absolute magnetism (Bohr mag/cell) = 2.95172
+       Absolute magnetism (Bohr mag/cell) = 2.95173
               Electron number for spin up = 9.36576
             Electron number for spin down = 6.63424
-               Electron density deviation = 0.00311154
+               Electron density deviation = 0.00310619
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5747289677      -3218.7643167669
-  E_Harris       -236.4304500599      -3216.8013015189
-  E_Fermi        1.3568116962         18.4603701812
-  E_gap(k)       0.0110527022         0.1503797282
+  E_KohnSham     -236.5747301483      -3218.7643328293
+  E_Harris       -236.4309204687      -3216.8077017593
+  E_Fermi        1.3568244677         18.4605439460
+  E_gap(k)       0.0110535362         0.1503910758
  ----------------------------------------------------------
 
 
@@ -1374,17 +1374,17 @@
  --> #ION MOVE#         1  #ELEC ITER#         6
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.7316
-       Absolute magnetism (Bohr mag/cell) = 2.95838
+       Absolute magnetism (Bohr mag/cell) = 2.95839
               Electron number for spin up = 9.3658
             Electron number for spin down = 6.6342
-               Electron density deviation = 0.00229145
+               Electron density deviation = 0.00228723
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5747205112      -3218.7642017102
-  E_Harris       -236.6123976010      -3219.2768248154
-  E_Fermi        1.3618791900         18.5293169712
-  E_gap(k)       0.0088933940         0.1210008326
+  E_KohnSham     -236.5747216785      -3218.7642175914
+  E_Harris       -236.6124275152      -3219.2772318191
+  E_Fermi        1.3618789250         18.5293133665
+  E_gap(k)       0.0088932495         0.1209988676
  ----------------------------------------------------------
 
 
@@ -1392,17 +1392,17 @@
  --> #ION MOVE#         1  #ELEC ITER#         7
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73168
-       Absolute magnetism (Bohr mag/cell) = 2.96869
+       Absolute magnetism (Bohr mag/cell) = 2.96868
               Electron number for spin up = 9.36584
             Electron number for spin down = 6.63416
-               Electron density deviation = 0.00525842
+               Electron density deviation = 0.00525051
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748090199      -3218.7654059329
-  E_Harris       -236.6548934356      -3219.8550103070
-  E_Fermi        1.3646317275         18.5667671658
-  E_gap(k)       0.0096079352         0.1307226647
+  E_KohnSham     -236.5748098881      -3218.7654177446
+  E_Harris       -236.6547496557      -3219.8530540807
+  E_Fermi        1.3646256798         18.5666848818
+  E_gap(k)       0.0096068528         0.1307079376
  ----------------------------------------------------------
 
 
@@ -1410,17 +1410,17 @@
  --> #ION MOVE#         1  #ELEC ITER#         8
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73154
-       Absolute magnetism (Bohr mag/cell) = 2.96398
+       Absolute magnetism (Bohr mag/cell) = 2.96396
               Electron number for spin up = 9.36577
             Electron number for spin down = 6.63423
-               Electron density deviation = 0.000738171
+               Electron density deviation = 0.000743388
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5747982586      -3218.7652595178
-  E_Harris       -236.5344460525      -3218.2162395880
-  E_Fermi        1.3598923057         18.5022840242
-  E_gap(k)       0.0093358461         0.1270207021
+  E_KohnSham     -236.5747992235      -3218.7652726455
+  E_Harris       -236.5343712079      -3218.2152212740
+  E_Fermi        1.3598856440         18.5021933867
+  E_gap(k)       0.0093340670         0.1269964973
  ----------------------------------------------------------
 
 
@@ -1431,14 +1431,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9581
               Electron number for spin up = 9.36577
             Electron number for spin down = 6.63423
-               Electron density deviation = 0.00300845
+               Electron density deviation = 0.0030052
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748228227      -3218.7655937288
-  E_Harris       -236.5470421516      -3218.3876183079
-  E_Fermi        1.3589962420         18.4900924519
-  E_gap(k)       0.0090802522         0.1235431687
+  E_KohnSham     -236.5748236293      -3218.7656047033
+  E_Harris       -236.5470447326      -3218.3876534239
+  E_Fermi        1.3589977069         18.4901123823
+  E_gap(k)       0.0090803347         0.1235442914
  ----------------------------------------------------------
 
 
@@ -1449,14 +1449,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.95729
               Electron number for spin up = 9.36577
             Electron number for spin down = 6.63423
-               Electron density deviation = 0.00226588
+               Electron density deviation = 0.00226828
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748395477      -3218.7658212851
-  E_Harris       -236.5438398872      -3218.3440492658
-  E_Fermi        1.3592099243         18.4929997490
-  E_gap(k)       0.0090106971         0.1225968238
+  E_KohnSham     -236.5748403810      -3218.7658326216
+  E_Harris       -236.5438513568      -3218.3442053179
+  E_Fermi        1.3592095192         18.4929942372
+  E_gap(k)       0.0090108731         0.1225992174
  ----------------------------------------------------------
 
 
@@ -1467,14 +1467,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9606
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 9.35322e-05
+               Electron density deviation = 9.27741e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748423776      -3218.7658597878
-  E_Harris       -236.5695839882      -3218.6943157288
-  E_Fermi        1.3606749797         18.5129328497
-  E_gap(k)       0.0091721535         0.1247935507
+  E_KohnSham     -236.5748432170      -3218.7658712077
+  E_Harris       -236.5696331114      -3218.6949840851
+  E_Fermi        1.3606764254         18.5129525198
+  E_gap(k)       0.0091725232         0.1247985802
  ----------------------------------------------------------
 
 
@@ -1485,14 +1485,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.96186
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 0.00013143
+               Electron density deviation = 0.000131379
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748437485      -3218.7658784398
-  E_Harris       -236.5812469984      -3218.8529991232
-  E_Fermi        1.3610277149         18.5177320587
-  E_gap(k)       0.0092643805         0.1260483634
+  E_KohnSham     -236.5748445887      -3218.7658898710
+  E_Harris       -236.5812440222      -3218.8529586297
+  E_Fermi        1.3610281594         18.5177381057
+  E_gap(k)       0.0092647869         0.1260538927
  ----------------------------------------------------------
 
 
@@ -1500,17 +1500,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        13
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.962
+       Absolute magnetism (Bohr mag/cell) = 2.96201
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 0.000105341
+               Electron density deviation = 0.000104897
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748438774      -3218.7658801936
-  E_Harris       -236.5814307997      -3218.8554998680
-  E_Fermi        1.3610318861         18.5177888100
-  E_gap(k)       0.0092826225         0.1262965586
+  E_KohnSham     -236.5748447185      -3218.7658916367
+  E_Harris       -236.5814035908      -3218.8551296725
+  E_Fermi        1.3610318308         18.5177880577
+  E_gap(k)       0.0092830083         0.1263018079
  ----------------------------------------------------------
 
 
@@ -1518,17 +1518,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        14
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96212
+       Absolute magnetism (Bohr mag/cell) = 2.96213
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.85726e-05
+               Electron density deviation = 3.85318e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439071      -3218.7658805972
-  E_Harris       -236.5774672510      -3218.8015730216
-  E_Fermi        1.3609501385         18.5166765781
-  E_gap(k)       0.0092797674         0.1262577133
+  E_KohnSham     -236.5748447475      -3218.7658920311
+  E_Harris       -236.5774651262      -3218.8015441132
+  E_Fermi        1.3609506255         18.5166832033
+  E_gap(k)       0.0092801764         0.1262632776
  ----------------------------------------------------------
 
 
@@ -1536,17 +1536,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        15
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96215
+       Absolute magnetism (Bohr mag/cell) = 2.96216
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.70144e-05
+               Electron density deviation = 2.6542e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439082      -3218.7658806116
-  E_Harris       -236.5766040300      -3218.7898282974
-  E_Fermi        1.3609370500         18.5164984995
-  E_gap(k)       0.0092757941         0.1262036532
+  E_KohnSham     -236.5748447485      -3218.7658920456
+  E_Harris       -236.5765571010      -3218.7891897957
+  E_Fermi        1.3609366473         18.5164930201
+  E_gap(k)       0.0092761517         0.1262085190
  ----------------------------------------------------------
 
 
@@ -1557,14 +1557,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.96222
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.50105e-05
+               Electron density deviation = 1.63608e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439123      -3218.7658806676
-  E_Harris       -236.5748054084      -3218.7653567957
-  E_Fermi        1.3609090134         18.5161170422
-  E_gap(k)       0.0092714447         0.1261444760
+  E_KohnSham     -236.5748447530      -3218.7658921060
+  E_Harris       -236.5747217909      -3218.7642191212
+  E_Fermi        1.3609079227         18.5161022026
+  E_gap(k)       0.0092717650         0.1261488348
  ----------------------------------------------------------
 
 
@@ -1575,14 +1575,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.96217
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.25327e-05
+               Electron density deviation = 2.151e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439138      -3218.7658806879
-  E_Harris       -236.5753925001      -3218.7733445874
-  E_Fermi        1.3609186043         18.5162475328
-  E_gap(k)       0.0092673090         0.1260882081
+  E_KohnSham     -236.5748447546      -3218.7658921284
+  E_Harris       -236.5752974030      -3218.7720507253
+  E_Fermi        1.3609172402         18.5162289736
+  E_gap(k)       0.0092675706         0.1260917661
  ----------------------------------------------------------
 
 
@@ -1593,14 +1593,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.96216
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.88021e-05
+               Electron density deviation = 1.86784e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439140      -3218.7658806906
-  E_Harris       -236.5747764194      -3218.7649623804
-  E_Fermi        1.3609058877         18.5160745148
-  E_gap(k)       0.0092631545         0.1260316822
+  E_KohnSham     -236.5748447550      -3218.7658921333
+  E_Harris       -236.5747801511      -3218.7650131522
+  E_Fermi        1.3609066522         18.5160849160
+  E_gap(k)       0.0092635724         0.1260373686
  ----------------------------------------------------------
 
 
@@ -1608,17 +1608,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        19
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96212
+       Absolute magnetism (Bohr mag/cell) = 2.96213
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 5.78607e-05
+               Electron density deviation = 5.51991e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439034      -3218.7658805463
-  E_Harris       -236.5782734265      -3218.8125416027
-  E_Fermi        1.3609785932         18.5170637234
-  E_gap(k)       0.0092661918         0.1260730073
+  E_KohnSham     -236.5748447464      -3218.7658920160
+  E_Harris       -236.5781345202      -3218.8106516846
+  E_Fermi        1.3609765409         18.5170358003
+  E_gap(k)       0.0092664997         0.1260771962
  ----------------------------------------------------------
 
 
@@ -1629,14 +1629,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.96217
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.51808e-05
+               Electron density deviation = 1.69536e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439112      -3218.7658806532
-  E_Harris       -236.5754717025      -3218.7744221921
-  E_Fermi        1.3609218529         18.5162917327
-  E_gap(k)       0.0092621951         0.1260186296
+  E_KohnSham     -236.5748447516      -3218.7658920869
+  E_Harris       -236.5756178793      -3218.7764110291
+  E_Fermi        1.3609255565         18.5163421224
+  E_gap(k)       0.0092628475         0.1260275052
  ----------------------------------------------------------
 
 
@@ -1647,14 +1647,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.96217
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.40523e-05
+               Electron density deviation = 1.48257e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439163      -3218.7658807224
-  E_Harris       -236.5740024833      -3218.7544324393
-  E_Fermi        1.3608866251         18.5158124334
-  E_gap(k)       0.0092568571         0.1259460024
+  E_KohnSham     -236.5748447571      -3218.7658921625
+  E_Harris       -236.5739204094      -3218.7533157657
+  E_Fermi        1.3608855495         18.5157977994
+  E_gap(k)       0.0092572380         0.1259511843
  ----------------------------------------------------------
 
 
@@ -1662,17 +1662,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        22
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96216
+       Absolute magnetism (Bohr mag/cell) = 2.96217
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.42936e-05
+               Electron density deviation = 1.50566e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439170      -3218.7658807318
-  E_Harris       -236.5739637905      -3218.7539059963
-  E_Fermi        1.3608877913         18.5158283004
-  E_gap(k)       0.0092545102         0.1259140712
+  E_KohnSham     -236.5748447584      -3218.7658921799
+  E_Harris       -236.5739068234      -3218.7531309190
+  E_Fermi        1.3608869836         18.5158173110
+  E_gap(k)       0.0092548288         0.1259184051
  ----------------------------------------------------------
 
 
@@ -1683,32 +1683,32 @@
        Absolute magnetism (Bohr mag/cell) = 2.96216
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.35334e-05
+               Electron density deviation = 1.53633e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439213      -3218.7658807898
-  E_Harris       -236.5739506530      -3218.7537272511
-  E_Fermi        1.3608890219         18.5158450439
-  E_gap(k)       0.0092531579         0.1258956719
+  E_KohnSham     -236.5748447576      -3218.7658921686
+  E_Harris       -236.5738010834      -3218.7516922530
+  E_Fermi        1.3608862942         18.5158079310
+  E_gap(k)       0.0092532546         0.1258969879
  ----------------------------------------------------------
 
 
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
  --> #ION MOVE#         1  #ELEC ITER#        24
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73156
-       Absolute magnetism (Bohr mag/cell) = 2.96216
+          Total magnetism (Bohr mag/cell) = 2.73157
+       Absolute magnetism (Bohr mag/cell) = 2.96218
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.39953e-05
+               Electron density deviation = 1.30144e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439119      -3218.7658806620
-  E_Harris       -236.5731607785      -3218.7429804576
-  E_Fermi        1.3608717633         18.5156102277
-  E_gap(k)       0.0092505065         0.1258595977
+  E_KohnSham     -236.5748447570      -3218.7658921604
+  E_Harris       -236.5739806325      -3218.7541351433
+  E_Fermi        1.3608924061         18.5158910873
+  E_gap(k)       0.0092533502         0.1258982888
  ----------------------------------------------------------
 
 
@@ -1716,17 +1716,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        25
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96217
+       Absolute magnetism (Bohr mag/cell) = 2.96219
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.26687e-06
+               Electron density deviation = 1.0624e-05
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439148      -3218.7658807023
-  E_Harris       -236.5747542599      -3218.7646608849
-  E_Fermi        1.3609082506         18.5161066635
-  E_gap(k)       0.0092529713         0.1258931336
+  E_KohnSham     -236.5748447566      -3218.7658921554
+  E_Harris       -236.5741677293      -3218.7566807266
+  E_Fermi        1.3608976700         18.5159627075
+  E_gap(k)       0.0092536443         0.1259022904
  ----------------------------------------------------------
 
 
@@ -1737,14 +1737,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.96219
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 9.11845e-06
+               Electron density deviation = 7.20253e-06
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439155      -3218.7658807118
-  E_Harris       -236.5753701795      -3218.7730409009
-  E_Fermi        1.3609241688         18.5163232418
-  E_gap(k)       0.0092550901         0.1259219603
+  E_KohnSham     -236.5748447570      -3218.7658921603
+  E_Harris       -236.5743800866      -3218.7595699958
+  E_Fermi        1.3609017542         18.5160182752
+  E_gap(k)       0.0092533083         0.1258977179
  ----------------------------------------------------------
 
 
@@ -1752,17 +1752,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        27
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
+       Absolute magnetism (Bohr mag/cell) = 2.96219
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.81266e-06
+               Electron density deviation = 8.31896e-06
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439159      -3218.7658807174
-  E_Harris       -236.5751429594      -3218.7699494123
-  E_Fermi        1.3609183881         18.5162445912
-  E_gap(k)       0.0092544656         0.1259134638
+  E_KohnSham     -236.5748447572      -3218.7658921628
+  E_Harris       -236.5742962643      -3218.7584295348
+  E_Fermi        1.3608999908         18.5159942827
+  E_gap(k)       0.0092525739         0.1258877263
  ----------------------------------------------------------
 
 
@@ -1770,17 +1770,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        28
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
+       Absolute magnetism (Bohr mag/cell) = 2.96219
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 5.10424e-06
+               Electron density deviation = 9.87156e-06
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439155      -3218.7658807119
-  E_Harris       -236.5752179867      -3218.7709702118
-  E_Fermi        1.3609198808         18.5162649008
-  E_gap(k)       0.0092539537         0.1259064990
+  E_KohnSham     -236.5748447560      -3218.7658921465
+  E_Harris       -236.5742200554      -3218.7573926597
+  E_Fermi        1.3608987454         18.5159773390
+  E_gap(k)       0.0092519575         0.1258793392
  ----------------------------------------------------------
 
 
@@ -1791,14 +1791,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 7.9606e-07
+               Electron density deviation = 1.87456e-06
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439158      -3218.7658807151
-  E_Harris       -236.5749018258      -3218.7666686218
-  E_Fermi        1.3609131941         18.5161739230
-  E_gap(k)       0.0092527470         0.1258900809
+  E_KohnSham     -236.5748447563      -3218.7658921508
+  E_Harris       -236.5747455019      -3218.7645417259
+  E_Fermi        1.3609103933         18.5161358162
+  E_gap(k)       0.0092526579         0.1258888697
  ----------------------------------------------------------
 
 
@@ -1809,14 +1809,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 6.54542e-06
+               Electron density deviation = 7.75736e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807136
-  E_Harris       -236.5744084296      -3218.7599556217
-  E_Fermi        1.3609019530         18.5160209800
-  E_gap(k)       0.0092508254         0.1258639370
+  E_KohnSham     -236.5748447564      -3218.7658921523
+  E_Harris       -236.5748426294      -3218.7658632125
+  E_Fermi        1.3609127844         18.5161683490
+  E_gap(k)       0.0092528056         0.1258908789
  ----------------------------------------------------------
 
 
@@ -1824,17 +1824,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        31
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96219
+       Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.66916e-06
+               Electron density deviation = 1.00775e-06
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439158      -3218.7658807151
-  E_Harris       -236.5746211263      -3218.7628495086
-  E_Fermi        1.3609068331         18.5160873775
-  E_gap(k)       0.0092504629         0.1258590052
+  E_KohnSham     -236.5748447564      -3218.7658921526
+  E_Harris       -236.5748210785      -3218.7655699985
+  E_Fermi        1.3609121867         18.5161602167
+  E_gap(k)       0.0092527074         0.1258895423
  ----------------------------------------------------------
 
 
@@ -1842,17 +1842,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        32
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96219
+       Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.32259e-06
+               Electron density deviation = 7.68262e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807141
-  E_Harris       -236.5746134390      -3218.7627449177
-  E_Fermi        1.3609070402         18.5160901948
-  E_gap(k)       0.0092500854         0.1258538687
+  E_KohnSham     -236.5748447564      -3218.7658921525
+  E_Harris       -236.5748942592      -3218.7665656727
+  E_Fermi        1.3609135371         18.5161785904
+  E_gap(k)       0.0092524715         0.1258863323
  ----------------------------------------------------------
 
 
@@ -1860,17 +1860,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        33
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96219
+       Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.00048e-06
+               Electron density deviation = 8.42455e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807135
-  E_Harris       -236.5747069252      -3218.7640168631
-  E_Fermi        1.3609089825         18.5161166217
-  E_gap(k)       0.0092499376         0.1258518572
+  E_KohnSham     -236.5748447564      -3218.7658921526
+  E_Harris       -236.5747847418      -3218.7650756115
+  E_Fermi        1.3609112143         18.5161469864
+  E_gap(k)       0.0092518686         0.1258781306
  ----------------------------------------------------------
 
 
@@ -1878,17 +1878,17 @@
  --> #ION MOVE#         1  #ELEC ITER#        34
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
           Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.96219
+       Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.70546e-07
+               Electron density deviation = 5.53422e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807138
-  E_Harris       -236.5748178687      -3218.7655263260
-  E_Fermi        1.3609115116         18.5161510312
-  E_gap(k)       0.0092499658         0.1258522412
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748114954      -3218.7654396128
+  E_Fermi        1.3609117417         18.5161541618
+  E_gap(k)       0.0092514680         0.1258726798
  ----------------------------------------------------------
 
 
@@ -1899,14 +1899,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.71305e-07
+               Electron density deviation = 5.92531e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748167295      -3218.7655108267
-  E_Fermi        1.3609114584         18.5161503080
-  E_gap(k)       0.0092497960         0.1258499303
+  E_KohnSham     -236.5748447564      -3218.7658921526
+  E_Harris       -236.5748046222      -3218.7653460982
+  E_Fermi        1.3609116829         18.5161533624
+  E_gap(k)       0.0092510988         0.1258676565
  ----------------------------------------------------------
 
 
@@ -1917,14 +1917,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.63334e-07
+               Electron density deviation = 4.46996e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748445639      -3218.7658895338
-  E_Fermi        1.3609120021         18.5161577047
-  E_gap(k)       0.0092496345         0.1258477330
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748257778      -3218.7656339359
+  E_Fermi        1.3609121633         18.5161598983
+  E_gap(k)       0.0092508560         0.1258643533
  ----------------------------------------------------------
 
 
@@ -1935,14 +1935,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.56014e-07
+               Electron density deviation = 3.82728e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748115616      -3218.7654405136
-  E_Fermi        1.3609112791         18.5161478687
-  E_gap(k)       0.0092494137         0.1258447289
+  E_KohnSham     -236.5748447564      -3218.7658921526
+  E_Harris       -236.5748208998      -3218.7655675662
+  E_Fermi        1.3609120652         18.5161585640
+  E_gap(k)       0.0092506040         0.1258609249
  ----------------------------------------------------------
 
 
@@ -1953,14 +1953,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.5269e-07
+               Electron density deviation = 1.99302e-07
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748351686      -3218.7657617033
-  E_Fermi        1.3609118025         18.5161549890
-  E_gap(k)       0.0092493167         0.1258434100
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748389255      -3218.7658128187
+  E_Fermi        1.3609124674         18.5161640361
+  E_gap(k)       0.0092504363         0.1258586430
  ----------------------------------------------------------
 
 
@@ -1971,14 +1971,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.37879e-07
+               Electron density deviation = 8.30978e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748524256      -3218.7659964972
-  E_Fermi        1.3609122246         18.5161607323
-  E_gap(k)       0.0092492217         0.1258421176
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748451839      -3218.7658979694
+  E_Fermi        1.3609126238         18.5161661636
+  E_gap(k)       0.0092502759         0.1258564601
  ----------------------------------------------------------
 
 
@@ -1989,14 +1989,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.24761e-07
+               Electron density deviation = 6.53274e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748516845      -3218.7659864140
-  E_Fermi        1.3609122067         18.5161604886
-  E_gap(k)       0.0092491053         0.1258405339
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748407986      -3218.7658383036
+  E_Fermi        1.3609125199         18.5161647502
+  E_gap(k)       0.0092500877         0.1258538992
  ----------------------------------------------------------
 
 
@@ -2007,14 +2007,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 8.5614e-08
+               Electron density deviation = 2.24324e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748496893      -3218.7659592683
-  E_Fermi        1.3609121505         18.5161597238
-  E_gap(k)       0.0092489859         0.1258389094
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748455745      -3218.7659032832
+  E_Fermi        1.3609126222         18.5161661417
+  E_gap(k)       0.0092499214         0.1258516365
  ----------------------------------------------------------
 
 
@@ -2025,14 +2025,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 8.12363e-08
+               Electron density deviation = 1.31476e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748475870      -3218.7659306648
-  E_Fermi        1.3609121046         18.5161590996
-  E_gap(k)       0.0092488748         0.1258373977
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748442465      -3218.7658852150
+  E_Fermi        1.3609125989         18.5161658251
+  E_gap(k)       0.0092497585         0.1258494203
  ----------------------------------------------------------
 
 
@@ -2043,14 +2043,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.69003e-08
+               Electron density deviation = 1.15e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748418149      -3218.7658521318
-  E_Fermi        1.3609119820         18.5161574323
-  E_gap(k)       0.0092487643         0.1258358933
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748441187      -3218.7658834756
+  E_Fermi        1.3609125935         18.5161657513
+  E_gap(k)       0.0092496080         0.1258473726
  ----------------------------------------------------------
 
 
@@ -2061,14 +2061,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.18408e-08
+               Electron density deviation = 1.81764e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748454270      -3218.7659012765
-  E_Fermi        1.3609120608         18.5161585032
-  E_gap(k)       0.0092486770         0.1258347064
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748459779      -3218.7659087715
+  E_Fermi        1.3609126371         18.5161663448
+  E_gap(k)       0.0092494772         0.1258455933
  ----------------------------------------------------------
 
 
@@ -2079,14 +2079,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.58867e-08
+               Electron density deviation = 3.22262e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748441124      -3218.7658833906
-  E_Fermi        1.3609120374         18.5161581861
-  E_gap(k)       0.0092485957         0.1258336002
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748449483      -3218.7658947637
+  E_Fermi        1.3609126152         18.5161660474
+  E_gap(k)       0.0092493556         0.1258439388
  ----------------------------------------------------------
 
 
@@ -2097,14 +2097,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.26813e-08
+               Electron density deviation = 4.28649e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748424757      -3218.7658611218
-  E_Fermi        1.3609119969         18.5161576338
-  E_gap(k)       0.0092485160         0.1258325159
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748450069      -3218.7658955605
+  E_Fermi        1.3609126149         18.5161660421
+  E_gap(k)       0.0092492500         0.1258425029
  ----------------------------------------------------------
 
 
@@ -2115,14 +2115,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.41028e-08
+               Electron density deviation = 5.25578e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748437271      -3218.7658781479
-  E_Fermi        1.3609120245         18.5161580094
-  E_gap(k)       0.0092484507         0.1258316274
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748450623      -3218.7658963139
+  E_Fermi        1.3609126171         18.5161660722
+  E_gap(k)       0.0092491597         0.1258412734
  ----------------------------------------------------------
 
 
@@ -2133,14 +2133,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 1.82976e-08
+               Electron density deviation = 5.37513e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748438206      -3218.7658794207
-  E_Fermi        1.3609120281         18.5161580595
-  E_gap(k)       0.0092483933         0.1258308468
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748445417      -3218.7658892317
+  E_Fermi        1.3609126054         18.5161659129
+  E_gap(k)       0.0092490790         0.1258401761
  ----------------------------------------------------------
 
 
@@ -2151,14 +2151,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.25284e-08
+               Electron density deviation = 4.8967e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748441921      -3218.7658844749
-  E_Fermi        1.3609120359         18.5161581646
-  E_gap(k)       0.0092483438         0.1258301727
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748443985      -3218.7658872824
+  E_Fermi        1.3609126020         18.5161658666
+  E_gap(k)       0.0092490082         0.1258392121
  ----------------------------------------------------------
 
 
@@ -2169,14 +2169,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.67011e-08
+               Electron density deviation = 4.83964e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748441654      -3218.7658841114
-  E_Fermi        1.3609120353         18.5161581569
-  E_gap(k)       0.0092483001         0.1258295779
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447060      -3218.7658914674
+  E_Fermi        1.3609126092         18.5161659649
+  E_gap(k)       0.0092489470         0.1258383793
  ----------------------------------------------------------
 
 
@@ -2187,14 +2187,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.89822e-08
+               Electron density deviation = 5.33651e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439747      -3218.7658815171
-  E_Fermi        1.3609120308         18.5161580955
-  E_gap(k)       0.0092482614         0.1258290511
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748445537      -3218.7658893943
+  E_Fermi        1.3609126059         18.5161659209
+  E_gap(k)       0.0092488922         0.1258376343
  ----------------------------------------------------------
 
 
@@ -2205,14 +2205,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.1362e-08
+               Electron density deviation = 6.01835e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439870      -3218.7658816844
-  E_Fermi        1.3609120310         18.5161580987
-  E_gap(k)       0.0092482281         0.1258285985
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748446033      -3218.7658900701
+  E_Fermi        1.3609126068         18.5161659325
+  E_gap(k)       0.0092488443         0.1258369831
  ----------------------------------------------------------
 
 
@@ -2223,14 +2223,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.69461e-08
+               Electron density deviation = 6.42675e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748442881      -3218.7658857809
-  E_Fermi        1.3609120381         18.5161581946
-  E_gap(k)       0.0092482000         0.1258282163
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748445686      -3218.7658895975
+  E_Fermi        1.3609126062         18.5161659239
+  E_gap(k)       0.0092488031         0.1258364214
  ----------------------------------------------------------
 
 
@@ -2241,14 +2241,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.45114e-08
+               Electron density deviation = 6.5824e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748440899      -3218.7658830842
-  E_Fermi        1.3609120337         18.5161581356
-  E_gap(k)       0.0092481748         0.1258278740
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748445477      -3218.7658893123
+  E_Fermi        1.3609126056         18.5161659167
+  E_gap(k)       0.0092487673         0.1258359351
  ----------------------------------------------------------
 
 
@@ -2259,14 +2259,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.89479e-08
+               Electron density deviation = 6.9094e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748440886      -3218.7658830666
-  E_Fermi        1.3609120333         18.5161581302
-  E_gap(k)       0.0092481530         0.1258275768
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447172      -3218.7658916197
+  E_Fermi        1.3609126096         18.5161659704
+  E_gap(k)       0.0092487369         0.1258355217
  ----------------------------------------------------------
 
 
@@ -2277,14 +2277,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.05421e-08
+               Electron density deviation = 7.52357e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748440337      -3218.7658823201
-  E_Fermi        1.3609120322         18.5161581146
-  E_gap(k)       0.0092481343         0.1258273218
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748446323      -3218.7658904646
+  E_Fermi        1.3609126079         18.5161659473
+  E_gap(k)       0.0092487105         0.1258351624
  ----------------------------------------------------------
 
 
@@ -2295,14 +2295,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.99119e-08
+               Electron density deviation = 7.60403e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748438479      -3218.7658797921
-  E_Fermi        1.3609120280         18.5161580571
-  E_gap(k)       0.0092481177         0.1258270970
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748446996      -3218.7658913801
+  E_Fermi        1.3609126093         18.5161659669
+  E_gap(k)       0.0092486885         0.1258348630
  ----------------------------------------------------------
 
 
@@ -2313,14 +2313,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.13376e-08
+               Electron density deviation = 7.8599e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748438769      -3218.7658801860
-  E_Fermi        1.3609120286         18.5161580651
-  E_gap(k)       0.0092481039         0.1258269082
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447000      -3218.7658913857
+  E_Fermi        1.3609126094         18.5161659680
+  E_gap(k)       0.0092486695         0.1258346043
  ----------------------------------------------------------
 
 
@@ -2331,14 +2331,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.06593e-08
+               Electron density deviation = 7.97184e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748437473      -3218.7658784231
-  E_Fermi        1.3609120259         18.5161580289
-  E_gap(k)       0.0092480916         0.1258267413
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447211      -3218.7658916718
+  E_Fermi        1.3609126099         18.5161659748
+  E_gap(k)       0.0092486534         0.1258343846
  ----------------------------------------------------------
 
 
@@ -2349,14 +2349,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.49062e-08
+               Electron density deviation = 7.82092e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748436723      -3218.7658774027
-  E_Fermi        1.3609120241         18.5161580051
-  E_gap(k)       0.0092480799         0.1258265829
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748446925      -3218.7658912826
+  E_Fermi        1.3609126092         18.5161659652
+  E_gap(k)       0.0092486393         0.1258341928
  ----------------------------------------------------------
 
 
@@ -2367,14 +2367,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.47391e-08
+               Electron density deviation = 7.50588e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748436930      -3218.7658776845
-  E_Fermi        1.3609120247         18.5161580122
-  E_gap(k)       0.0092480703         0.1258264512
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748448235      -3218.7658930656
+  E_Fermi        1.3609126118         18.5161660002
+  E_gap(k)       0.0092486252         0.1258340017
  ----------------------------------------------------------
 
 
@@ -2385,14 +2385,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.27217e-08
+               Electron density deviation = 5.62587e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748437604      -3218.7658786012
-  E_Fermi        1.3609120262         18.5161580328
-  E_gap(k)       0.0092480630         0.1258263528
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748450306      -3218.7658958830
+  E_Fermi        1.3609126167         18.5161660669
+  E_gap(k)       0.0092486177         0.1258338992
  ----------------------------------------------------------
 
 
@@ -2403,14 +2403,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.70646e-08
+               Electron density deviation = 8.88419e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748434780      -3218.7658747584
-  E_Fermi        1.3609120198         18.5161579457
-  E_gap(k)       0.0092480551         0.1258262442
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748454312      -3218.7659013340
+  E_Fermi        1.3609126257         18.5161661901
+  E_gap(k)       0.0092486049         0.1258337247
  ----------------------------------------------------------
 
 
@@ -2421,14 +2421,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.00916e-08
+               Electron density deviation = 6.222e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748435073      -3218.7658751581
-  E_Fermi        1.3609120204         18.5161579543
-  E_gap(k)       0.0092480503         0.1258261799
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748450285      -3218.7658958550
+  E_Fermi        1.3609126165         18.5161660647
+  E_gap(k)       0.0092485934         0.1258335686
  ----------------------------------------------------------
 
 
@@ -2439,14 +2439,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.82807e-08
+               Electron density deviation = 5.77465e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748432428      -3218.7658715594
-  E_Fermi        1.3609120145         18.5161578741
-  E_gap(k)       0.0092480444         0.1258260997
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748448395      -3218.7658932831
+  E_Fermi        1.3609126118         18.5161660009
+  E_gap(k)       0.0092485837         0.1258334372
  ----------------------------------------------------------
 
 
@@ -2457,14 +2457,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.62336e-08
+               Electron density deviation = 8.19131e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748433314      -3218.7658727639
-  E_Fermi        1.3609120164         18.5161578996
-  E_gap(k)       0.0092480408         0.1258260503
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748449338      -3218.7658945661
+  E_Fermi        1.3609126143         18.5161660351
+  E_gap(k)       0.0092485780         0.1258333596
  ----------------------------------------------------------
 
 
@@ -2475,14 +2475,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.02948e-08
+               Electron density deviation = 1.37928e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748433548      -3218.7658730833
-  E_Fermi        1.3609120177         18.5161579180
-  E_gap(k)       0.0092480377         0.1258260084
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447921      -3218.7658926384
+  E_Fermi        1.3609126115         18.5161659962
+  E_gap(k)       0.0092486043         0.1258337169
  ----------------------------------------------------------
 
 
@@ -2493,14 +2493,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.02367e-08
+               Electron density deviation = 8.83062e-09
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748434705      -3218.7658746570
-  E_Fermi        1.3609120198         18.5161579464
-  E_gap(k)       0.0092480382         0.1258260148
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447048      -3218.7658914498
+  E_Fermi        1.3609126093         18.5161659665
+  E_gap(k)       0.0092486096         0.1258337886
  ----------------------------------------------------------
 
 
@@ -2511,14 +2511,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 7.12922e-09
+               Electron density deviation = 1.18175e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439358      -3218.7658809882
-  E_Fermi        1.3609120301         18.5161580863
-  E_gap(k)       0.0092480462         0.1258261236
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447477      -3218.7658920347
+  E_Fermi        1.3609126103         18.5161659798
+  E_gap(k)       0.0092486065         0.1258337474
  ----------------------------------------------------------
 
 
@@ -2529,14 +2529,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 6.44542e-09
+               Electron density deviation = 1.43032e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748438433      -3218.7658797293
-  E_Fermi        1.3609120281         18.5161580589
-  E_gap(k)       0.0092480442         0.1258260962
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447078      -3218.7658914914
+  E_Fermi        1.3609126095         18.5161659695
+  E_gap(k)       0.0092486047         0.1258337227
  ----------------------------------------------------------
 
 
@@ -2547,14 +2547,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.57352e-09
+               Electron density deviation = 1.1339e-08
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748438736      -3218.7658801415
-  E_Fermi        1.3609120285         18.5161580640
-  E_gap(k)       0.0092480402         0.1258260419
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447188      -3218.7658916403
+  E_Fermi        1.3609126097         18.5161659724
+  E_gap(k)       0.0092486000         0.1258336580
  ----------------------------------------------------------
 
 
@@ -2565,14 +2565,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.4504e-09
+               Electron density deviation = 5.89474e-09
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439118      -3218.7658806607
-  E_Fermi        1.3609120294         18.5161580766
-  E_gap(k)       0.0092480354         0.1258259771
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447323      -3218.7658918240
+  E_Fermi        1.3609126101         18.5161659769
+  E_gap(k)       0.0092485909         0.1258335345
  ----------------------------------------------------------
 
 
@@ -2583,14 +2583,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 4.06586e-09
+               Electron density deviation = 2.50823e-09
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439229      -3218.7658808117
-  E_Fermi        1.3609120297         18.5161580811
-  E_gap(k)       0.0092480312         0.1258259199
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447446      -3218.7658919914
+  E_Fermi        1.3609126104         18.5161659819
+  E_gap(k)       0.0092485804         0.1258333917
  ----------------------------------------------------------
 
 
@@ -2601,14 +2601,14 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 3.19717e-09
+               Electron density deviation = 1.34024e-09
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439558      -3218.7658812603
-  E_Fermi        1.3609120304         18.5161580901
-  E_gap(k)       0.0092480272         0.1258258645
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_Harris       -236.5748447623      -3218.7658922331
+  E_Fermi        1.3609126108         18.5161659874
+  E_gap(k)       0.0092485676         0.1258332182
  ----------------------------------------------------------
 
 
@@ -2619,180 +2619,36 @@
        Absolute magnetism (Bohr mag/cell) = 2.9622
               Electron number for spin up = 9.36578
             Electron number for spin down = 6.63422
-               Electron density deviation = 2.37063e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439236      -3218.7658808213
-  E_Fermi        1.3609120297         18.5161580805
-  E_gap(k)       0.0092480231         0.1258258099
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        76
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
-               Electron density deviation = 3.76428e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439276      -3218.7658808759
-  E_Fermi        1.3609120298         18.5161580818
-  E_gap(k)       0.0092480195         0.1258257609
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        77
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
-               Electron density deviation = 4.6175e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439196      -3218.7658807678
-  E_Fermi        1.3609120296         18.5161580787
-  E_gap(k)       0.0092480162         0.1258257155
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        78
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
-               Electron density deviation = 6.16686e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439201      -3218.7658807737
-  E_Fermi        1.3609120296         18.5161580787
-  E_gap(k)       0.0092480135         0.1258256789
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        79
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
-               Electron density deviation = 6.04926e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439207      -3218.7658807828
-  E_Fermi        1.3609120296         18.5161580788
-  E_gap(k)       0.0092480115         0.1258256520
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        80
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
-               Electron density deviation = 7.06959e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439228      -3218.7658808102
-  E_Fermi        1.3609120296         18.5161580796
-  E_gap(k)       0.0092480093         0.1258256217
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        81
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
-               Electron density deviation = 1.8279e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439116      -3218.7658806588
-  E_Fermi        1.3609120294         18.5161580772
-  E_gap(k)       0.0092480071         0.1258255911
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        82
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
-               Electron density deviation = 2.02883e-09
- ----------------------------------------------------------
-      Energy           Rydberg                 eV
- ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_Harris       -236.5748439285      -3218.7658808879
-  E_Fermi        1.3609120298         18.5161580817
-  E_gap(k)       0.0092480044         0.1258255550
- ----------------------------------------------------------
-
-
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- --> #ION MOVE#         1  #ELEC ITER#        83
- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-          Total magnetism (Bohr mag/cell) = 2.73157
-       Absolute magnetism (Bohr mag/cell) = 2.9622
-              Electron number for spin up = 9.36578
-            Electron number for spin down = 6.63422
  Write Charge density restart file to file: OUT.ABACUS/ABACUS-CHARGE-DENSITY.restart
-               Electron density deviation = 4.37581e-10
+               Electron density deviation = 7.31334e-10
  ----------------------------------------------------------
       Energy           Rydberg                 eV
  ----------------------------------------------------------
-  E_KohnSham     -236.5748439157      -3218.7658807139
-  E_KS(sigma->0) -236.5740052975      -3218.7544707283
-  E_Harris       -236.5748439176      -3218.7658807407
-  E_band         -19.0037817793       -258.5597157467
-  E_one_elec     -96.1761674397       -1308.5438889819
-  E_Hartree      56.7029083160        771.4826462696
-  E_xc           -19.7556596290       -268.7895387036
+  E_KohnSham     -236.5748447564      -3218.7658921527
+  E_KS(sigma->0) -236.5740061350      -3218.7544821234
+  E_Harris       -236.5748447543      -3218.7658921242
+  E_band         -19.0037783374       -258.5596689174
+  E_one_elec     -96.1761716738       -1308.5439465905
+  E_Hartree      56.7029145358        771.4827308945
+  E_xc           -19.7556608915       -268.7895558804
   E_Ewald        -172.0183698879      -2340.4299911474
-  E_entropy(-TS) -0.0016772363        -0.0228199712
+  E_entropy(-TS) -0.0016772428        -0.0228200585
   E_descf        0.0000000000         0.0000000000
-  E_localpp      -124.3977368056      -1692.5180388604
-  E_exx          -5.3258780387        -72.4622881794
-  E_Fermi        1.3609120295         18.5161580784
-  E_gap(k)       0.0092480012         0.1258255116
+  E_localpp      -124.3977443887      -1692.5181420336
+  E_exx          -5.3258795962        -72.4623093704
+  E_Fermi        1.3609126107         18.5161659855
+  E_gap(k)       0.0092485555         0.1258330530
  ----------------------------------------------------------
 
  #SCF IS CONVERGED#
- #TOTAL ENERGY# -3218.7658807 eV
- #FERMI ENERGY# 18.516158078 eV
+ #TOTAL ENERGY# -3218.7658922 eV
+ #FERMI ENERGY# 18.516165985 eV
  Write Eigenvalues and occupations to file: OUT.ABACUS/eig_occ.txt
  Write Mulliken population to file: OUT.ABACUS/mulliken.txt
 -------------------------------------------------
  Total Magnetism (uB)
 -------------------------------------------------
-                        Fe1         2.7315659033
+                        Fe1         2.7315658980
 -------------------------------------------------
 
 
@@ -2802,21 +2658,21 @@
  -------------------------------------------------------------------------
        Fe1         0.0000000000         0.0000000000         0.0000000000
  -------------------------------------------------------------------------
-                Net force vector (eV/Ang) = [ -3.0138e-06, -2.1140e-05, -3.2583e-05 ]
-                     Total drift (ev/Ang) = 3.8957e-05
+                Net force vector (eV/Ang) = [ -3.1070e-06, -2.1327e-05, -3.2711e-05 ]
+                     Total drift (ev/Ang) = 3.9173e-05
 
  #TOTAL-STRESS (kbar)#
  ----------------------------------------------------------------
               Stress_x             Stress_y             Stress_z
  ----------------------------------------------------------------
-         16.1950672783        -0.4243450293        -0.9835943668
-         -0.4243450293        18.0995188126         1.0376355849
-         -0.9835943668         1.0376355849        17.1174594032
+         15.6138255617        -0.4108571649        -1.0224221201
+         -0.4108571649        17.5309609419         1.0240536435
+         -1.0224221201         1.0240536435        16.6604128626
  ----------------------------------------------------------------
- #TOTAL-PRESSURE# (EXCLUDE KINETIC PART OF IONS): 17.137348 kbar
+ #TOTAL-PRESSURE# (EXCLUDE KINETIC PART OF IONS): 16.601733 kbar
 
  --------------------------------------------
- !FINAL_ETOT_IS -3218.7658807139291639 eV
+ !FINAL_ETOT_IS -3218.7658921526640370 eV
  --------------------------------------------
 
 
@@ -2825,23 +2681,23 @@
 -----------------------------------------------------------------
     CLASS_NAME          NAME       TIME/s  CALLS   AVG/s  PER/%
 -----------------------------------------------------------------
-                   total           176.91 13       13.61  100.00
- Driver            atomic_world    176.91 1        176.91 100.00
- Relax_Driver      relax_driver    176.23 1        176.23 99.61
- ESolver_KS        runner          166.46 1        166.46 94.09
- ESolver_KS        scf_loop        166.04 1        166.04 93.85
- HSolverLCAO       solve           139.42 100      1.39   78.80
- HSolverLCAO       parakSolve      133.65 100      1.34   75.55
- HamiltLCAO        updateHk        15.39  22400    0.00   8.70
- OperatorLCAO      init            10.73  112000   0.00   6.06
- Veff              contributeHR    8.45   200      0.04   4.77
- Gint              cal_gint_vl     8.44   200      0.04   4.77
- HSolverLCAO       hamiltSolvePsiK 92.50  5600     0.02   52.29
- DiagoCusolver     cusolver        17.01  5600     0.00   9.61
- LCAO_domain       dm2rho          4.09   100      0.04   2.31
- Gint              cal_gint_rho    3.86   100      0.04   2.18
- ESolver_KS_LCAO   cal_force       9.77   1        9.77   5.52
- Force_Stress_LCAO getForceStress  9.77   1        9.77   5.52
+                   total           195.64 13       15.05  100.00
+ Driver            atomic_world    195.64 1        195.64 100.00
+ Relax_Driver      relax_driver    193.90 1        193.90 99.12
+ ESolver_KS        runner          184.07 1        184.07 94.09
+ ESolver_KS        scf_loop        183.63 1        183.63 93.86
+ HSolverLCAO       solve           159.01 92       1.73   81.28
+ HSolverLCAO       parakSolve      143.57 92       1.56   73.39
+ HamiltLCAO        updateHk        13.39  20608    0.00   6.84
+ OperatorLCAO      init            9.18   103040   0.00   4.69
+ Veff              contributeHR    6.64   184      0.04   3.40
+ Gint              cal_gint_vl     6.64   184      0.04   3.40
+ HSolverLCAO       hamiltSolvePsiK 95.03  5152     0.02   48.58
+ DiagoCusolver     cusolver        18.43  5152     0.00   9.42
+ LCAO_domain       dm2rho          13.84  92       0.15   7.07
+ Gint              cal_gint_rho    3.21   92       0.03   1.64
+ ESolver_KS_LCAO   cal_force       9.84   1        9.84   5.03
+ Force_Stress_LCAO getForceStress  9.83   1        9.83   5.03
 -----------------------------------------------------------------
 
 
@@ -2857,6 +2713,6 @@
                    PW_B_K::gk2         2.4233
                 HamiltLCAO::sR         1.0526
 
- Start  Time  : Tue Dec 29 18:24:06 2026
- Finish Time  : Tue Dec 29 18:27:03 2026
- Total  Time  : 0 h 2 mins 57 secs
+ Start  Time  : Tue Dec 29 22:54:56 2026
+ Finish Time  : Tue Dec 29 22:58:11 2026
+ Total  Time  : 0 h 3 mins 15 secs

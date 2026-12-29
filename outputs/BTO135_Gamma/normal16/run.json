@@ -1,0 +1,14 @@
+{
+  "suite": "shell",
+  "suite_revision": "d6beba26b",
+  "input": "INPUT.normal16",
+  "node": "node-X",
+  "allocation": "alloc-101",
+  "ranks": 8,
+  "omp": 8,
+  "allocated_gpus": 8,
+  "host_memory": "120G",
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "elapsed_s": 586.9936617520289
+}
