@@ -1,22 +1,26 @@
-# ABACUS RI-RS HSE06 benchmarks
+# ABACUS RI-RS HSE06 Benchmarks
 
-This archive contains [five literature case studies](literature_reproductions/) and a [15-system benchmark](results/benchmarks.csv) of LCAO HSE06 in ABACUS. LibRI is the general-purpose default exchange engine. Atom-centred RI-RS is a lightweight real-space option for short-range exchange in collinear calculations.
+English | [中文](README_zh.md)
+
+This repository archives reproducible inputs, output excerpts, reference data, and automated audit scripts for LCAO HSE06 calculations in ABACUS, covering [five published literature case studies](literature_reproductions/README.md) and a [15-system GPU benchmark suite](results/benchmarks.csv).
+
+In ABACUS, **LibRI** serves as the general-purpose default exact-exchange engine supporting broad functional families and workflows, while atom-centred **RI-RS** (`exx_method rirs`, PR [#8714](https://github.com/deepmodeling/abacus-develop/pull/8714)) provides a complementary, lightweight real-space option for collinear short-range hybrid functionals (HSE06) without auxiliary basis sets.
 
 ## Literature reproductions
 
-The [calculations at `821056cb8`](literature_reproductions/README.md) follow electron self-trapping, acceptor relaxation and gap opening. The links below lead to results derived from the archived inputs and output excerpts.
+The [five case studies at revision `821056cb8`](literature_reproductions/README.md) ([中文详述](literature_reproductions/README_zh.md)) test whether atom-centred RI-RS reproduces classic HSE06 physical phenomena where semilocal functionals fail: excess-electron self-trapping, deep-acceptor polaron relaxation, octahedral breathing distortion, and metal-insulator gap opening.
 
-| System | Observable in this archive |
+| System | Key physical outcome in this archive |
 | --- | --- |
-| [Rutile TiO₂](literature_reproductions/TiO2/polaron.csv) | RI-RS self-trapping energies of −0.088 and −0.110 eV in 72- and 216-atom cells. The sampled structures retain maximum force components of 0.029 and 0.046 eV/Å. |
-| [Mg on Ga in β-Ga₂O₃](literature_reproductions/Ga2O3/relaxation.csv) | In 120 atoms, the negative-state relaxation energy is 1.051 eV with HSE06, 0.065 with PBE and 0.119 with SCAN. The largest neutral-state oxygen spin is 0.618 μB with HSE06. |
-| [C on N in GaN](literature_reproductions/GaN/relaxation.csv) | In 96 atoms, SCAN gives 0.237 eV, 33.8% below the HSE06 value of 0.357 eV. |
-| [BaBiO₃](literature_reproductions/BaBiO3/babio3.csv) | The breathing amplitude increases from 0.0233 Å with PBE to 0.0798 Å with RI-RS HSE06. The corresponding mesh gaps are 0 and 0.409 eV. |
-| [VO₂](literature_reproductions/VO2/vo2.csv) | The rutile phase is metallic. RI-RS HSE06 opens a 1.143 eV gap at the initial M1 geometry. Internal relaxation increases the V–V dimerization and the gap. |
+| [Rutile TiO₂](literature_reproductions/TiO2/polaron.csv) | Excess electron self-traps on a single Ti site under RI-RS HSE06, yielding self-trapping energies of **−0.088 eV** (72 atoms) and **−0.110 eV** (216 atoms), whereas PBE delocalizes (`+0.0003 eV`). Sampled structures retain maximum forces of `0.029` and `0.046 eV/Å`. |
+| [Mg<sub>Ga</sub> in β-Ga₂O₃](literature_reproductions/Ga2O3/relaxation.csv) | In a 120-atom supercell, RI-RS HSE06 captures spontaneous hole localization on a neighbouring oxygen (`0.618 μB`) and a large negative-state relaxation energy of **1.051 eV**, compared with `0.065 eV` (PBE) and `0.119 eV` (SCAN). |
+| [C<sub>N</sub> in GaN](literature_reproductions/GaN/relaxation.csv) | In a 96-atom supercell, SCAN gives a negative-state relaxation energy of `0.237 eV`, **33.8%** below RI-RS HSE06 (`0.357 eV`), closely mirroring the published relative underestimate (`34.8%`). |
+| [BaBiO₃](literature_reproductions/BaBiO3/babio3.csv) | RI-RS HSE06 restores octahedral breathing (`b = 0.0798 Å`) and opens a `0.409 eV` indirect gap, whereas PBE suppresses the distortion (`0.0233 Å`) and remains metallic. |
+| [VO₂](literature_reproductions/VO2/vo2.csv) | Rutile VO₂ stays metallic, while RI-RS HSE06 opens a **1.143 eV** gap on the experimental-type M1 geometry (vs `0 eV` with PBE). Full internal relaxation further strengthens V–V dimerization and widens the gap. |
 
-At matched 72-atom TiO₂ geometries, the RI-RS and LibRI self-trapping energies differ by 1.67 meV, the central Ti moments by 0.0018 μB and the level depths by 0.03 meV. After separate relaxations the BaBiO₃ amplitudes differ by 0.00010 Å and the gaps by 2.92 meV. The closed-shell M1–rutile energy differences agree within 0.28 meV per VO₂.
+**Cross-engine consistency with LibRI.** At matched 72-atom TiO₂ geometries, RI-RS and LibRI agree within **1.67 meV** on self-trapping energy, **0.0018 μB** on central Ti spin, and **0.03 meV** on polaronic level depth. After independent relaxations of BaBiO₃, the breathing amplitudes agree within **0.00010 Å** and indirect gaps within **2.92 meV**. For closed-shell VO₂, the M1−R energy differences agree within **0.28 meV/VO₂**.
 
-The [case notes](literature_reproductions/README.md) give the references, sampling, residual forces and resource allocations. The two acceptor studies use Γ-only supercells and standard 25% HSE06 with SG15 numerical orbitals. The reference study used PAW and tuned exchange fractions of 32% for β-Ga₂O₃ and 31% for GaN.
+Full citations, sampling details, residual forces, and resource measurements are documented in [literature_reproductions/README.md](literature_reproductions/README.md). Note that the two acceptor studies use Γ-only supercells, SG15 numerical orbitals, and standard 25% HSE06, whereas the reference PAW study tuned the exchange fraction to 32% (β-Ga₂O₃) and 31% (GaN).
 
 ## Original benchmark
 

@@ -1,6 +1,10 @@
-# Five HSE06 literature reproductions in ABACUS
+# Five HSE06 Literature Reproductions in ABACUS
 
-These calculations examine the localization of an excess electron, hole trapping at two acceptors, breathing of oxygen octahedra and the insulating M1 phase of VO₂. The comparisons below identify which geometries were held fixed and which were relaxed independently. LibRI is the general-purpose default exchange engine in ABACUS. RI-RS is a lightweight real-space option for short-range exchange in collinear calculations.
+English | [中文](README_zh.md) · [Back to repository overview](../README.md)
+
+This directory documents five classic HSE06 solid-state physics case studies reproduced in ABACUS: excess-electron self-trapping in rutile TiO₂, deep-acceptor hole localization in β-Ga₂O₃ and GaN, oxygen-octahedra breathing distortion in BaBiO₃, and the insulating M1 phase of VO₂.
+
+Throughout this archive, **LibRI** is ABACUS's general-purpose default exact-exchange engine, while atom-centred **RI-RS** (`exx_method rirs`) is a complementary lightweight real-space option for collinear short-range hybrid functionals. Every table below explicitly distinguishes fixed-geometry single-point comparisons from independent structural relaxations.
 
 | Study | Main results | Inputs and output excerpts |
 | --- | --- | --- |
