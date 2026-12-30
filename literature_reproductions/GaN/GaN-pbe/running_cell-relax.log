@@ -1,0 +1,52 @@
+ABACUS v3.11.0-beta16
+                        TOTAL ATOM NUMBER = 4
+          Autoset the number of electrons = 36
+   NLOCAL=76  nbands=28  nspin=1  nks=26  gamma_only=false  solver=cusolver
+  E_KohnSham     -302.4982996045      -4115.7005099325
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -4115.7005099 eV
+ #TOTAL-FORCE (eV/Angstrom)#
+
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z
+ -------------------------------------------------------------------------
+       Ga1         0.0000000000         0.0000000000         0.0236695790
+       Ga2         0.0000000000         0.0000000000         0.0236861998
+        N1         0.0000000000         0.0000000000        -0.0238357130
+        N2         0.0000000000         0.0000000000        -0.0235200658
+ -------------------------------------------------------------------------
+ Largest force is 0.023836 eV/Angstrom while threshold is 0.010000 eV/Angstrom
+ Largest stress is 78.874097 kbar while threshold is 1.000000 kbar
+  E_KohnSham     -302.4982892439      -4115.7003689687
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -4115.70036896873 eV
+ #TOTAL-FORCE (eV/Angstrom)#
+
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z
+ -------------------------------------------------------------------------
+       Ga1         0.0000000000         0.0000000000        -0.0101598294
+       Ga2         0.0000000000         0.0000000000        -0.0101287705
+        N1         0.0000000000         0.0000000000         0.0095899704
+        N2         0.0000000000         0.0000000000         0.0106986296
+ -------------------------------------------------------------------------
+ Largest force is 0.010699 eV/Angstrom while threshold is 0.010000 eV/Angstrom
+ Largest stress is 68.118047 kbar while threshold is 1.000000 kbar
+  E_KohnSham     -302.5015996426      -4115.7454092535
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -4115.74540925350 eV
+ #TOTAL-FORCE (eV/Angstrom)#
+
+ -------------------------------------------------------------------------
+     Atoms              Force_x              Force_y              Force_z
+ -------------------------------------------------------------------------
+       Ga1         0.0000000000         0.0000000000         0.0032487803
+       Ga2         0.0000000000         0.0000000000         0.0032716336
+        N1         0.0000000000         0.0000000000        -0.0036428377
+        N2         0.0000000000         0.0000000000        -0.0028775761
+ -------------------------------------------------------------------------
+ Largest force is 0.003643 eV/Angstrom while threshold is 0.010000 eV/Angstrom
+ Largest stress is 0.719203 kbar while threshold is 1.000000 kbar
+ Relaxation converged in 3 step(s).
+ Relaxation is converged!
+ !FINAL_ETOT_IS -4115.7454092535044765 eV

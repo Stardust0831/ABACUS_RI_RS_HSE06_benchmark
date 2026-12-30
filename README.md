@@ -1,8 +1,28 @@
 # ABACUS RI-RS HSE06 benchmarks
 
-This archive compares atom-centred RI-RS at [`d6beba26b`](https://github.com/deepmodeling/abacus-develop/commit/d6beba26be8fb0590ee21a681e7dedab98096582) with the default GPU LibRI implementation of LCAO HSE06. It covers 15 systems on [Open-SAI](https://www.open-sai.com/?lang=en-US) 16 GiB V100 GPUs. Each system links to its input files and each method to its measured output.
+This archive contains [five literature case studies](literature_reproductions/) and a [15-system benchmark](results/benchmarks.csv) of LCAO HSE06 in ABACUS. LibRI is the general-purpose default exchange engine. Atom-centred RI-RS is a lightweight real-space option for short-range exchange in collinear calculations.
 
-- Across SiC, Si8, AlP, AlAs, BTO-5 and ZnO, LibRI took **3.0–6.1×** as long overall and **4.1–18.2×** as long for forces and stress. Its sampled peak GPU memory was **3.3–6.3×** as high. The ratios use individual ABACUS runs in separate allocations.
+## Literature reproductions
+
+The [calculations at `821056cb8`](literature_reproductions/README.md) follow electron self-trapping, acceptor relaxation and gap opening. The links below lead to results derived from the archived inputs and output excerpts.
+
+| System | Observable in this archive |
+| --- | --- |
+| [Rutile TiO₂](literature_reproductions/TiO2/polaron.csv) | RI-RS self-trapping energies of −0.088 and −0.110 eV in 72- and 216-atom cells. The sampled structures retain maximum force components of 0.029 and 0.046 eV/Å. |
+| [Mg on Ga in β-Ga₂O₃](literature_reproductions/Ga2O3/relaxation.csv) | In 120 atoms, the negative-state relaxation energy is 1.051 eV with HSE06, 0.065 with PBE and 0.119 with SCAN. The largest neutral-state oxygen spin is 0.618 μB with HSE06. |
+| [C on N in GaN](literature_reproductions/GaN/relaxation.csv) | In 96 atoms, SCAN gives 0.237 eV, 33.8% below the HSE06 value of 0.357 eV. |
+| [BaBiO₃](literature_reproductions/BaBiO3/babio3.csv) | The breathing amplitude increases from 0.0233 Å with PBE to 0.0798 Å with RI-RS HSE06. The corresponding mesh gaps are 0 and 0.409 eV. |
+| [VO₂](literature_reproductions/VO2/vo2.csv) | The rutile phase is metallic. RI-RS HSE06 opens a 1.143 eV gap at the initial M1 geometry. Internal relaxation increases the V–V dimerization and the gap. |
+
+At matched 72-atom TiO₂ geometries, the RI-RS and LibRI self-trapping energies differ by 1.67 meV, the central Ti moments by 0.0018 μB and the level depths by 0.03 meV. After separate relaxations the BaBiO₃ amplitudes differ by 0.00010 Å and the gaps by 2.92 meV. The closed-shell M1–rutile energy differences agree within 0.28 meV per VO₂.
+
+The [case notes](literature_reproductions/README.md) give the references, sampling, residual forces and resource allocations. The two acceptor studies use Γ-only supercells and standard 25% HSE06 with SG15 numerical orbitals. The reference study used PAW and tuned exchange fractions of 32% for β-Ga₂O₃ and 31% for GaN.
+
+## Original benchmark
+
+The 15-system series compares RI-RS at [`d6beba26b`](https://github.com/deepmodeling/abacus-develop/commit/d6beba26be8fb0590ee21a681e7dedab98096582) with GPU LibRI. Each system links to its input files and each method to its measured output.
+
+- For SiC, Si8, AlP, AlAs, BTO-5 and ZnO, the LibRI/RI-RS ratios were 3.0–6.1 for total time, 4.1–18.2 for force and stress time, and 3.3–6.3 for sampled peak GPU memory. The ratios describe individual runs in separate allocations.
 - For SiC, AlP, AlAs, H₂O and Ag-32, absolute RI-RS energy differences from direct four-centre exchange were **0.04–0.26 meV/atom**. On Si8, moving from normal to tight reduced the maximum force error from 8.49 to 3.23 meV/Å and increased the energy difference from 2.18 to 2.64 meV/atom.
 - BTO-135 completed a force calculation in **583.71 s** at **2,964 MiB/GPU**. Extending the 104-atom slab from 32.00 to 55.12 bohr left its fine grid and sampled peak unchanged at **1,509,584 points** and **1,786 MiB/GPU**.
 
@@ -10,9 +30,10 @@ This archive compares atom-centred RI-RS at [`d6beba26b`](https://github.com/dee
 
 ```sh
 python3 scripts/verify_logs.py
+python3 scripts/verify_literature.py
 ```
 
-The verifier needs Python 3.9+ and the standard library. It checks all 39 [asset digests](pseudopotentials_orbitals/SHA256SUMS), reads the input decks, run logs, launcher metadata, GPU samples and [reference data](references), and recomputes every cell in [results](results). It also verifies the two tables below and their relative links.
+Both checks use Python 3.9+ and run offline. The first uses the standard library to check all 49 shared [asset digests](pseudopotentials_orbitals/SHA256SUMS), read the input decks, run logs, launcher metadata, GPU samples and [reference data](references), and recompute every cell in [results](results). It also verifies the two timing tables and their relative links. The second uses NumPy to reconstruct the [literature tables](literature_reproductions/), check the paired geometries and scan the public data for identifying information.
 
 [Benchmark rows](results/benchmarks.csv) include the paths, exact differences and `tight16` results. The [run inventory](results/runs.csv) covers all 125 attempts, including failures and historical controls. [Ionic steps](results/frames.csv) and [force and stress components](results/force_stress.csv) retain the quantities used in the comparisons.
 

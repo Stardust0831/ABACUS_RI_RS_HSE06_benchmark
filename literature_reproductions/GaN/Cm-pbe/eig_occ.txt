@@ -1,0 +1,6 @@
+# Ionic_Step 8
+ Electronic state energy (eV) and occupations
+ Spin number 1
+ spin=1 k-point=1/1 Cartesian=0.0000000 0.0000000 0.0000000 (130363 plane wave)
+ 432 10.47774017091154 2.000000000000000
+ 433 11.99232849291232 0.000000000000000

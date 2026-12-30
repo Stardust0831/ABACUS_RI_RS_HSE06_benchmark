@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'references'
 OUT = ROOT / 'outputs'
 ASSETS = ROOT / 'pseudopotentials_orbitals'
+LITERATURE = ROOT / 'literature_reproductions'
 BTO = 'BTO135_Gamma'
 O2 = 'O2_triplet_nspin2'
 FE = 'bcc_Fe_6x6x6_nspin2'
@@ -38,7 +39,8 @@ def rows(path):
 
 def files_in_use():
     used = set()
-    for inp in (ROOT / 'cases').glob('*/INPUT.*'):
+    decks = list((ROOT / 'cases').glob('*/INPUT.*')) + list(LITERATURE.glob('*/*/INPUT'))
+    for inp in decks:
         settings = options(inp)
         for key, default in [('stru_file', 'STRU'), ('kpoint_file', 'KPT')]:
             geometry = inp.parent / settings.get(key, default)
@@ -67,7 +69,9 @@ def check_assets():
         require(file in used and digest not in digests, f'Unused or repeated asset {name}')
         require(hashlib.sha256(file.read_bytes()).hexdigest() == digest, name)
         digests.add(digest)
-    require(len(digests) == len({p for p in used if p.parent == ASSETS}) == 39, 'Asset coverage')
+    inventory = set(ASSETS.iterdir()) - {ASSETS / 'SHA256SUMS'}
+    require(inventory == {p for p in used if p.parent == ASSETS}
+            and len(digests) == len(inventory) == 49, 'Asset coverage')
     systems = {folder.name for folder in (ROOT/'cases').iterdir() if folder.is_dir()}
     require(len(systems) == 15, 'Case inventory')
     require({p for p in (ROOT/'cases').glob('*/[SK]*')} <= used, 'Unused structure or mesh')

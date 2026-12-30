@@ -1,0 +1,10 @@
+case_a,case_b,Ea_minus_Eb_eV,max_abs_comp_eV_A,max_norm_eV_A,rms_comp_eV_A
+B-pbe,B-pbed,-0.05492191,,,
+B-pbe,B-pbeu,0.00027866,,,
+B-outer,B-douter,-0.08822849,,,
+C-outer,C-del,-0.10986383,,,
+B-n1,B-n0,0.42923520,,,
+C-n1,C-n0,0.60160422,,,
+B-lp,B-ld16,-0.08656209,,,
+B-outer,B-lp,-0.38137301,,,
+B-douter,B-ld16,-0.37970661,0.00251908,0.00279247,0.00123203

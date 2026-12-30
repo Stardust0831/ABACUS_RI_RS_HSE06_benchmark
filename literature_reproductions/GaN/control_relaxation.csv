@@ -1,0 +1,2 @@
+method,dQ,dQ_remove_COM,E_m_m,E_z_z,E_m_z,E_z_m,rel_minus_eV,rel_zero_eV,E_z_z_source,E_m_m_source
+pbe,0.84599893,0.84391202,-98634.37115397,-98644.95130973,-98634.20325040,-98644.84713687,0.16790357,0.10417286,gan_pbe_zero_at_zero,gan_pbe_minus_at_minus

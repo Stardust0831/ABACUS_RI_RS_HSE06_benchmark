@@ -1,0 +1,11 @@
+ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ ITER   TMAG      AMAG        ETOT/eV          EDIFF/eV         DRHO     TIME/s

@@ -1,0 +1,7 @@
+ABACUS v3.11.0-beta16
+                        TOTAL ATOM NUMBER = 216
+   NLOCAL=3816  nbands=888  nspin=1  nks=1  gamma_only=false  solver=cusolver
+  E_KohnSham     -12927.7198403526    -175890.6519764458
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -175890.65198 eV
+ !FINAL_ETOT_IS -175890.6519764458 eV

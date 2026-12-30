@@ -1,0 +1,24 @@
+Ionic_Step: 1
+ DONE(2.96598    SEC) : INIT SCF
+ Ionic_Step: 2
+ DONE(86.8693    SEC) : INIT SCF
+ Ionic_Step: 3
+ DONE(116.964    SEC) : INIT SCF
+ Ionic_Step: 4
+ DONE(148.008    SEC) : INIT SCF
+ Ionic_Step: 5
+ DONE(178.402    SEC) : INIT SCF
+ Ionic_Step: 6
+ DONE(205.969    SEC) : INIT SCF
+ Ionic_Step: 7
+ DONE(233.838    SEC) : INIT SCF
+ Ionic_Step: 8
+ DONE(258.592    SEC) : INIT SCF
+ Ionic_Step: 9
+ DONE(283.488    SEC) : INIT SCF
+ Ionic_Step: 10
+ DONE(309.821    SEC) : INIT SCF
+ Ionic_Step: 11
+ DONE(335.873    SEC) : INIT SCF
+ Ionic_Step: 12
+ DONE(363.043    SEC) : INIT SCF

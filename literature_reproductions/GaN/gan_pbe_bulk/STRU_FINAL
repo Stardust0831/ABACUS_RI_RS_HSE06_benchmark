@@ -1,0 +1,36 @@
+# ABACUS version: v3.11.0-beta16
+# Ionic_Step 6 (FINAL), Energy: -4115.22919784 eV
+# Stress (kbar): 0.002205 -0.000008 -0.000000
+# Stress (kbar): -0.000008 0.002113 -0.000000
+# Stress (kbar): -0.000000 -0.000000 0.371715
+# NOTE: stress and forces computed for this geometry
+ATOMIC_SPECIES
+Ga  69.7230 Ga_ONCV_PBE-1.0.upf upf201
+N  14.0070 N_ONCV_PBE-1.0.upf upf201
+
+NUMERICAL_ORBITAL
+Ga_gga_7au_100Ry_2s2p2d1f.orb
+N_gga_7au_100Ry_2s2p1d.orb
+
+LATTICE_CONSTANT
+1.8897268778 # in Bohr (= 1 Angstrom); lattice vectors below are in Angstrom
+
+LATTICE_VECTORS # in Angstrom
+3.2349989369807339 0.0000000001005914 0.0000000000002544
+-1.6174994684032524 2.8015912615538734 -0.0000000000000596
+0.0000000000004138 0.0000000000001269 5.2631373607438707
+
+ATOMIC_POSITIONS
+Cartesian_angstrom # positions in Angstrom, forces in eV/Angstrom
+
+Ga #label
+0.0000 #magnetism (default, overridden by per-atom mag below)
+2 #number of atoms
+0.0000000001 1.8677275076 0.0000015814 m 1 1 1 f -0.000000 0.000000 0.002808
+1.6174994685 0.9338637540 2.6315702617 m 1 1 1 f 0.000000 -0.000000 0.002808
+
+N #label
+0.0000 #magnetism (default, overridden by per-atom mag below)
+2 #number of atoms
+0.0000000001 1.8677275076 1.9842012036 m 1 1 1 f -0.000000 0.000000 -0.002808
+1.6174994685 0.9338637540 4.6157698840 m 1 1 1 f 0.000000 -0.000000 -0.002808

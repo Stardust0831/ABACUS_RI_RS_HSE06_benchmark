@@ -1,0 +1,122 @@
+Ionic_Step: 1
+ DONE(252.128    SEC) : INIT SCF
+ Ionic_Step: 2
+ DONE(594.858    SEC) : INIT SCF
+ Ionic_Step: 3
+ DONE(779.61     SEC) : INIT SCF
+ Ionic_Step: 4
+ DONE(912.588    SEC) : INIT SCF
+ Ionic_Step: 5
+ DONE(1953.11    SEC) : INIT SCF
+ Ionic_Step: 6
+ DONE(2256.32    SEC) : INIT SCF
+ Ionic_Step: 7
+ DONE(2421.85    SEC) : INIT SCF
+ Ionic_Step: 8
+ DONE(2604.26    SEC) : INIT SCF
+ Ionic_Step: 9
+ DONE(2808.47    SEC) : INIT SCF
+ Ionic_Step: 10
+ DONE(2900.86    SEC) : INIT SCF
+ Ionic_Step: 11
+ DONE(3041.47    SEC) : INIT SCF
+ Ionic_Step: 12
+ DONE(3220.82    SEC) : INIT SCF
+ Ionic_Step: 13
+ DONE(3317.49    SEC) : INIT SCF
+ Ionic_Step: 14
+ DONE(3426.49    SEC) : INIT SCF
+ Ionic_Step: 15
+ DONE(3530.82    SEC) : INIT SCF
+ Ionic_Step: 16
+ DONE(3640.74    SEC) : INIT SCF
+ Ionic_Step: 17
+ DONE(3726.75    SEC) : INIT SCF
+ Ionic_Step: 18
+ DONE(3849.48    SEC) : INIT SCF
+ Ionic_Step: 19
+ DONE(3952.52    SEC) : INIT SCF
+ Ionic_Step: 20
+ DONE(4351.18    SEC) : INIT SCF
+ Ionic_Step: 21
+ DONE(4456.2     SEC) : INIT SCF
+ Ionic_Step: 22
+ DONE(4549.24    SEC) : INIT SCF
+ Ionic_Step: 23
+ DONE(4634.67    SEC) : INIT SCF
+ Ionic_Step: 24
+ DONE(4743.57    SEC) : INIT SCF
+ Ionic_Step: 25
+ DONE(4867.81    SEC) : INIT SCF
+ Ionic_Step: 26
+ DONE(4979.38    SEC) : INIT SCF
+ Ionic_Step: 27
+ DONE(5055.36    SEC) : INIT SCF
+ Ionic_Step: 28
+ DONE(5124.53    SEC) : INIT SCF
+ Ionic_Step: 29
+ DONE(5209.89    SEC) : INIT SCF
+ Ionic_Step: 30
+ DONE(5275.35    SEC) : INIT SCF
+ Ionic_Step: 31
+ DONE(5348.4     SEC) : INIT SCF
+ Ionic_Step: 32
+ DONE(5432.41    SEC) : INIT SCF
+ Ionic_Step: 33
+ DONE(5505.83    SEC) : INIT SCF
+ Ionic_Step: 34
+ DONE(5574.98    SEC) : INIT SCF
+ Ionic_Step: 35
+ DONE(5644.34    SEC) : INIT SCF
+ Ionic_Step: 36
+ DONE(5712.27    SEC) : INIT SCF
+ Ionic_Step: 37
+ DONE(5778.33    SEC) : INIT SCF
+ Ionic_Step: 38
+ DONE(5844.89    SEC) : INIT SCF
+ Ionic_Step: 39
+ DONE(5918.89    SEC) : INIT SCF
+ Ionic_Step: 40
+ DONE(5989.19    SEC) : INIT SCF
+ Ionic_Step: 41
+ DONE(6064.37    SEC) : INIT SCF
+ Ionic_Step: 42
+ DONE(6139.64    SEC) : INIT SCF
+ Ionic_Step: 43
+ DONE(6209.97    SEC) : INIT SCF
+ Ionic_Step: 44
+ DONE(6278.77    SEC) : INIT SCF
+ Ionic_Step: 45
+ DONE(6347.35    SEC) : INIT SCF
+ Ionic_Step: 46
+ DONE(6419.35    SEC) : INIT SCF
+ Ionic_Step: 47
+ DONE(6495.22    SEC) : INIT SCF
+ Ionic_Step: 48
+ DONE(6568.62    SEC) : INIT SCF
+ Ionic_Step: 49
+ DONE(6640.71    SEC) : INIT SCF
+ Ionic_Step: 50
+ DONE(6712.36    SEC) : INIT SCF
+ Ionic_Step: 51
+ DONE(6786.92    SEC) : INIT SCF
+ Ionic_Step: 52
+ DONE(6856.41    SEC) : INIT SCF
+ Ionic_Step: 53
+ DONE(6919.89    SEC) : INIT SCF
+ Ionic_Step: 54
+ DONE(6993.24    SEC) : INIT SCF
+ Ionic_Step: 55
+ DONE(7071.64    SEC) : INIT SCF
+ Ionic_Step: 56
+ DONE(7134.49    SEC) : INIT SCF
+ Ionic_Step: 57
+ DONE(7197.9     SEC) : INIT SCF
+ Ionic_Step: 58
+ DONE(7262.96    SEC) : INIT SCF
+ Ionic_Step: 59
+ DONE(7325.37    SEC) : INIT SCF
+ Ionic_Step: 60
+ DONE(7392.72    SEC) : INIT SCF
+ Ionic_Step: 61
+ DONE(7460.85    SEC) : INIT SCF

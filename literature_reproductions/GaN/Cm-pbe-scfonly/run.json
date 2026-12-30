@@ -1,0 +1,15 @@
+{
+  "reserved_gpus": 16,
+  "host_GiB": 240,
+  "state": "COMPLETED",
+  "wall_s": 34.49415419623256,
+  "ranks": 4,
+  "threads": 1,
+  "gpu_peaks_MiB": [
+    540,
+    520,
+    520,
+    520
+  ],
+  "exit_code": 0
+}

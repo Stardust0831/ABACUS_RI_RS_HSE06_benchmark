@@ -1,0 +1,20 @@
+Ionic_Step: 1
+ DONE(3.53876    SEC) : INIT SCF
+ Ionic_Step: 2
+ DONE(37.7477    SEC) : INIT SCF
+ Ionic_Step: 3
+ DONE(54.5559    SEC) : INIT SCF
+ Ionic_Step: 4
+ DONE(75.722     SEC) : INIT SCF
+ Ionic_Step: 5
+ DONE(95.3633    SEC) : INIT SCF
+ Ionic_Step: 6
+ DONE(109.227    SEC) : INIT SCF
+ Ionic_Step: 7
+ DONE(121.456    SEC) : INIT SCF
+ Ionic_Step: 8
+ DONE(141.089    SEC) : INIT SCF
+ Ionic_Step: 9
+ DONE(152.993    SEC) : INIT SCF
+ Ionic_Step: 10
+ DONE(173.872    SEC) : INIT SCF
