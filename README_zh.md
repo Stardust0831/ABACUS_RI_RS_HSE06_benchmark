@@ -29,7 +29,9 @@
 
 15 体系基准集对比了提交 [`d6beba26b`](https://github.com/deepmodeling/abacus-develop/commit/d6beba26be8fb0590ee21a681e7dedab98096582) 的 RI-RS 与原生 GPU LibRI。完整逐行数据与路径索引见 [benchmarks.csv](results/benchmarks.csv)，全部 125 次运行记录（含失败尝试与历史对照）见 [runs.csv](results/runs.csv)，离子步与力/应力逐分量数据分别存放在 [frames.csv](results/frames.csv) 与 [force_stress.csv](results/force_stress.csv)。
 
-- **常规三维周期晶体**：在 SiC、Si8、AlP、AlAs、BTO-5 与 ZnO 六个体系上，实测 LibRI/RI-RS 单次独立运行比值为总耗时 `3.0–6.1×`、力与应力计算耗时 `4.1–18.2×`、单卡峰值显存 `3.3–6.3×`（各算例在独立资源分配下运行）。
+![12 个共测 LCAO HSE06 体系总耗时与单卡峰值显存实测图](figures/gpu_time_memory_overview.svg)
+
+- **12 个共测体系耗时与显存总览**：上图汇总了默认 GPU LibRI 与 `normal16` GPU RI-RS 在三维晶体、二维体系、小分子与磁性体系上的单次归档总耗时与单卡峰值显存实测值（均在独立资源分配下运行）。
 - **无 RI 直接四中心交换精度对照**：在 SiC、AlP、AlAs、H₂O 与 Ag-32 上，RI-RS 与直接四中心交换的绝对能量差为 **0.04–0.26 meV/atom**。在 Si8 上，从 `normal` 切换至 `tight` 可将最大力误差从 `8.49` 降至 `3.23 meV/Å`（能量差由 `2.18` 变为 `2.64 meV/atom`）。
 - **大超胞与真空层扩展性**：135 原子 `BTO-135` 算力任务在 8 张 V100 上耗时 **583.71 s**，单卡峰值显存 **2,964 MiB**，405 个力分量相对裸交换参考 RMS 为 **1.551 meV/Å**。将 104 原子 `MgO(96)+Ag(8)` 表面模型的胞高从 `32.00` 扩至 `55.12 bohr` 后，细网格点数（**1,509,584**）与峰值显存（**1,786 MiB/GPU**）保持严格不变。
 

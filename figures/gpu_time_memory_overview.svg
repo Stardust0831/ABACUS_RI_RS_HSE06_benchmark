@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+<rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+  .axis { font-size: 11px; fill: #475569; }
+  .tick { font-size: 10px; fill: #64748b; }
+  .sys { font-size: 11.5px; fill: #1e293b; font-weight: 500; }
+  .val-l { font-size: 9.8px; fill: #475569; }
+  .val-r { font-size: 9.8px; fill: #1d4ed8; font-weight: 600; }
+  .legend { font-size: 11.5px; fill: #334155; }
+  .foot { font-size: 10px; fill: #64748b; }
+</style>
+<rect x="318" y="16" width="13" height="10" rx="2" fill="#94a3b8"/>
+<text x="336" y="25" class="legend">LibRI (default GPU)</text>
+<rect x="492" y="16" width="13" height="10" rx="2" fill="#2563eb"/>
+<text x="510" y="25" class="legend">RI-RS (normal16 GPU)</text>
+<text x="312.5" y="54" text-anchor="middle" class="title">Total Runtime (s)</text>
+<text x="737.5" y="54" text-anchor="middle" class="title">Peak GPU Memory (MiB / GPU)</text>
+<line x1="140.0" y1="70" x2="140.0" y2="416.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="140.0" y="431.0" text-anchor="middle" class="tick">0</text>
+<line x1="226.2" y1="70" x2="226.2" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="226.2" y="431.0" text-anchor="middle" class="tick">100</text>
+<line x1="312.5" y1="70" x2="312.5" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="312.5" y="431.0" text-anchor="middle" class="tick">200</text>
+<line x1="398.8" y1="70" x2="398.8" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="398.8" y="431.0" text-anchor="middle" class="tick">300</text>
+<line x1="485.0" y1="70" x2="485.0" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="485.0" y="431.0" text-anchor="middle" class="tick">400</text>
+<line x1="565.0" y1="70" x2="565.0" y2="416.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="565.0" y="431.0" text-anchor="middle" class="tick">0</text>
+<line x1="651.2" y1="70" x2="651.2" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="651.2" y="431.0" text-anchor="middle" class="tick">2,000</text>
+<line x1="737.5" y1="70" x2="737.5" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="737.5" y="431.0" text-anchor="middle" class="tick">4,000</text>
+<line x1="823.8" y1="70" x2="823.8" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="823.8" y="431.0" text-anchor="middle" class="tick">6,000</text>
+<line x1="910.0" y1="70" x2="910.0" y2="416.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="910.0" y="431.0" text-anchor="middle" class="tick">8,000</text>
+<text x="128" y="92.2" text-anchor="end" class="sys">AlP (4×4×4)</text>
+<rect x="140" y="76.8" width="300.4" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="89.2" width="50.8" height="10.5" rx="2" fill="#2563eb"/>
+<text x="445.4" y="85.8" class="val-l">348.3</text>
+<text x="195.8" y="98.2" class="val-r">59.0</text>
+<rect x="565" y="76.8" width="295.7" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="89.2" width="47.3" height="10.5" rx="2" fill="#2563eb"/>
+<text x="865.7" y="85.8" class="val-l">6,856</text>
+<text x="617.3" y="98.2" class="val-r">1,096</text>
+<rect x="16" y="102.5" width="928" height="28.5" fill="#f8fafc"/>
+<text x="128" y="120.8" text-anchor="end" class="sys">AlAs (4×4×4)</text>
+<rect x="140" y="105.2" width="250.7" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="117.8" width="41.1" height="10.5" rx="2" fill="#2563eb"/>
+<text x="395.7" y="114.2" class="val-l">290.7</text>
+<text x="186.1" y="126.8" class="val-r">47.7</text>
+<rect x="565" y="105.2" width="287.4" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="117.8" width="45.7" height="10.5" rx="2" fill="#2563eb"/>
+<text x="857.4" y="114.2" class="val-l">6,664</text>
+<text x="615.7" y="126.8" class="val-r">1,060</text>
+<text x="128" y="149.2" text-anchor="end" class="sys">bcc-Fe (6×6×6)</text>
+<rect x="140" y="133.8" width="260.9" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="146.2" width="168.7" height="10.5" rx="2" fill="#2563eb"/>
+<text x="405.9" y="142.8" class="val-l">302.4</text>
+<text x="313.7" y="155.2" class="val-r">195.6</text>
+<rect x="565" y="133.8" width="259.4" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="146.2" width="62.4" height="10.5" rx="2" fill="#2563eb"/>
+<text x="829.4" y="142.8" class="val-l">6,016</text>
+<text x="632.4" y="155.2" class="val-r">1,446</text>
+<rect x="16" y="159.5" width="928" height="28.5" fill="#f8fafc"/>
+<text x="128" y="177.8" text-anchor="end" class="sys">H2O (Γ)</text>
+<rect x="140" y="162.2" width="225.8" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="174.8" width="118.1" height="10.5" rx="2" fill="#2563eb"/>
+<text x="370.8" y="171.2" class="val-l">261.8</text>
+<text x="263.1" y="183.8" class="val-r">136.9</text>
+<rect x="565" y="162.2" width="23.4" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="174.8" width="23.8" height="10.5" rx="2" fill="#2563eb"/>
+<text x="593.4" y="171.2" class="val-l">542</text>
+<text x="593.8" y="183.8" class="val-r">552</text>
+<text x="128" y="206.2" text-anchor="end" class="sys">Si8 (8×8×8)</text>
+<rect x="140" y="190.8" width="193.5" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="203.2" width="55.3" height="10.5" rx="2" fill="#2563eb"/>
+<text x="338.5" y="199.8" class="val-l">224.3</text>
+<text x="200.3" y="212.2" class="val-r">64.1</text>
+<rect x="565" y="190.8" width="115.8" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="203.2" width="34.6" height="10.5" rx="2" fill="#2563eb"/>
+<text x="685.8" y="199.8" class="val-l">2,686</text>
+<text x="604.6" y="212.2" class="val-r">802</text>
+<rect x="16" y="216.5" width="928" height="28.5" fill="#f8fafc"/>
+<text x="128" y="234.8" text-anchor="end" class="sys">BTO-5 (3×3×3)</text>
+<rect x="140" y="219.2" width="181.1" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="231.8" width="60.2" height="10.5" rx="2" fill="#2563eb"/>
+<text x="326.1" y="228.2" class="val-l">210.0</text>
+<text x="205.2" y="240.8" class="val-r">69.8</text>
+<rect x="565" y="219.2" width="269.0" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="231.8" width="66.2" height="10.5" rx="2" fill="#2563eb"/>
+<text x="839.0" y="228.2" class="val-l">6,238</text>
+<text x="636.2" y="240.8" class="val-r">1,534</text>
+<text x="128" y="263.2" text-anchor="end" class="sys">Graphene (12×12)</text>
+<rect x="140" y="247.8" width="163.8" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="260.2" width="63.1" height="10.5" rx="2" fill="#2563eb"/>
+<text x="308.8" y="256.8" class="val-l">190.0</text>
+<text x="208.1" y="269.2" class="val-r">73.1</text>
+<rect x="565" y="247.8" width="85.5" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="260.2" width="38.6" height="10.5" rx="2" fill="#2563eb"/>
+<text x="655.5" y="256.8" class="val-l">1,982</text>
+<text x="608.6" y="269.2" class="val-r">896</text>
+<rect x="16" y="273.5" width="928" height="28.5" fill="#f8fafc"/>
+<text x="128" y="291.8" text-anchor="end" class="sys">ZnO (4×4×3)</text>
+<rect x="140" y="276.2" width="137.8" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="288.8" width="32.5" height="10.5" rx="2" fill="#2563eb"/>
+<text x="282.8" y="285.2" class="val-l">159.7</text>
+<text x="177.5" y="297.8" class="val-r">37.7</text>
+<rect x="565" y="276.2" width="268.1" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="288.8" width="49.9" height="10.5" rx="2" fill="#2563eb"/>
+<text x="838.1" y="285.2" class="val-l">6,216</text>
+<text x="619.9" y="297.8" class="val-r">1,158</text>
+<text x="128" y="320.2" text-anchor="end" class="sys">SiC (4×4×4)</text>
+<rect x="140" y="304.8" width="114.8" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="317.2" width="31.3" height="10.5" rx="2" fill="#2563eb"/>
+<text x="259.8" y="313.8" class="val-l">133.1</text>
+<text x="176.3" y="326.2" class="val-r">36.3</text>
+<rect x="565" y="304.8" width="255.3" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="317.2" width="40.5" height="10.5" rx="2" fill="#2563eb"/>
+<text x="825.3" y="313.8" class="val-l">5,920</text>
+<text x="610.5" y="326.2" class="val-r">940</text>
+<rect x="16" y="330.5" width="928" height="28.5" fill="#f8fafc"/>
+<text x="128" y="348.8" text-anchor="end" class="sys">O2 (Γ, nspin=2)</text>
+<rect x="140" y="333.2" width="85.4" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="345.8" width="85.7" height="10.5" rx="2" fill="#2563eb"/>
+<text x="230.4" y="342.2" class="val-l">99.0</text>
+<text x="230.7" y="354.8" class="val-r">99.3</text>
+<rect x="565" y="333.2" width="22.0" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="345.8" width="23.4" height="10.5" rx="2" fill="#2563eb"/>
+<text x="592.0" y="342.2" class="val-l">510</text>
+<text x="593.4" y="354.8" class="val-r">542</text>
+<text x="128" y="377.2" text-anchor="end" class="sys">h-BN (6×6×1)</text>
+<rect x="140" y="361.8" width="59.7" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="374.2" width="30.1" height="10.5" rx="2" fill="#2563eb"/>
+<text x="204.7" y="370.8" class="val-l">69.2</text>
+<text x="175.1" y="383.2" class="val-r">34.9</text>
+<rect x="565" y="361.8" width="73.7" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="374.2" width="37.0" height="10.5" rx="2" fill="#2563eb"/>
+<text x="643.7" y="370.8" class="val-l">1,708</text>
+<text x="607.0" y="383.2" class="val-r">858</text>
+<rect x="16" y="387.5" width="928" height="28.5" fill="#f8fafc"/>
+<text x="128" y="405.8" text-anchor="end" class="sys">MoS2 (3×3×1)</text>
+<rect x="140" y="390.2" width="36.6" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="140" y="402.8" width="20.8" height="10.5" rx="2" fill="#2563eb"/>
+<text x="181.6" y="399.2" class="val-l">42.4</text>
+<text x="165.8" y="411.8" class="val-r">24.1</text>
+<rect x="565" y="390.2" width="33.5" height="10.5" rx="2" fill="#94a3b8"/>
+<rect x="565" y="402.8" width="41.9" height="10.5" rx="2" fill="#2563eb"/>
+<text x="603.5" y="399.2" class="val-l">776</text>
+<text x="611.9" y="411.8" class="val-r">972</text>
+<line x1="140" y1="416.0" x2="485" y2="416.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="565" y1="416.0" x2="910" y2="416.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="312.5" y="450.0" text-anchor="middle" class="axis">ABACUS TIME STATISTICS total (s)</text>
+<text x="737.5" y="450.0" text-anchor="middle" class="axis">Sampled peak memory per GPU (MiB)</text>
+<text x="480.0" y="468" text-anchor="middle" class="foot">12 common LCAO HSE06 cases on Open-SAI 16 GiB V100 GPUs (1–4 GPUs/case; archived single-run measurements in ABACUS_RI_RS_HSE06_benchmark).</text>
+</svg>

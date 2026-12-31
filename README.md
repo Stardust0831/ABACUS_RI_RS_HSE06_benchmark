@@ -26,7 +26,9 @@ Full citations, sampling details, residual forces, and resource measurements are
 
 The 15-system series compares RI-RS at [`d6beba26b`](https://github.com/deepmodeling/abacus-develop/commit/d6beba26be8fb0590ee21a681e7dedab98096582) with GPU LibRI. Each system links to its input files and each method to its measured output.
 
-- For SiC, Si8, AlP, AlAs, BTO-5 and ZnO, the LibRI/RI-RS ratios were 3.0–6.1 for total time, 4.1–18.2 for force and stress time, and 3.3–6.3 for sampled peak GPU memory. The ratios describe individual runs in separate allocations.
+![Total runtime and peak GPU memory across 12 common LCAO HSE06 systems](figures/gpu_time_memory_overview.svg)
+
+- Across the 12 common GPU systems (`SiC`, `Si8`, `AlP`, `AlAs`, `BTO-5`, `ZnO`, `bcc-Fe`, `Graphene`, `h-BN`, `MoS₂`, `H₂O`, `O₂`), the figure above summarizes the archived total runtimes and sampled per-GPU peak memory for default GPU LibRI and `normal16` GPU RI-RS.
 - For SiC, AlP, AlAs, H₂O and Ag-32, absolute RI-RS energy differences from direct four-centre exchange were **0.04–0.26 meV/atom**. On Si8, moving from normal to tight reduced the maximum force error from 8.49 to 3.23 meV/Å and increased the energy difference from 2.18 to 2.64 meV/atom.
 - BTO-135 completed a force calculation in **583.71 s** at **2,964 MiB/GPU**. Extending the 104-atom slab from 32.00 to 55.12 bohr left its fine grid and sampled peak unchanged at **1,509,584 points** and **1,786 MiB/GPU**.
 
