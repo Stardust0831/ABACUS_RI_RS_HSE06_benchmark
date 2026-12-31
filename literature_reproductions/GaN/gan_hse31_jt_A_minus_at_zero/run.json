@@ -1,0 +1,33 @@
+{
+  "revision": "60f42c7550ee6189edb8594a724669c902c6a572",
+  "node": "node-J06",
+  "allocation": "alloc-J07",
+  "reserved_gpus": 8,
+  "host_GiB": 120,
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "allocation_s": 195,
+  "wall_s": 190.23145008087158,
+  "ranks": 8,
+  "threads": 1,
+  "gpu_peaks_MiB": [
+    2002,
+    2002,
+    2002,
+    2004,
+    2002,
+    1998,
+    2004,
+    2002
+  ],
+  "peak_sweep_MiB": [
+    2002,
+    2002,
+    2002,
+    2004,
+    2002,
+    1998,
+    2004,
+    2002
+  ]
+}

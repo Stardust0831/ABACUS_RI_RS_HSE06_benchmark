@@ -13,6 +13,11 @@ IMAGES = np.array(list(product((-1, 0, 1), repeat=3)))
 BOHR = 0.529177210903
 
 
+def minimum_images(delta, cell):
+    images = ((delta - np.rint(delta))[:, None, :] + IMAGES) @ cell
+    return images[np.arange(len(delta)), np.linalg.norm(images, axis=2).argmin(axis=1)]
+
+
 class Structure(NamedTuple):
     cell: np.ndarray
     species: list
@@ -31,9 +36,10 @@ class Structure(NamedTuple):
     def displacements(self, other):
         require(self.species == other.species and np.array_equal(self.mass, other.mass) and
                 np.allclose(self.cell, other.cell, rtol=0, atol=1e-5), 'Different cells or atom order')
-        delta = self.frac - other.frac
-        images = ((delta - np.rint(delta))[:, None, :] + IMAGES) @ self.cell
-        vectors = images[np.arange(len(delta)), np.linalg.norm(images, axis=2).argmin(axis=1)]
+        # Restarted cells can differ in the last printed digits. Subtract in
+        # Cartesian space and take periodic images in the reference cell.
+        delta = self.frac @ self.cell - other.frac @ other.cell
+        vectors = minimum_images(delta @ np.linalg.inv(other.cell), other.cell)
         shift = np.average(vectors, axis=0, weights=self.mass)
         return vectors, shift
 
@@ -87,7 +93,7 @@ def moments(path, geom, step):
     return np.array(data)
 
 
-def spectrum(path, step, nelec, spin, *, locate_edges=False):
+def spectrum(path, step, nelec, spin, *, locate_edges=False, expected_nk=None):
     text = path.read_text()
     require(int(re.search(r'Ionic_Step (\d+)', text)[1]) == step, path)
     bands = {}
@@ -95,6 +101,7 @@ def spectrum(path, step, nelec, spin, *, locate_edges=False):
         header = re.match(r'\s*spin=(\d+) k-point=(\d+)/(\d+)', line)
         if header:
             s, k, nk = map(int, header.groups())
+            require((s, k) not in bands and (expected_nk is None or nk == expected_nk), path)
             bands[s, k] = []
         elif re.match(r'\s*\d+\s', line):
             index, energy, occupation = line.split()[:3]
@@ -114,8 +121,10 @@ def spectrum(path, step, nelec, spin, *, locate_edges=False):
             result.update(n_irred_k=nk, VBM_k=max(bands, key=lambda k: bands[k][0][0])[1],
                           CBM_k=min(bands, key=lambda k: bands[k][1][0])[1])
     elif nelec % 2:
-        result.update(extra_up_eV=vb[0], extra_up_occ=bands[1, 1][0][1],
-                      empty_up_eV=cb[0], empty_down_eV=cb[1])
+        # These spin-resolved levels refer to the first k point of each spin.
+        extra, empty = bands[1, 1]
+        result.update(extra_up_eV=extra[0], extra_up_occ=extra[1],
+                      empty_up_eV=empty[0], empty_down_eV=bands[2, 1][1][0])
     return result
 
 
@@ -232,8 +241,10 @@ class Run:
         if mode == 'cell-relax':
             a, b, c = np.linalg.norm(self.geom.cell, axis=1)
             self.row.update(a_A=a, b_A=b, c_A=c, stress_kbar=float(re.findall(r'Largest stress is (\S+)', log)[-1]))
+        nks = int(re.search(r'\bnks=(\d+)', log)[1]) if tuned else None
         self.row.update(spectrum(path/'eig_occ.txt', count or 1, nelec, spin,
-                                 locate_edges=tuned and mode == 'cell-relax'))
+                                 locate_edges=tuned and mode == 'cell-relax',
+                                 expected_nk=nks // spin if tuned else None))
         if spin == 2:
             self.mag = moments(path/'mulliken.txt', self.geom, count or 1)
             self.row['sum_muB'] = self.mag[:, 0].sum()
@@ -244,12 +255,15 @@ class Run:
 
 
 def four_points(method, minus, neutral, mm, mz, zm, zz):
-    for point, geom, charge in [(mm, minus, minus), (mz, neutral, minus),
-                                (zm, minus, neutral), (zz, neutral, neutral)]:
+    points = [(mm, minus, minus), (mz, neutral, minus), (zz, neutral, neutral)]
+    if zm is not None:
+        points.append((zm, minus, neutral))
+    for point, geom, charge in points:
         point.same_geometry(geom)
         require(all(point.row[k] == charge.row[k] for k in ('method', 'nelec', 'nspin')), point.path)
     require(minus.row['nelec'] == neutral.row['nelec']+1, neutral.path)
     raw, corrected = neutral.geom.displacement(minus.geom)
     return dict(method=method, dQ=raw, dQ_remove_COM=corrected, E_m_m=mm.energy, E_z_z=zz.energy,
-                E_m_z=mz.energy, E_z_m=zm.energy, rel_minus_eV=mz.energy-mm.energy,
-                rel_zero_eV=zm.energy-zz.energy, E_z_z_source=zz.path.name, E_m_m_source=mm.path.name)
+                E_m_z=mz.energy, E_z_m=zm.energy if zm else None, rel_minus_eV=mz.energy-mm.energy,
+                rel_zero_eV=zm.energy-zz.energy if zm else None,
+                E_z_z_source=zz.path.name, E_m_m_source=mm.path.name)

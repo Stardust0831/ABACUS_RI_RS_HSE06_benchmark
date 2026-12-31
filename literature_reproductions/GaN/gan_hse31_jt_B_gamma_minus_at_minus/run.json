@@ -1,0 +1,33 @@
+{
+  "revision": "60f42c7550ee6189edb8594a724669c902c6a572",
+  "node": "node-J17",
+  "allocation": "alloc-J24",
+  "reserved_gpus": 8,
+  "host_GiB": 120,
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "allocation_s": 132,
+  "wall_s": 117.67021775245667,
+  "ranks": 8,
+  "threads": 1,
+  "gpu_peaks_MiB": [
+    1102,
+    1128,
+    1102,
+    1102,
+    1102,
+    1102,
+    1102,
+    1102
+  ],
+  "peak_sweep_MiB": [
+    1102,
+    1104,
+    1102,
+    1102,
+    1102,
+    1102,
+    1102,
+    1102
+  ]
+}

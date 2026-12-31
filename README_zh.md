@@ -14,7 +14,7 @@
 | --- | --- |
 | [金红石 TiO₂ 电子小极化子](literature_reproductions/TiO2/polaron.csv) | RI-RS HSE06 下多余电子自发定域于单颗 Ti 位点，72 原子与 216 原子超胞自陷能分别为 **−0.088 eV** 与 **−0.110 eV**（PBE 下完全离域，自陷能 `+0.0003 eV`）。取样构型末步最大力分量分别为 `0.029` 与 `0.046 eV/Å`。 |
 | [β-Ga₂O₃ 120 原子 Mg<sub>Ga</sub> 受主](literature_reproductions/Ga2O3/hse32_relaxation.csv) | RI-RS 捕捉到空穴定域于近邻氧 O39，负电支弛豫能在标准 25% [HSE06](literature_reproductions/Ga2O3/relaxation.csv) 下为 **1.051 eV**（`0.618 μB`），在调参 32% [HSE](literature_reproductions/Ga2O3/hse32_relaxation.csv) 下进一步升至 **1.091 eV**（`0.782 μB`，距文献值 `1.10 eV` 仅 **−0.85%**），较 PBE（`0.065 eV`）与 SCAN（`0.119 eV`）高出一个数量级。 |
-| [GaN 96 原子 C<sub>N</sub> 深缺陷](literature_reproductions/GaN/hse31_relaxation.csv) | Γ 单点 96 原子超胞下，负电支弛豫能由 PBE（`0.184 eV`）与 SCAN（`0.237 eV`）升至标准 25% [HSE06](literature_reproductions/GaN/relaxation.csv) 的 **0.357 eV** 与调参 31% [HSE](literature_reproductions/GaN/hse31_relaxation.csv) 的 **0.385 eV**；SCAN 较两支 HSE 分别低估 **33.8%** 与 **38.6%**（文献报道低估 `34.8%`，文献调参 HSE 为 `0.46 eV`）。 |
+| [GaN 96 / 72 原子 C<sub>N</sub> 深缺陷](literature_reproductions/GaN/hse31_jt_relaxation.csv) | 96 原子 Γ 单点下负电支弛豫能由 PBE（`0.184 eV`）与 SCAN（`0.237 eV`）升至 25% [HSE06](literature_reproductions/GaN/relaxation.csv) 的 **0.357 eV** 与 31% [HSE](literature_reproductions/GaN/hse31_relaxation.csv) 的 **0.385 eV**（两长两短；SCAN 低估 `33.8%` / `38.6%`）。切至 Γ 中心 `2×2×2` 网格后，无论单长键还是双长键初猜均收敛至基面一长三短基态：**0.513 eV**（96 原子）与 **0.488 eV**（72 原子六方超胞；单 Γ 为 **0.414 eV**，文献调参 HSE 为 `0.46 eV`）。 |
 | [BaBiO₃ 氧八面体呼吸畸变](literature_reproductions/BaBiO3/babio3.csv) | PBE 显著抑制呼吸畸变（`b = 0.0233 Å`）且呈金属性，RI-RS HSE06 恢复呼吸畸变至 **0.0798 Å** 并打开 **0.409 eV** 间接带隙。 |
 | [VO₂ 金属-绝缘体相变](literature_reproductions/VO2/vo2.csv) | 金红石 R 相保持金属性，实验型 M1 构型下 RI-RS HSE06 打开 **1.143 eV** 绝缘带隙（PBE 为 `0 eV`）。放开内坐标优化后，V–V 二聚化与带隙进一步增强。 |
 
@@ -23,7 +23,7 @@
 - **BaBiO₃ 各自独立结构优化**：两者呼吸畸变振幅 `b` 仅差 **0.00010 Å**，间接带隙仅差 **2.92 meV**。
 - **VO₂ 闭壳层 M1 相对 R 相能量**：两者仅差 **0.28 meV/VO₂**。
 
-详细文献出处、采样设置、互补交换权重核验探针、残余力与资源记录请见 [文献复现中文详述](literature_reproductions/README_zh.md)（英文版见 [literature_reproductions/README.md](literature_reproductions/README.md)）。需说明的是，两套受主超胞均采用 Γ 单点与 SG15 数值原子轨道（参考 PAW 文献采用 `(¼, ¼, ¼)` 特殊 k 点并检查 Γ 中心 `2×2×2`），且本次调参分支未额外运行 LibRI 对照。
+详细文献出处、采样设置、互补交换权重核验探针、残余力与资源记录请见 [文献复现中文详述](literature_reproductions/README_zh.md)（英文版见 [literature_reproductions/README.md](literature_reproductions/README.md)）。标准受主系列与调参 β-Ga₂O₃ 采用 Γ 单点与 SG15 数值原子轨道，新增的 31% GaN Jahn–Teller 分支进一步扩展至与参考 PAW 复核口径一致的 Γ 中心 `2×2×2` 网格及 72 原子六方超胞；所有调参分支均未额外运行 LibRI 对照。
 
 ## 15 体系 GPU 基准总览
 
@@ -45,7 +45,7 @@ python3 scripts/verify_literature.py
 ```
 
 - `verify_logs.py` 仅使用标准库，逐一校验全部 49 个共享赝势与轨道的 [SHA-256 摘要](pseudopotentials_orbitals/SHA256SUMS)，重读全部输入、日志、启动元数据、显存采样与 [参考数据](references)，重新核算 [results](results) 中的每个单元格以及英文主文档中的两张基准表。
-- `verify_literature.py` 基于原始输入与脱敏日志摘要重建 [literature_reproductions](literature_reproductions/) 下的全部 29 张文献统计表（含 32%/31% 调参 HSE 分支与交换权重探针表），校验配对几何关系，并对全仓公开文件执行隐私信息零命中扫描。
+- `verify_literature.py` 基于原始输入与脱敏日志摘要重建 [literature_reproductions](literature_reproductions/) 下的全部 37 张文献统计表（含 32%/31% 调参 HSE 分支、GaN `2×2×2` Jahn–Teller 扩展系列与交换权重探针表），校验配对几何关系，并对全仓公开文件执行隐私信息零命中扫描。
 
 ## GPU 耗时与精度明细（15 体系基准）
 

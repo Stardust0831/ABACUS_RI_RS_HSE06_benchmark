@@ -158,6 +158,12 @@ def check_geometry(runs, baseline, oxide):
         require(abs(shifts).max() < 1e-8 and neutral.energy < basal.energy, basal.path)
 
 
+def gan_host(bulk):
+    # Match Ga-N vectors on the same N sublattice as the substitutional C.
+    n = max((i for i, s in enumerate(bulk.species) if s == 'N'), key=lambda i: bulk.frac[i, 2])
+    return bulk.neighbours(n, 'Ga', 4)
+
+
 def bonds(branch, bulk, minus, neutral, mag, oxide):
     symbol, count = ('O', 6) if oxide else ('Ga', 4)
     before, after = [{i: (d, v) for d, i, v in geom.neighbours(-1, symbol, count)}
@@ -165,9 +171,7 @@ def bonds(branch, bulk, minus, neutral, mag, oxide):
     require(before.keys() == after.keys(), f'{branch}: neighbour identities')
     peak = np.argmax(abs(mag))
     if not oxide:
-        # Match Ga-N vectors on the same N sublattice as the substitutional C.
-        n = max((i for i, s in enumerate(bulk.species) if s == 'N'), key=lambda i: bulk.frac[i, 2])
-        host = bulk.neighbours(n, 'Ga', 4)
+        host = gan_host(bulk)
     for i in sorted(before):
         length, vector = before[i]
         d = after[i][0]
@@ -182,17 +186,35 @@ def bonds(branch, bulk, minus, neutral, mag, oxide):
         yield row
 
 
-def tuned_series(paths, reference, alpha):
-    oxide = paths['bulk'].parent.name == 'Ga2O3'
+def tuned_runs(paths, alpha):
     runs = {k: Run(p, tuned=True) for k, p in paths.items()}
     for run in runs.values():
         production(run, alpha)
+    return runs
+
+
+def displacements(minus, neutral, zz, series=None):
+    dr, cm = neutral.geom.displacements(minus.geom)
+    rows = []
+    for i, (v, atom) in enumerate(zip(dr, neutral.geom.species)):
+        row = {} if series is None else dict(series=series)
+        # Keep all ten printed coordinate decimals for the multi-branch series.
+        x, y, z = v if series is None else (f'{value:.10f}' for value in v)
+        row.update(atom_index=i+1, element=atom, m_amu=neutral.geom.mass[i],
+                   dx_A=x, dy_A=y, dz_A=z, r_A=np.linalg.norm(v),
+                   r_noCOM_A=np.linalg.norm(v-cm), spin_zero_muB=zz.mag[i, 0])
+        rows.append(row)
+    return rows, cm
+
+
+def tuned_series(runs, reference, alpha):
+    oxide = runs['bulk'].path.parent.name == 'Ga2O3'
     old = [structure(r.path/'STRU_FINAL', angstrom_vectors=True) for r in reference]
     check_geometry(runs, old, oxide)
     bulk, minus, neutral = (runs[k] for k in ('bulk', 'minus', 'zero'))
     mm, mz, zm, zz = (runs[k] for k in ('minus_at_minus', 'minus_at_zero', 'zero_at_minus', 'zero_at_zero'))
     energy = four_points('rirs', minus, neutral, mm, mz, zm, zz)
-    dr, cm = neutral.geom.displacements(minus.geom)
+    motion, cm = displacements(minus, neutral, zz)
     energy.update(alpha=alpha, neutral=neutral.path.name, E_m_z_source=mz.path.name,
                   E_z_m_source=zm.path.name, cm_x_A=cm[0], cm_y_A=cm[1], cm_z_A=cm[2],
                   peak_atom=zz.row['peak_atom'], peak_spin_muB=zz.row['peak_spin_muB'], sum_muB=zz.row['sum_muB'])
@@ -203,8 +225,5 @@ def tuned_series(paths, reference, alpha):
     yield 'summary', [r.row for r in runs.values()]
     yield 'relaxation', [energy]
     yield 'bonds_mag', sites
-    yield 'displacements', [
-        dict(atom_index=i+1, element=atom, m_amu=neutral.geom.mass[i], dx_A=v[0], dy_A=v[1], dz_A=v[2],
-             r_A=np.linalg.norm(v), r_noCOM_A=np.linalg.norm(v-cm), spin_zero_muB=zz.mag[i, 0])
-        for i, (v, atom) in enumerate(zip(dr, neutral.geom.species))]
+    yield 'displacements', motion
     yield 'trajectory', [s for r in runs.values() if r.row['ionic_steps'] for s in r.steps]

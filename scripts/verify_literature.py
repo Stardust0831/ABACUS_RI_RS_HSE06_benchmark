@@ -8,8 +8,9 @@ import sys
 
 import numpy as np
 
+from gan_jt import PREFIX as JT_PREFIX, jt_series
 from literature import IMAGES, Run, four_points
-from tuned_hse import PROBES, SERIES, probes, tuned_series
+from tuned_hse import PROBES, SERIES, probes, tuned_runs, tuned_series
 from verify_logs import ROOT, LITERATURE, ASSETS, check_assets, require
 
 
@@ -189,6 +190,7 @@ def tables():
             for name in PROBES:
                 paths.pop(name)
             yield folder/'probe.csv', probes(folder)
+            jt = {k.removeprefix(JT_PREFIX): paths.pop(k) for k in list(paths) if k.startswith(JT_PREFIX)}
         if system in SERIES:
             prefix, alpha, ref = SERIES[system]
             tuned = {k.removeprefix(prefix): paths.pop(k) for k in list(paths) if k.startswith(prefix)}
@@ -196,6 +198,7 @@ def tables():
         runs = {k: Run(p) for k, p in paths.items()}
         require(len(runs) == count and sum(r.row['status'] == 'OOM' for r in runs.values()) == oom, system)
         if system in SERIES:
+            tuned = tuned_runs(tuned, alpha)
             for name, rows in tuned_series(tuned, [runs[k] for k in ref], alpha):
                 yield folder/f'hse{alpha[-2:]}_{name}.csv', rows
         if system == 'TiO2':
@@ -205,6 +208,8 @@ def tables():
             for name, rows in defects(runs, 'go', ('pbe', 'scan', 'hse')):
                 yield folder/(name+'.csv'), rows
         elif system == 'GaN':
+            for name, rows in jt_series(jt, tuned, alpha):
+                yield folder/f'hse31_jt_{name}.csv', rows
             control = {n: runs.pop(n) for n in list(runs) if n.startswith('gan_')}
             for name, rows in defects(control, 'gan', ('pbe',)):
                 yield folder/('control_'+name+'.csv'), rows
