@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Recompute the literature tables from the published excerpts (Python 3.9+, NumPy)."""
 import csv
+import os
 import re
+import subprocess
 import sys
 
 import numpy as np
 
-from literature import IMAGES, Run
+from literature import IMAGES, Run, four_points
+from tuned_hse import PROBES, SERIES, probes, tuned_series
 from verify_logs import ROOT, LITERATURE, ASSETS, check_assets, require
 
 
@@ -120,18 +123,6 @@ def defects(runs, prefix, methods):
     yield 'trajectory', [step for run in runs.values() for step in run.steps]
 
 
-def four_points(method, minus, neutral, mm, mz, zm, zz):
-    for point, geom, charge in [(mm, minus, minus), (mz, neutral, minus),
-                                (zm, minus, neutral), (zz, neutral, neutral)]:
-        point.same_geometry(geom)
-        require(all(point.row[k] == charge.row[k] for k in ('method', 'nelec', 'nspin')), point.path)
-    require(minus.row['nelec'] == neutral.row['nelec']+1, neutral.path)
-    raw, corrected = neutral.geom.displacement(minus.geom)
-    return dict(method=method, dQ=raw, dQ_remove_COM=corrected, E_m_m=mm.energy, E_z_z=zz.energy,
-                E_m_z=mz.energy, E_z_m=zm.energy, rel_minus_eV=mz.energy-mm.energy,
-                rel_zero_eV=zm.energy-zz.energy, E_z_z_source=zz.path.name, E_m_m_source=mm.path.name)
-
-
 def gan(runs):
     energies, bonds = [], []
     for method in ('pbe', 'scan', 'rirs'):
@@ -193,8 +184,20 @@ def tables():
     require({p.name for p in LITERATURE.iterdir() if p.is_dir()} == set(inventory), 'System inventory')
     for system, (count, oom) in inventory.items():
         folder = LITERATURE/system
-        runs = {p.name: Run(p) for p in sorted(folder.iterdir()) if p.is_dir()}
+        paths = {p.name: p for p in sorted(folder.iterdir()) if p.is_dir()}
+        if system == 'GaN':
+            for name in PROBES:
+                paths.pop(name)
+            yield folder/'probe.csv', probes(folder)
+        if system in SERIES:
+            prefix, alpha, ref = SERIES[system]
+            tuned = {k.removeprefix(prefix): paths.pop(k) for k in list(paths) if k.startswith(prefix)}
+            require(len(tuned) == (7 if system == 'Ga2O3' else 8), prefix)
+        runs = {k: Run(p) for k, p in paths.items()}
         require(len(runs) == count and sum(r.row['status'] == 'OOM' for r in runs.values()) == oom, system)
+        if system in SERIES:
+            for name, rows in tuned_series(tuned, [runs[k] for k in ref], alpha):
+                yield folder/f'hse{alpha[-2:]}_{name}.csv', rows
         if system == 'TiO2':
             for name, rows in rutile(runs):
                 yield folder/(name+'.csv'), rows
@@ -237,22 +240,39 @@ def verify(path, data):
     return len(rows)*len(header)
 
 
+def public_files():
+    if (ROOT/'.git').exists():
+        try:
+            names = subprocess.check_output(
+                ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT)
+            return {ROOT/os.fsdecode(name) for name in names.split(b'\0') if name}
+        except FileNotFoundError:
+            pass
+    # Also support a downloaded source archive without Git.
+    return {p for p in ROOT.rglob('*') if p.is_file() and
+            not {'.git', '__pycache__'}.intersection(p.relative_to(ROOT).parts)}
+
+
 def check_public_files():
     private = re.compile(
-        r'/(?:home|org|opt|scratch|var/tmp|tmp|root|mnt|data)/|'
+        rb'/(?:home|org|opt|scratch|var/tmp|tmp|root|mnt|data)/|'
+        rb'\b(?:job[_-]?id|slurm\w*|sbatch|srun)\s*[:= ]+\S+|'
+        rb'(?:\d+v\d+n\d+|[a-z0-9]+-ops\d+|\w+user\d+|org-open-[a-z]+|[a-z]+-sai\.ai)|'
+        rb'gpu-[a-f\d]{8}-|(?:\d{1,3}\.){3}\d{1,3}\b|[\w.+-]+@[\w.-]+\.\w+|'
+        rb'\b(?:[a-f\d]{1,4}:){5,7}[a-f\d]{1,4}\b', re.I)
+    # Benchmark logs also contain seven-digit plane-wave and grid counts.
+    strict = re.compile(
         r'\b(?:job[_-]?id|slurm\w*|sbatch|srun|[\w.-]+\.(?:sbatch|sh))\b|'
-        r'(?:\d+v\d+n\d+|[a-z0-9]+-ops\d+|\w+user\d+|org-open-[a-z]+|[a-z]+-sai\.ai)|'
-        r'(?<![\w.])\d{7,9}(?![\w.])|gpu-[a-f\d]{8}-|'
-        r'(?:\d{1,3}\.){3}\d{1,3}\b|[\w.+-]+@[\w.-]+\.\w+|'
-        r'\b(?:[a-f\d]{1,4}:){5,7}[a-f\d]{1,4}\b', re.I)
-    files = [p for p in LITERATURE.rglob('*') if p.is_file()] + list(ASSETS.iterdir()) + [ROOT/'README.md']
+        r'(?<![\w.])\d{7,9}(?![\w.])', re.I)
+    files = public_files()
     for path in files:
         require(not path.is_symlink(), path)
-        text = path.read_text()
-        match = private.search(str(path.relative_to(ROOT))+'\n'+text)
-        require(not match, f'Private identifier in {path}')
+        data = os.fsencode(path.relative_to(ROOT))+b'\n'+path.read_bytes()
+        require(not private.search(data), f'Private identifier in {path}')
+        if LITERATURE in path.parents or ASSETS in path.parents or path == ROOT/'README.md':
+            require(not strict.search(data.decode()), f'Private identifier in {path}')
         if path.suffix == '.md':
-            for link in re.findall(r'\]\((?!https?://)([^)#]+)', text):
+            for link in re.findall(r'\]\((?!https?://)([^)#]+)', data.decode()):
                 require((path.parent/link).exists(), f'{path}: broken link {link}')
     print(f'PASS  Privacy scan of {len(files)} files, 0 matches')
 

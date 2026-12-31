@@ -9,8 +9,8 @@
 | 复现体系 | 核心数据表 | 输入与脱敏日志摘要 |
 | --- | --- | --- |
 | 金红石 TiO₂ 电子小极化子 | [极化子自陷](TiO2/polaron.csv)、[能量与力差异](TiO2/differences.csv)、[Ti–O 键长](TiO2/bonds.csv)、[离子步轨迹](TiO2/steps.csv) | [72 原子弛豫](TiO2/B-outer/)、[216 原子弛豫](TiO2/C-outer/)、[全量汇总](TiO2/summary.csv) |
-| β-Ga₂O₃ 120 原子 Mg<sub>Ga</sub> 受主 | [弛豫能](Ga2O3/relaxation.csv)、[局域自旋与键长](Ga2O3/bonds_mag.csv)、[离子步轨迹](Ga2O3/trajectory.csv) | [中性态](Ga2O3/go_hse_zero_outer/)、[负电态](Ga2O3/go_hse_minus/)、[全量汇总](Ga2O3/summary.csv) |
-| GaN 96 原子 C<sub>N</sub> 深缺陷 | [弛豫能](GaN/relaxation.csv)、[C–Ga 键长](GaN/gan_bonds.csv) | [中性态](GaN/C0-rirs/)、[负电态](GaN/Cm-rirs/)、[主系列](GaN/gan_cn.csv) |
+| β-Ga₂O₃ 120 原子 Mg<sub>Ga</sub> 受主 | 标准 25%：[弛豫能](Ga2O3/relaxation.csv)、[自旋与键长](Ga2O3/bonds_mag.csv)、[轨迹](Ga2O3/trajectory.csv)；调参 32%：[汇总](Ga2O3/hse32_summary.csv)、[弛豫能](Ga2O3/hse32_relaxation.csv)、[自旋与键长](Ga2O3/hse32_bonds_mag.csv)、[位移](Ga2O3/hse32_displacements.csv)、[轨迹](Ga2O3/hse32_trajectory.csv) | 25%：[中性态](Ga2O3/go_hse_zero_outer/)、[负电态](Ga2O3/go_hse_minus/)、[全量汇总](Ga2O3/summary.csv)；32%：[体相](Ga2O3/go_hse32_bulk/)、[中性态](Ga2O3/go_hse32_zero/)、[负电态](Ga2O3/go_hse32_minus/) |
+| GaN 96 原子 C<sub>N</sub> 深缺陷 | 标准 25%：[弛豫能](GaN/relaxation.csv)、[C–Ga 键长](GaN/gan_bonds.csv)；调参 31%：[汇总](GaN/hse31_summary.csv)、[弛豫能](GaN/hse31_relaxation.csv)、[自旋与键长](GaN/hse31_bonds_mag.csv)、[位移](GaN/hse31_displacements.csv)、[轨迹](GaN/hse31_trajectory.csv)、[权重探针](GaN/probe.csv) | 25%：[中性态](GaN/C0-rirs/)、[负电态](GaN/Cm-rirs/)、[主系列](GaN/gan_cn.csv)；31%：[体相](GaN/gan_hse31_bulk/)、[中性态](GaN/gan_hse31_zero/)、[单键初猜](GaN/gan_hse31_basal/)、[负电态](GaN/gan_hse31_minus/) |
 | BaBiO₃ 呼吸畸变 | [Bi–O 键长与带隙](BaBiO3/babio3.csv) | [PBE](BaBiO3/BBO-pbe/)、[RI-RS](BaBiO3/BBO-rirs/)、[LibRI](BaBiO3/BBO-libri/) |
 | VO₂ 金属-绝缘体相变 | [V–V 二聚化、带隙与相对能](VO2/vo2.csv) | [金红石 R 相](VO2/R-rirs-energy/)、[初始 M1](VO2/M1-rirs-initial-outer/)、[弛豫后 M1](VO2/M1-rirs-outer/) |
 
@@ -36,17 +36,20 @@
 
 ## 2. β-Ga₂O₃ 与 GaN 中的深能级受主弛豫
 
-[Wickramaratne 与 Lyons，Phys. Rev. B 109, 245201 (2024)](https://doi.org/10.1103/PhysRevB.109.245201) 的 [图 3](https://arxiv.org/abs/2311.03634) 对比了 SCAN 与 HSE 在两种宽禁带半导体深能级受主中的表现。原文采用平面波 PAW、(¼, ¼, ¼) 单点以及调参精确交换比例（β-Ga₂O₃ 为 32%，GaN 为 31%）。本归档对各泛函均先优化各自体相晶格，缺陷超胞统一采用 Γ 点、SG15 数值原子轨道与标准 25% HSE06。
+[Wickramaratne 与 Lyons，Phys. Rev. B 109, 245201 (2024)](https://doi.org/10.1103/PhysRevB.109.245201) 的 [图 3](https://arxiv.org/abs/2311.03634)（体相比例、晶格与带隙见附录 A 与表 I，局域空穴见图 2(f)）对比了 SCAN 与 HSE 在两种宽禁带半导体深能级受主中的表现。原文采用 VASP 平面波 PAW（500 eV）、`(¼, ¼, ¼)` 特殊 k 点（并检查 Γ 中心 `2×2×2`）以及调参短程精确交换比例（β-Ga₂O₃ 为 32%，GaN 为 31%）。本归档对各泛函与交换比例均先优化各自体相晶格，缺陷超胞统一采用固定晶格、Γ 单点与 SG15 数值原子轨道（100 Ry 网格），并同时收录 **标准 25% HSE06**（`821056cb8`）与 **调参 HSE（32% / 31%）**（`60f42c755`）两条完整系列。
 
-令 R⁰ 与 R⁻ 分别代表中性态与负电态的平衡几何，两类 Frank–Condon 弛豫能定义为 E⁻(R⁰) − E⁻(R⁻) 与 E⁰(R⁻) − E⁰(R⁰)（每次相减均保持总电荷与晶胞一致）。下表列出负电势能面弛豫能（单位 eV）：
+令 R⁰ 与 R⁻ 分别代表中性态与负电态的平衡几何，两类 Franck–Condon 弛豫能定义为 E⁻(R⁰) − E⁻(R⁻) 与 E⁰(R⁻) − E⁰(R⁰)（每次相减均保持电荷、晶胞与 k 点一致）。下表列出负电支弛豫能（单位 eV，文献栏为外部对照值而非 ABACUS 日志测量值）：
 
-| 深能级受主 | PBE | SCAN | RI-RS HSE06 | 文献 SCAN | 文献调参 HSE |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| β-Ga₂O₃（120 原子，Mg<sub>Ga</sub>） | 0.06476 | 0.11855 | 1.05102 | 0.05 | 1.10 |
-| GaN（96 原子，C<sub>N</sub>） | 0.18354 | 0.23654 | 0.35725 | 0.30 | 0.46 |
+| 深能级受主 | PBE | SCAN | 标准 25% RI-RS HSE06 | 调参 RI-RS HSE（32% / 31%） | 文献 SCAN | 文献调参 HSE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| β-Ga₂O₃（120 原子，Mg<sub>Ga</sub>） | 0.06476 | 0.11855 | 1.05102 | **1.09062** | 0.05 | 1.10 |
+| GaN（96 原子，C<sub>N</sub>） | 0.18354 | 0.23654 | 0.35725 | **0.38490** | 0.30 | 0.46 |
 
-- **β-Ga₂O₃（120 原子 `1×3×2` 超胞）**：将一颗六配位八面体 Ga(II) 替换为 Mg。中性态单颗氧原子最大自旋由 PBE 的 `0.1538 μB` 与 SCAN 的 `0.2233 μB` 升至 RI-RS HSE06 的 **0.6182 μB**。有趣的是，[Mulliken 投影](Ga2O3/go_hse_zero_outer/mulliken.txt)显示自洽弛豫 38 步（末步最大力 `0.01325 eV/Å`）后，空穴离开初始人为扰动位点，自发定域于能量更低的另一颗近邻氧 O39（原子 86），其 Mg–O 键长由 `2.01162 Å` 拉长至 `2.10516 Å`（伸长 `+0.09354 Å`）。负电态交叉点与平衡点独立 SCF 给出弛豫能 **1.05102 eV**（中性态弛豫能 `0.44950 eV`，其中 `E⁰(R⁰)` 取自第 38 步收敛终态，其余三点为独立 `10⁻⁸` SCF）。体相标准 25% HSE06 网格带隙为 `3.658 eV`，低于文献 32% 调参值（`4.86 eV`）。本体系未额外运行 LibRI 对照。
-- **GaN（96 原子超胞）**：SCAN 的负电态弛豫能（`0.23654 eV`）较 RI-RS HSE06（`0.35725 eV`）低估 **33.8%**，与原论文报道的相对差幅（**34.8%**）非常接近。中性态 HSE06 几何呈现两条较长基面键（原论文报告一根显著拉长），另附一组使用 7 bohr Ga 基组与不同超胞的 [PBE 辅助对照](GaN/control_summary.csv)（`0.16790 eV`）单独归档不混入主系列。在两套 RI-RS 最优构型上分别关闭力计算做了同构型纯 SCF 对拍，[中性 RI-RS](GaN/C0-rirs-scfonly/) 与 [中性 LibRI](GaN/C0-libri-scfonly/) 的 C 局域磁矩分别为 **0.5220** 与 **0.5224 μB**，中性与负电带隙差分别为 **+4.82 meV** 与 **+14.87 meV**。
+- **β-Ga₂O₃（120 原子 `1×3×2` 超胞）**：将一颗八面体 Ga(II) 替换为 Mg（Ga、Mg、O 均用 `7 bohr` 轨道）。在标准 25% HSE06 下，中性态最大氧自旋由 PBE（`0.1538 μB`）和 SCAN（`0.2233 μB`）升至 `0.6182 μB`，空穴离开初始扰动位点并自发定域于近邻氧 O39（原子 86），Mg–O39 由 `2.01162` 伸长至 `2.10516 Å`（`+0.09354 Å`），给出 E<sub>rel</sub>⁻ = `1.05102 eV`、E<sub>rel</sub>⁰ = `0.44950 eV`（原始 / 去质心 ΔQ = `2.132` / `2.129 √amu·Å`；其中 `E⁰(R⁰)` 取第 38 步终态，其余三点为独立 `10⁻⁸` SCF）。
+  调高短程精确交换至 **32%** 后，20 原子体相（`1×4×2` 网格）晶格收敛为 `12.244 / 3.050 / 5.800 Å`（`β = 103.78°`，文献 `12.21 / 3.03 / 5.80 Å`），Γ 带隙由 `3.658` 增至 **`4.240 eV`**（文献 `4.86 eV`）；超胞中性态在 O39 上的局域自旋进一步增至 **`0.7818 μB`**，Mg–O39 由 `2.00568` 伸长至 `2.11588 Å`（`+0.11021 Å` / `+5.49%`，其余五键缩短 `0.019–0.061 Å`）。四份独立 `10⁻⁸` 单点（见 [hse32_relaxation.csv](Ga2O3/hse32_relaxation.csv)）给出 E<sub>rel</sub>⁻ = **`1.09062 eV`**（较文献 `1.10 eV` 仅偏 **−0.85%** / `−0.00938 eV`），E<sub>rel</sub>⁰ = **`0.64120 eV`**，原始 / 去质心 ΔQ = `2.286` / `2.283 √amu·Å`。Mulliken 投影值随基组而变，与论文自旋密度作定性对照。两条 β-Ga₂O₃ 分支均未额外运行 LibRI。
+- **GaN（96 原子超胞，48 Ga + 47 N + 1 C）**：采用 `8 bohr` Ga 与 `7 bohr` N/C 轨道（使用 `7 bohr` Ga 基组的 [PBE 辅助对照](GaN/control_summary.csv) `0.16790 eV` 单独归档）。在标准 25% HSE06 下，SCAN（`0.23654 eV`）较 RI-RS（`0.35725 eV`）低估 **33.8%**；在两套 25% RI-RS 构型上关闭力做同构型纯 SCF 对拍，[RI-RS](GaN/C0-rirs-scfonly/) 与 [LibRI](GaN/C0-libri-scfonly/) 的中性 C 磁矩分别为 **0.5220** 与 **0.5224 μB**，带隙差为 **+4.82 meV**（中性）与 **+14.87 meV**（负电）。
+  调高短程精确交换至 **31%** 后，4 原子体相（`4×4×3` 网格，未强制六方对称）收敛为 `a = 3.175`、`c = 5.177 Å`（文献 `3.19`、`5.17 Å`），Γ 带隙由 `3.160` 升至 **`3.532 eV`**（文献 `3.49 eV`）。在 Γ 单点 96 原子超胞中，两条独立中性初猜——从 25% 中性构型热启动（[gan_hse31_zero](GaN/gan_hse31_zero/)）以及从负电结构仅外推单根基面键 `C–Ga12` `+0.15 Å`（[gan_hse31_basal](GaN/gan_hse31_basal/)）——均收敛到同一组「两长两短」构型（两者总能差 `0.50 meV`，同编号键长最大差约 `0.00167 Å`，基面两长键 `2.008 / 2.006 Å`，另两键 `1.932 / 1.937 Å`，相对体相分别约 `+3.38% / +3.28%` 与 `−0.52% / −0.60%`，未得到文献 `(¼, ¼, ¼)` PAW 下的一长 `+6%`、三短 `+1%`）。以较低能终态及四份独立 `10⁻⁸` 单点（见 [hse31_relaxation.csv](GaN/hse31_relaxation.csv)）算得 E<sub>rel</sub>⁻ = **`0.38490 eV`**（低于文献 `0.46 eV` 16.33%）、E<sub>rel</sub>⁰ = **`0.33426 eV`**、原始 / 去质心 ΔQ = `1.381` / `1.378 √amu·Å`、C 自旋 `0.5473 μB`；同一套 SCAN 结果较此 31% 值低估 **38.6%**（文献内部低估 `34.8%`）。由于超胞尺寸与 k 点采样尚未外推，差异不能单独归因于交换引擎。31% 分支未运行 LibRI 对照。
+- **调参 HSE 短程互补权重核验（`ENABLE_LIBRI=OFF` 构建）**：在本系列使用的 `abacus_basic_gpu`（`60f42c755`）中，单独设置 `exx_erfc_alpha` 会缩放 RI-RS 精确交换，但 LibXC 仍保留默认 75% 短程半局域交换（导致短程总权重达 106% 或 107%）。同时配置 `exx_erfc_alpha α` 与 `xc_exch_ext 428 α 0.11 0.11` 即可恢复严格互补（`32% + 68%` 与 `31% + 69%`），4 原子 GaN 探针核验记录见 [`GaN/probe.csv`](GaN/probe.csv)（`probe25/31/32` 对比 `paired31/32`）。全部 15 项调参生产算例均采用该互补配对输入。
 
 各缺陷表中的位形坐标差 ΔQ = √(Σᵢ mᵢ|Δrᵢ|²)（单位 √amu·Å）均按最短周期位移计算，并同时给出原始值与扣除质心平移后的数值。
 
@@ -76,7 +79,7 @@
 
 ## 5. 计算细节与资源实测记录
 
-全部算例使用 ABACUS v3.11.0-beta16（源码提交 `821056cb82c4fb82217b35c90e96bf5749f49b11`），启用 MPI、GPU 后端、LCAO 与 `100 Ry` 截断能。HSE06 采用标准 25% 短程交换与 `ω = 0.11 bohr⁻¹`，RI-RS 采用 `normal` 精度档与 `exx_rirs_alpha 16`。计算环境为 Open-SAI 集群（16 GiB V100 GPU，https://www.open-sai.com/?lang=en-US）。
+全部算例使用 ABACUS v3.11.0-beta16，启用 MPI、GPU 后端、LCAO 与 `100 Ry` 截断能：标准 25% HSE06 主系列基于提交 `821056cb82c4fb82217b35c90e96bf5749f49b11`，调参 32%/31% HSE 与权重探针基于提交 `60f42c7550ee6189edb8594a724669c902c6a572`（`ENABLE_LIBRI=OFF`、LibXC 7.2.1）。标准 HSE06 采用 25% 短程交换与 `ω = 0.11 bohr⁻¹`，调参分支同步配置 `exx_erfc_alpha` 与 `xc_exch_ext 428 α 0.11 0.11`（β-Ga₂O₃ 取 `0.32`，GaN 取 `0.31`）；RI-RS 统一采用 `normal` 精度档与 `exx_rirs_alpha 16`。计算环境为 Open-SAI 集群（16 GiB V100 GPU，https://www.open-sai.com/?lang=en-US）。
 
 共享资产目录 [pseudopotentials_orbitals](../pseudopotentials_orbitals/) 存放去重后的 SG15 v1.0 ONCV PBE 赝势及配套 100 Ry 数值原子轨道（来源：[USTC ABACUS 赝势与轨道库](https://abacus.ustc.edu.cn/pseudo/list.htm)，遵循 [Schlipf & Gygi (2015)](https://doi.org/10.1016/j.cpc.2015.05.011) 与 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)）。
 
@@ -84,9 +87,11 @@
 | --- | ---: | ---: | ---: | ---: |
 | TiO₂ 72 原子 RI-RS（24 个完整步） | 8 / 8 | 120 | 1,352 | 12,996.68 |
 | TiO₂ 216 原子 RI-RS（8 个完整步） | 8 / 8 | 120 | 3,610 | 13,245.11 |
-| β-Ga₂O₃ Mg<sub>Ga</sub> 中性 RI-RS（38 步） | 8 / 8 | 120 | 1,966 | 12,398.72 |
-| GaN C<sub>N</sub> 中性 RI-RS（纯 SCF 单点） | 4 / 16 | 240 | 1,150 | 125.7 |
-| GaN C<sub>N</sub> 中性 LibRI（纯 SCF 单点） | 4 / 16 | 240 | 11,370 | 801.8 |
+| β-Ga₂O₃ Mg<sub>Ga</sub> 中性 25% RI-RS（38 步） | 8 / 8 | 120 | 1,966 | 12,398.72 |
+| β-Ga₂O₃ Mg<sub>Ga</sub> 中性 32% RI-RS（23 步 BFGS） | 8 / 8 | 120 | 2,108 | 7,386.77 |
+| GaN C<sub>N</sub> 中性 25% RI-RS（纯 SCF 单点） | 4 / 16 | 240 | 1,150 | 125.7 |
+| GaN C<sub>N</sub> 中性 25% LibRI（纯 SCF 单点） | 4 / 16 | 240 | 11,370 | 801.8 |
+| GaN C<sub>N</sub> 中性 31% RI-RS（4 步热启动） | 8 / 8 | 120 | 1,404 | 578.89 |
 | BaBiO₃ RI-RS（14 步弛豫） | 4 / 4 | 60 | 1,358 | 678.67 |
 | BaBiO₃ LibRI（12 步弛豫） | 8 / 8 | 120 | 6,996 | 1,965.79 |
 | VO₂ 闭壳层 M1 RI-RS（14 步弛豫） | 4 / 4 | 60 | 1,520 | 1,128.45 |
@@ -96,7 +101,7 @@
 
 ## 6. 归档使用与离线核验
 
-每个算例目录均保留可直接复跑的 `INPUT`、`STRU`、`KPT` 及紧凑的 `run.json` 元数据，同时保留关键能量、力、末态构型、能带边缘与 Mulliken 投影摘要。在仓库根目录运行以下离线脚本即可重建并核对全部 18 张 CSV 表格、校验配对几何并执行隐私零命中扫描：
+每个算例目录均保留可直接复跑的 `INPUT`、`STRU`、`KPT` 及紧凑的 `run.json` 元数据，同时保留关键能量、力、末态构型、能带边缘与 Mulliken 投影摘要（共 112 个算例与探针目录，原系列另含 5 条 OOM 记录与 2 条未完成弛豫）。在仓库根目录运行以下离线脚本即可重建并核对全部 29 张 CSV 表格、校验配对几何并执行隐私零命中扫描：
 
 ```sh
 python3 scripts/verify_literature.py

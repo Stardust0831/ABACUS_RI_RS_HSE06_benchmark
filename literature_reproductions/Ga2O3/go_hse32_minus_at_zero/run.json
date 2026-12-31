@@ -1,0 +1,32 @@
+{
+  "revision": "60f42c7550ee6189edb8594a724669c902c6a572",
+  "node": "node-T04",
+  "allocation": "alloc-T04",
+  "reserved_gpus": 8,
+  "host_GiB": 120,
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "wall_s": 135.77981424331665,
+  "ranks": 8,
+  "threads": 4,
+  "gpu_peaks_MiB": [
+    2024,
+    2004,
+    2070,
+    2002,
+    2018,
+    2012,
+    2064,
+    2020
+  ],
+  "peak_sweep_MiB": [
+    2024,
+    2004,
+    2070,
+    2002,
+    2018,
+    2012,
+    2064,
+    2020
+  ]
+}

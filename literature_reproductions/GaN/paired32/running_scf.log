@@ -1,0 +1,8 @@
+ABACUS v3.11.0-beta16
+                        TOTAL ATOM NUMBER = 4
+          Autoset the number of electrons = 36
+   NLOCAL=76  nbands=28  nspin=1  nks=1  gamma_only=false  solver=cusolver
+  E_xc           -47.0922658900       -640.7231478345
+  E_exx          0.0000000000         0.0000000000
+  E_xc           -34.2976965690       -466.6441016133
+  E_exx          -17.4700093393       -237.6916711281

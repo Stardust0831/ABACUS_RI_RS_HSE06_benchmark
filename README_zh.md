@@ -8,22 +8,22 @@
 
 ## 五套经典文献复现
 
-[五套文献算例](literature_reproductions/README_zh.md)基于提交 `821056cb8` 计算，检验 RI-RS 能否在大超胞结构优化与电子结构层面复现半局域泛函难以准确描述的典型物理现象，包括多余电子自陷极化子、深能级受主空穴定域与大弛豫能、氧八面体呼吸畸变，以及金属-绝缘体相变开隙。
+[五套文献算例](literature_reproductions/README_zh.md)检验 RI-RS 能否在大超胞结构优化与电子结构层面复现半局域泛函难以准确描述的典型物理现象，包括多余电子自陷极化子、深能级受主空穴定域与大弛豫能、氧八面体呼吸畸变，以及金属-绝缘体相变开隙。其中标准 25% HSE06 主系列基于提交 `821056cb8`，新增的调参短程交换分支（β-Ga₂O₃ 32% 与 GaN 31%）基于提交 `60f42c755`。
 
 | 文献体系 | 本归档核心实测结论 |
 | --- | --- |
 | [金红石 TiO₂ 电子小极化子](literature_reproductions/TiO2/polaron.csv) | RI-RS HSE06 下多余电子自发定域于单颗 Ti 位点，72 原子与 216 原子超胞自陷能分别为 **−0.088 eV** 与 **−0.110 eV**（PBE 下完全离域，自陷能 `+0.0003 eV`）。取样构型末步最大力分量分别为 `0.029` 与 `0.046 eV/Å`。 |
-| [β-Ga₂O₃ 120 原子 Mg<sub>Ga</sub> 受主](literature_reproductions/Ga2O3/relaxation.csv) | RI-RS HSE06 捕捉到空穴在近邻氧上的自发定域（最大氧自旋 `0.618 μB`），负电态结构弛豫能达 **1.051 eV**，较 PBE（`0.065 eV`）与 SCAN（`0.119 eV`）高出一个数量级。 |
-| [GaN 96 原子 C<sub>N</sub> 深缺陷](literature_reproductions/GaN/relaxation.csv) | 负电态弛豫能 SCAN 为 `0.237 eV`，比 RI-RS HSE06（`0.357 eV`）低估 **33.8%**，与原论文报道的相对低估幅度（`34.8%`）高度吻合。 |
+| [β-Ga₂O₃ 120 原子 Mg<sub>Ga</sub> 受主](literature_reproductions/Ga2O3/hse32_relaxation.csv) | RI-RS 捕捉到空穴定域于近邻氧 O39，负电支弛豫能在标准 25% [HSE06](literature_reproductions/Ga2O3/relaxation.csv) 下为 **1.051 eV**（`0.618 μB`），在调参 32% [HSE](literature_reproductions/Ga2O3/hse32_relaxation.csv) 下进一步升至 **1.091 eV**（`0.782 μB`，距文献值 `1.10 eV` 仅 **−0.85%**），较 PBE（`0.065 eV`）与 SCAN（`0.119 eV`）高出一个数量级。 |
+| [GaN 96 原子 C<sub>N</sub> 深缺陷](literature_reproductions/GaN/hse31_relaxation.csv) | Γ 单点 96 原子超胞下，负电支弛豫能由 PBE（`0.184 eV`）与 SCAN（`0.237 eV`）升至标准 25% [HSE06](literature_reproductions/GaN/relaxation.csv) 的 **0.357 eV** 与调参 31% [HSE](literature_reproductions/GaN/hse31_relaxation.csv) 的 **0.385 eV**；SCAN 较两支 HSE 分别低估 **33.8%** 与 **38.6%**（文献报道低估 `34.8%`，文献调参 HSE 为 `0.46 eV`）。 |
 | [BaBiO₃ 氧八面体呼吸畸变](literature_reproductions/BaBiO3/babio3.csv) | PBE 显著抑制呼吸畸变（`b = 0.0233 Å`）且呈金属性，RI-RS HSE06 恢复呼吸畸变至 **0.0798 Å** 并打开 **0.409 eV** 间接带隙。 |
 | [VO₂ 金属-绝缘体相变](literature_reproductions/VO2/vo2.csv) | 金红石 R 相保持金属性，实验型 M1 构型下 RI-RS HSE06 打开 **1.143 eV** 绝缘带隙（PBE 为 `0 eV`）。放开内坐标优化后，V–V 二聚化与带隙进一步增强。 |
 
-**与原生 LibRI 的交叉精度互验：**
+**与原生 LibRI 的交叉精度互验（标准 25% HSE06 分支）：**
 - **72 原子 TiO₂ 同构型单点**：RI-RS 与 LibRI 的自陷能仅差 **1.67 meV**，中心 Ti 自旋磁矩仅差 **0.0018 μB**，隙中极化子占据能级深度仅差 **0.03 meV**。
 - **BaBiO₃ 各自独立结构优化**：两者呼吸畸变振幅 `b` 仅差 **0.00010 Å**，间接带隙仅差 **2.92 meV**。
 - **VO₂ 闭壳层 M1 相对 R 相能量**：两者仅差 **0.28 meV/VO₂**。
 
-详细文献出处、采样设置、残余力与资源记录请见 [文献复现中文详述](literature_reproductions/README_zh.md)（英文版见 [literature_reproductions/README.md](literature_reproductions/README.md)）。需说明的是，两套受主超胞均采用 Γ 单点、SG15 数值原子轨道与标准 25% HSE06，而参考 PAW 文献采用了调参交换比例（β-Ga₂O₃ 为 32%，GaN 为 31%）。
+详细文献出处、采样设置、互补交换权重核验探针、残余力与资源记录请见 [文献复现中文详述](literature_reproductions/README_zh.md)（英文版见 [literature_reproductions/README.md](literature_reproductions/README.md)）。需说明的是，两套受主超胞均采用 Γ 单点与 SG15 数值原子轨道（参考 PAW 文献采用 `(¼, ¼, ¼)` 特殊 k 点并检查 Γ 中心 `2×2×2`），且本次调参分支未额外运行 LibRI 对照。
 
 ## 15 体系 GPU 基准总览
 
@@ -45,7 +45,7 @@ python3 scripts/verify_literature.py
 ```
 
 - `verify_logs.py` 仅使用标准库，逐一校验全部 49 个共享赝势与轨道的 [SHA-256 摘要](pseudopotentials_orbitals/SHA256SUMS)，重读全部输入、日志、启动元数据、显存采样与 [参考数据](references)，重新核算 [results](results) 中的每个单元格以及英文主文档中的两张基准表。
-- `verify_literature.py` 基于原始输入与脱敏日志摘要重建 [literature_reproductions](literature_reproductions/) 下的全部 18 张文献统计表，校验配对几何关系，并对全仓公开文件执行隐私信息零命中扫描。
+- `verify_literature.py` 基于原始输入与脱敏日志摘要重建 [literature_reproductions](literature_reproductions/) 下的全部 29 张文献统计表（含 32%/31% 调参 HSE 分支与交换权重探针表），校验配对几何关系，并对全仓公开文件执行隐私信息零命中扫描。
 
 ## GPU 耗时与精度明细（15 体系基准）
 

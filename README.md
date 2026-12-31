@@ -8,19 +8,19 @@ In ABACUS, **LibRI** serves as the general-purpose default exact-exchange engine
 
 ## Literature reproductions
 
-The [five case studies at revision `821056cb8`](literature_reproductions/README.md) ([中文详述](literature_reproductions/README_zh.md)) test whether atom-centred RI-RS reproduces classic HSE06 physical phenomena where semilocal functionals fail: excess-electron self-trapping, deep-acceptor polaron relaxation, octahedral breathing distortion, and metal-insulator gap opening.
+The [five case studies](literature_reproductions/README.md) ([中文详述](literature_reproductions/README_zh.md)) test whether atom-centred RI-RS reproduces classic HSE physical phenomena where semilocal functionals fail: excess-electron self-trapping, deep-acceptor polaron relaxation, octahedral breathing distortion, and metal-insulator gap opening. The standard 25% HSE06 series uses revision `821056cb8`, and the follow-up tuned-exchange branches (32% for β-Ga₂O₃ and 31% for GaN) use revision `60f42c755`.
 
 | System | Key physical outcome in this archive |
 | --- | --- |
 | [Rutile TiO₂](literature_reproductions/TiO2/polaron.csv) | Excess electron self-traps on a single Ti site under RI-RS HSE06, yielding self-trapping energies of **−0.088 eV** (72 atoms) and **−0.110 eV** (216 atoms), whereas PBE delocalizes (`+0.0003 eV`). Sampled structures retain maximum forces of `0.029` and `0.046 eV/Å`. |
-| [Mg<sub>Ga</sub> in β-Ga₂O₃](literature_reproductions/Ga2O3/relaxation.csv) | In a 120-atom supercell, RI-RS HSE06 captures spontaneous hole localization on a neighbouring oxygen (`0.618 μB`) and a large negative-state relaxation energy of **1.051 eV**, compared with `0.065 eV` (PBE) and `0.119 eV` (SCAN). |
-| [C<sub>N</sub> in GaN](literature_reproductions/GaN/relaxation.csv) | In a 96-atom supercell, SCAN gives a negative-state relaxation energy of `0.237 eV`, **33.8%** below RI-RS HSE06 (`0.357 eV`), closely mirroring the published relative underestimate (`34.8%`). |
+| [Mg<sub>Ga</sub> in β-Ga₂O₃](literature_reproductions/Ga2O3/hse32_relaxation.csv) | In a 120-atom supercell, RI-RS captures hole localization on neighbouring oxygen O39 and yields negative-state relaxation energies of **1.051 eV** (`0.618 μB`, standard 25% [HSE06](literature_reproductions/Ga2O3/relaxation.csv)) and **1.091 eV** (`0.782 μB`, tuned 32% [HSE](literature_reproductions/Ga2O3/hse32_relaxation.csv), within **−0.85%** of the published `1.10 eV`), compared with `0.065 eV` (PBE) and `0.119 eV` (SCAN). |
+| [C<sub>N</sub> in GaN](literature_reproductions/GaN/hse31_relaxation.csv) | In a 96-atom Γ-only supercell, negative-state relaxation energy rises from `0.184 eV` (PBE) and `0.237 eV` (SCAN) to **0.357 eV** (standard 25% [HSE06](literature_reproductions/GaN/relaxation.csv)) and **0.385 eV** (tuned 31% [HSE](literature_reproductions/GaN/hse31_relaxation.csv)); SCAN lies **33.8%** and **38.6%** below these two HSE values, respectively (published relative underestimate: `34.8%`; published tuned HSE: `0.46 eV`). |
 | [BaBiO₃](literature_reproductions/BaBiO3/babio3.csv) | RI-RS HSE06 restores octahedral breathing (`b = 0.0798 Å`) and opens a `0.409 eV` indirect gap, whereas PBE suppresses the distortion (`0.0233 Å`) and remains metallic. |
 | [VO₂](literature_reproductions/VO2/vo2.csv) | Rutile VO₂ stays metallic, while RI-RS HSE06 opens a **1.143 eV** gap on the experimental-type M1 geometry (vs `0 eV` with PBE). Full internal relaxation further strengthens V–V dimerization and widens the gap. |
 
 **Cross-engine consistency with LibRI.** At matched 72-atom TiO₂ geometries, RI-RS and LibRI agree within **1.67 meV** on self-trapping energy, **0.0018 μB** on central Ti spin, and **0.03 meV** on polaronic level depth. After independent relaxations of BaBiO₃, the breathing amplitudes agree within **0.00010 Å** and indirect gaps within **2.92 meV**. For closed-shell VO₂, the M1−R energy differences agree within **0.28 meV/VO₂**.
 
-Full citations, sampling details, residual forces, and resource measurements are documented in [literature_reproductions/README.md](literature_reproductions/README.md). Note that the two acceptor studies use Γ-only supercells, SG15 numerical orbitals, and standard 25% HSE06, whereas the reference PAW study tuned the exchange fraction to 32% (β-Ga₂O₃) and 31% (GaN).
+Full citations, sampling details, complementary `exx_erfc_alpha` / `xc_exch_ext` verification probes, residual forces, and resource measurements are documented in [literature_reproductions/README.md](literature_reproductions/README.md). Both acceptor supercell series use Γ-only sampling and SG15 numerical atomic orbitals (whereas the reference PAW study used a `(¼, ¼, ¼)` special k point and checked Γ-centred `2×2×2`); no LibRI runs were performed for the tuned-exchange branches.
 
 ## Original benchmark
 
@@ -39,7 +39,7 @@ python3 scripts/verify_logs.py
 python3 scripts/verify_literature.py
 ```
 
-Both checks use Python 3.9+ and run offline. The first uses the standard library to check all 49 shared [asset digests](pseudopotentials_orbitals/SHA256SUMS), read the input decks, run logs, launcher metadata, GPU samples and [reference data](references), and recompute every cell in [results](results). It also verifies the two timing tables and their relative links. The second uses NumPy to reconstruct the [literature tables](literature_reproductions/), check the paired geometries and scan the public data for identifying information.
+Both checks use Python 3.9+ and run offline. The first uses the standard library to check all 49 shared [asset digests](pseudopotentials_orbitals/SHA256SUMS), read the input decks, run logs, launcher metadata, GPU samples and [reference data](references), and recompute every cell in [results](results). It also verifies the two timing tables and their relative links. The second uses NumPy to reconstruct all 29 [literature tables](literature_reproductions/) (including the tuned 32%/31% HSE branches and exchange-weight probes), check the paired geometries and scan the public data for identifying information.
 
 [Benchmark rows](results/benchmarks.csv) include the paths, exact differences and `tight16` results. The [run inventory](results/runs.csv) covers all 125 attempts, including failures and historical controls. [Ionic steps](results/frames.csv) and [force and stress components](results/force_stress.csv) retain the quantities used in the comparisons.
 

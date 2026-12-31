@@ -1,0 +1,9 @@
+{
+  "revision": "60f42c7550ee6189edb8594a724669c902c6a572",
+  "node": "node-T11",
+  "allocation": "alloc-T17",
+  "reserved_gpus": 1,
+  "host_GiB": 15,
+  "state": "COMPLETED",
+  "exit_code": 0
+}

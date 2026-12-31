@@ -1,0 +1,36 @@
+{
+  "revision": "60f42c7550ee6189edb8594a724669c902c6a572",
+  "node": "node-T08",
+  "allocation": "alloc-T10",
+  "reserved_gpus": 8,
+  "host_GiB": 120,
+  "state": "COMPLETED",
+  "exit_code": 0,
+  "wall_s": 253.00239539146423,
+  "ranks": 8,
+  "threads": 1,
+  "gpu_peaks_MiB": [
+    1190,
+    1190,
+    1190,
+    1190,
+    1190,
+    1376,
+    1190,
+    1190
+  ],
+  "peak_sweep_MiB": [
+    1190,
+    1190,
+    1190,
+    1190,
+    1190,
+    1192,
+    1190,
+    1190
+  ],
+  "step_end_s": [
+    137.21543288230896,
+    253.00239539146423
+  ]
+}

@@ -1,6 +1,7 @@
 """Read numerical excerpts from ABACUS, preserving atom and spin indices."""
 import json
 import re
+from decimal import Decimal
 from itertools import product
 from typing import NamedTuple
 
@@ -27,24 +28,31 @@ class Structure(NamedTuple):
         require(len(pairs) >= count, 'Incomplete neighbour shell')
         return sorted(pairs, key=lambda r: r[:2])[:count]
 
-    def displacement(self, other):
-        require(self.species == other.species and
+    def displacements(self, other):
+        require(self.species == other.species and np.array_equal(self.mass, other.mass) and
                 np.allclose(self.cell, other.cell, rtol=0, atol=1e-5), 'Different cells or atom order')
         delta = self.frac - other.frac
-        vectors = (delta - np.rint(delta)) @ self.cell
+        images = ((delta - np.rint(delta))[:, None, :] + IMAGES) @ self.cell
+        vectors = images[np.arange(len(delta)), np.linalg.norm(images, axis=2).argmin(axis=1)]
         shift = np.average(vectors, axis=0, weights=self.mass)
+        return vectors, shift
+
+    def displacement(self, other):
+        vectors, shift = self.displacements(other)
         return [np.sqrt(self.mass @ (dr * dr).sum(axis=1)) for dr in (vectors, vectors - shift)]
 
 
-def structure(path):
+def structure(path, *, angstrom_vectors=False):
     raw = path.read_text()
     lines = [s for line in raw.splitlines() if (s := line.split('#')[0].strip())]
     start = lines.index('ATOMIC_SPECIES') + 1
     masses = {s.split()[0]: float(s.split()[1]) for s in lines[start:lines.index('NUMERICAL_ORBITAL')]}
     scale = float(lines[lines.index('LATTICE_CONSTANT') + 1]) * BOHR
-    # The rutile analysis used the printed Angstrom vectors directly. The other
-    # series used the numerical lattice constant, including its rounding.
-    if 'lattice vectors below are in Angstrom' in raw and 'Ti' in masses:
+    # Rutile and tuned HSE use the printed Angstrom vectors directly. Older
+    # defect series include the rounding of the numerical lattice constant.
+    if angstrom_vectors:
+        require(lines[lines.index('LATTICE_CONSTANT')+1] == '1.8897268778', path)
+    if angstrom_vectors or ('lattice vectors below are in Angstrom' in raw and 'Ti' in masses):
         scale = 1.
     start = lines.index('LATTICE_VECTORS') + 1
     cell = np.array([s.split()[:3] for s in lines[start:start+3]], float) * scale
@@ -79,7 +87,7 @@ def moments(path, geom, step):
     return np.array(data)
 
 
-def spectrum(path, step, nelec, spin):
+def spectrum(path, step, nelec, spin, *, locate_edges=False):
     text = path.read_text()
     require(int(re.search(r'Ionic_Step (\d+)', text)[1]) == step, path)
     bands = {}
@@ -100,6 +108,11 @@ def spectrum(path, step, nelec, spin):
     result = dict(gap_eV=max(0., signed), signed_gap_eV=signed, direct_eV=min(cb-vb))
     if spin == 1:
         result['first_k_gap_eV'] = cb[0]-vb[0]
+        if locate_edges:
+            occ = np.array([bands[1, k] for k in range(1, nk+1)])[:, :, 1]
+            require((occ[:, 0] > 0).all() and (occ[:, 1] < 1e-8).all(), path)
+            result.update(n_irred_k=nk, VBM_k=max(bands, key=lambda k: bands[k][0][0])[1],
+                          CBM_k=min(bands, key=lambda k: bands[k][1][0])[1])
     elif nelec % 2:
         result.update(extra_up_eV=vb[0], extra_up_occ=bands[1, 1][0][1],
                       empty_up_eV=cb[0], empty_down_eV=cb[1])
@@ -155,13 +168,13 @@ def read_steps(path, log, meta, opt, nat, outer):
 
 
 class Run:
-    def __init__(self, path):
+    def __init__(self, path, *, tuned=False):
         self.path = path
-        inp = options(path/'INPUT')
-        meta = json.loads((path/'run.json').read_text())
+        self.inp = inp = options(path/'INPUT')
+        self.meta = meta = json.loads((path/'run.json').read_text())
         mode = inp['calculation']
         mesh = 'x'.join((path/'KPT').read_text().splitlines()[3].split()[:3])
-        self.start = structure(path/'STRU')
+        self.start = structure(path/'STRU', angstrom_vectors=tuned)
         n = len(self.start.species)
         spin = int(inp['nspin'])
         peaks = meta['gpu_peaks_MiB']
@@ -184,7 +197,7 @@ class Run:
         if code:
             return
         opt = mode != 'scf'
-        log = (path/f'running_{mode}.log').read_text()
+        self.log = log = (path/f'running_{mode}.log').read_text()
         require('#SCF IS CONVERGED#' in log and 'SCF IS NOT CONVERGED' not in log and
                 int(re.search(r'TOTAL ATOM NUMBER = (\d+)', log)[1]) == n and
                 int(re.search(r'nspin=(\d+)', log)[1]) == spin, path)
@@ -195,7 +208,7 @@ class Run:
         self.geom = self.start
         if opt:
             output = path/('STRU_NOW' if inp['suffix'] == 'Ti' else 'STRU_FINAL')
-            self.geom = structure(output)
+            self.geom = structure(output, angstrom_vectors=tuned)
             require(self.geom.species == self.start.species and
                     ('Relaxation is converged!' in log) != partial, path)
             step, energy = re.search(r'Ionic_Step (\d+).*Energy: (\S+)', output.read_text()).groups()
@@ -205,11 +218,12 @@ class Run:
             self.energy = float(energy)
             self.row['complete_steps_s'] = meta['step_end_s'][-1]
         else:
-            self.energy = float(re.search(r'!FINAL_ETOT_IS\s+(\S+)', log)[1])
+            value = re.search(r'!FINAL_ETOT_IS\s+(\S+)', log)[1]
+            self.energy = Decimal(value) if tuned else float(value)
         wall = self.row.get('complete_steps_s', meta['wall_s'])
         self.row.update(nelec=nelec, ionic_steps=count, mean_step_s=wall/max(count, 1),
                         max_outer_cycles=cycles, E_eV=self.energy)
-        require(abs(final - self.energy) < 1e-8, f'{path}: final energy')
+        require(abs(final - float(self.energy)) < 1e-8, f'{path}: final energy')
         if self.steps:
             last = self.steps[-1]
             self.row.update(Fmax_component_eV_A=last['Fmax_component_eV_A'], Fmax_norm_eV_A=last['Fmax_norm_eV_A'])
@@ -218,7 +232,8 @@ class Run:
         if mode == 'cell-relax':
             a, b, c = np.linalg.norm(self.geom.cell, axis=1)
             self.row.update(a_A=a, b_A=b, c_A=c, stress_kbar=float(re.findall(r'Largest stress is (\S+)', log)[-1]))
-        self.row.update(spectrum(path/'eig_occ.txt', count or 1, nelec, spin))
+        self.row.update(spectrum(path/'eig_occ.txt', count or 1, nelec, spin,
+                                 locate_edges=tuned and mode == 'cell-relax'))
         if spin == 2:
             self.mag = moments(path/'mulliken.txt', self.geom, count or 1)
             self.row['sum_muB'] = self.mag[:, 0].sum()
@@ -226,3 +241,15 @@ class Run:
     def same_geometry(self, other):
         require(self.row['mesh'] == other.row['mesh'] and
                 self.geom.displacement(other.geom)[0] < 1e-5, f'{self.path} and {other.path}: geometry or mesh')
+
+
+def four_points(method, minus, neutral, mm, mz, zm, zz):
+    for point, geom, charge in [(mm, minus, minus), (mz, neutral, minus),
+                                (zm, minus, neutral), (zz, neutral, neutral)]:
+        point.same_geometry(geom)
+        require(all(point.row[k] == charge.row[k] for k in ('method', 'nelec', 'nspin')), point.path)
+    require(minus.row['nelec'] == neutral.row['nelec']+1, neutral.path)
+    raw, corrected = neutral.geom.displacement(minus.geom)
+    return dict(method=method, dQ=raw, dQ_remove_COM=corrected, E_m_m=mm.energy, E_z_z=zz.energy,
+                E_m_z=mz.energy, E_z_m=zm.energy, rel_minus_eV=mz.energy-mm.energy,
+                rel_zero_eV=zm.energy-zz.energy, E_z_z_source=zz.path.name, E_m_m_source=mm.path.name)

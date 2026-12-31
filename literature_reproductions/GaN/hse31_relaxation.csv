@@ -1,0 +1,2 @@
+method,dQ,dQ_remove_COM,E_m_m,E_z_z,E_m_z,E_z_m,rel_minus_eV,rel_zero_eV,E_z_z_source,E_m_m_source,alpha,neutral,E_m_z_source,E_z_m_source,cm_x_A,cm_y_A,cm_z_A,peak_atom,peak_spin_muB,sum_muB
+rirs,1.38104927,1.37787400,-97942.35451596792,-97953.27230198214,-97941.96961184678,-97952.9380464631,0.38490412114,0.33425551904,gan_hse31_zero_at_zero,gan_hse31_minus_at_minus,0.31,gan_hse31_zero,gan_hse31_minus_at_zero,gan_hse31_zero_at_minus,-0.00001401,-0.00103970,0.00104863,96,0.54730000,1.00000000

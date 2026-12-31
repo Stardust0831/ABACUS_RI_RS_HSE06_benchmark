@@ -1,0 +1,32 @@
+INPUT_PARAMETERS
+calculation                    scf
+symmetry                       -1
+cal_force                      1
+ecutwfc                        100
+device                         gpu
+basis_type                     lcao
+ks_solver                      cusolvermp
+nbands                         551
+nelec                          1054
+dft_functional                 hse
+device_xc                      gpu
+xc_exch_ext                    428 0.32 0.11 0.11
+nspin                          1
+smearing_method                gaussian
+smearing_sigma                 0.002
+mixing_type                    broyden
+mixing_beta                    0.45
+mixing_ndim                    12
+gamma_only                     1
+scf_nmax                       180
+scf_thr                        1e-08
+out_chg                        -1 3
+out_band                       0 8
+out_stru                       1 1
+out_mul                        1
+exx_method                     rirs
+exx_rirs_alpha                 16
+exx_rirs_precision             normal
+exx_erfc_alpha                 0.32
+exx_erfc_omega                 0.11
+exx_separate_loop              0
